@@ -1,0 +1,2711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حركة إيرس الوطنية | Iris National Movement</title>
+    <meta name="description" content="حركة إيرس الوطنية - حركة شبابية وطنية مستقلة، نهضة فكرية رافدية نحو عراق حر ومزدهر.">
+
+    <!-- Google Fonts: Cairo, Tajawal & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ==================== Color System: Default Light (#FAF8FF) & Dark (#0A0617) ==================== */
+        :root,
+        [data-theme="light"] {
+            --bg-main: #FAF8FF;
+            --bg-surface: #FFFFFF;
+            --bg-surface-alt: #F3EEFF;
+            --bg-header: rgba(255, 255, 255, 0.90);
+            --text-primary: #1E1B2E;
+            --text-secondary: #524B6B;
+            --text-muted: #7C7399;
+            --border-color: #E4D9FF;
+            --iris-primary: #6D28D9;
+            --iris-vivid: #7C3AED;
+            --iris-soft: #EDE9FE;
+            --shadow-card: 0 12px 32px -8px rgba(109, 40, 217, 0.12);
+            --hero-bg: radial-gradient(circle at 15% 20%, rgba(185, 28, 28, 0.06) 0%, transparent 40%),
+                       radial-gradient(circle at 85% 20%, rgba(21, 128, 61, 0.06) 0%, transparent 40%),
+                       radial-gradient(circle at 50% 45%, rgba(124, 58, 237, 0.14) 0%, #FAF8FF 75%);
+            --sig-stage-bg: radial-gradient(circle at 35% 30%, rgba(124, 58, 237, 0.55) 0%, rgba(59, 7, 100, 0.92) 65%, rgba(24, 8, 54, 0.98) 100%);
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0A0617;
+            --bg-surface: #150E2C;
+            --bg-surface-alt: #211545;
+            --bg-header: rgba(10, 6, 23, 0.90);
+            --text-primary: #F8FAFC;
+            --text-secondary: #D8CCF2;
+            --text-muted: #A394C7;
+            --border-color: #3B2475;
+            --iris-primary: #7C3AED;
+            --iris-vivid: #8B5CF6;
+            --iris-soft: rgba(139, 92, 246, 0.22);
+            --shadow-card: 0 16px 40px -8px rgba(109, 40, 217, 0.34);
+            --hero-bg: radial-gradient(circle at 14% 18%, rgba(124, 58, 237, 0.28) 0%, transparent 45%),
+                       radial-gradient(circle at 86% 20%, rgba(168, 85, 247, 0.24) 0%, transparent 45%),
+                       radial-gradient(circle at 50% 45%, rgba(139, 92, 246, 0.36) 0%, #0A0617 78%);
+            --sig-stage-bg: radial-gradient(circle at 35% 30%, rgba(139, 92, 246, 0.42) 0%, rgba(33, 21, 69, 0.95) 68%, rgba(10, 6, 23, 1) 100%);
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .theme-header {
+            background-color: var(--bg-header);
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .theme-surface {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-card);
+            transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
+        }
+
+        .theme-surface-alt {
+            background-color: var(--bg-surface-alt);
+            border: 1px solid var(--border-color);
+        }
+
+        .theme-input {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .theme-input:focus {
+            outline: none;
+            border-color: var(--iris-vivid);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+        }
+
+        .text-sec { color: var(--text-secondary); }
+        .text-mut { color: var(--text-muted); }
+        .border-thm { border-color: var(--border-color); }
+
+        .hero-backdrop {
+            background: var(--hero-bg);
+        }
+
+        .btn-iris-royal {
+            background: linear-gradient(135deg, #6D28D9 0%, #7C3AED 50%, #A855F7 100%);
+            color: #FFFFFF;
+            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.32);
+            transition: all 0.25s ease;
+        }
+
+        .btn-iris-royal:hover {
+            background: linear-gradient(135deg, #7C3AED 0%, #8B5CF6 55%, #C084FC 100%);
+            box-shadow: 0 12px 30px rgba(168, 85, 247, 0.48);
+            transform: translateY(-2px);
+        }
+
+        /* Smooth Iris flower float animation */
+        @keyframes irisFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-9px) scale(1.025); }
+        }
+
+        .animate-iris {
+            animation: irisFloat 5.5s ease-in-out infinite;
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-view {
+            animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Smooth accordion transition without full page reload */
+        .sandana-collapse {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .sandana-collapse.open {
+            grid-template-rows: 1fr;
+        }
+
+        .sandana-collapse-inner {
+            overflow: hidden;
+        }
+
+        /* Smooth image crossfade transition for Media Center slides */
+        @keyframes mediaFadeIn {
+            0% { opacity: 0.25; transform: scale(1.03); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .media-slide-img {
+            animation: mediaFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.35s ease, transform 0.5s ease;
+        }
+
+        /* ==================== White Calligraphic Iris Signature Animations ==================== */
+        .iris-signature-stage {
+            background: var(--sig-stage-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .iris-signature-stage::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+            background-size: 22px 22px;
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        @keyframes drawStroke {
+            0% {
+                stroke-dashoffset: var(--dash-len, 1200);
+                opacity: 0.25;
+            }
+            15% {
+                opacity: 1;
+            }
+            100% {
+                stroke-dashoffset: 0;
+                opacity: 1;
+            }
+        }
+
+        @keyframes gentleSignatureDrift {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg) scale(1);
+                filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.65)) drop-shadow(0 0 24px rgba(192, 132, 252, 0.55));
+            }
+            50% {
+                transform: translateY(-4px) rotate(-0.6deg) scale(1.015);
+                filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 32px rgba(216, 180, 254, 0.75));
+            }
+        }
+
+        .sig-animated-group {
+            animation: gentleSignatureDrift 4.8s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        .sig-stroke {
+            stroke: #FFFFFF;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        .sig-draw-1 {
+            --dash-len: 420;
+            stroke-dasharray: 420;
+            stroke-dashoffset: 0;
+        }
+
+        .sig-draw-2 {
+            --dash-len: 520;
+            stroke-dasharray: 520;
+            stroke-dashoffset: 0;
+        }
+
+        .sig-draw-3 {
+            --dash-len: 1400;
+            stroke-dasharray: 1400;
+            stroke-dashoffset: 0;
+        }
+
+        .is-playing .sig-draw-1 {
+            animation: drawStroke 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .is-playing .sig-draw-2 {
+            animation: drawStroke 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both;
+        }
+
+        .is-playing .sig-draw-3 {
+            animation: drawStroke 1.85s cubic-bezier(0.22, 1, 0.36, 1) 1.55s both;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-purple-600 selection:text-white">
+
+    <!-- ==================== Top Header ==================== -->
+    <header class="fixed top-0 inset-x-0 z-40 theme-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+
+                <!-- Hamburger Menu + Iris Emblem & Brand Name -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openSidebar()" aria-label="فتح القائمة الجانبية" title="القائمة الجانبية" class="w-11 h-11 rounded-2xl theme-surface hover:border-purple-500 flex items-center justify-center text-purple-700 dark:text-purple-300 transition-all active:scale-95">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+
+                    <button onclick="navigateTo('home')" class="flex items-center gap-3 text-start group">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-700 to-indigo-900 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                            <svg class="w-7 h-7 text-purple-200" viewBox="0 0 64 64" fill="none">
+                                <path d="M32 6C28 16 22 22 22 30C22 35 26 39 32 42C38 39 42 35 42 30C42 22 36 16 32 6Z" fill="#F3E8FF"/>
+                                <path d="M22 28C13 25 6 29 5 36C4 42 11 46 21 44C26 43 29 41 31 39C26 36 23 32 22 28Z" fill="#C084FC"/>
+                                <path d="M42 28C51 25 58 29 59 36C60 42 53 46 43 44C38 43 35 41 33 39C38 36 41 32 42 28Z" fill="#A855F7"/>
+                                <path d="M32 42C27 45 22 50 24 56C26 60 32 58 32 58C32 58 38 60 40 56C42 50 37 45 32 42Z" fill="#7E22CE"/>
+                                <circle cx="32" cy="31" r="2.5" fill="#FACC15"/>
+                            </svg>
+                        </div>
+                        <div class="flex flex-col">
+                            <span id="brand-title-text" class="text-base sm:text-lg font-black leading-none">حركة إيرس الوطنية</span>
+                            <span class="text-[11px] font-semibold text-purple-600 dark:text-purple-300 mt-1">Iris National Movement</span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Language Toggle + Light/Dark Theme Toggle -->
+                <div class="flex items-center gap-2.5">
+                    <button onclick="toggleLanguage()" aria-label="تبديل اللغة" title="تبديل اللغة / Switch Language" class="h-11 px-3.5 rounded-2xl theme-surface hover:border-purple-500 flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-purple-700 dark:text-purple-300 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                        </svg>
+                        <span id="lang-btn-label">EN</span>
+                    </button>
+
+                    <button onclick="toggleTheme()" aria-label="تبديل المظهر" title="المظهر الفاتح / المظهر الداكن" class="w-11 h-11 rounded-2xl theme-surface hover:border-purple-500 flex items-center justify-center text-purple-700 dark:text-amber-300 transition-all">
+                        <svg id="theme-icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                        <svg id="theme-icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== Slide-Out Sidebar Drawer ==================== -->
+    <div id="sidebar-overlay" onclick="closeSidebar()" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm transition-opacity"></div>
+    <aside id="sidebar-panel" data-open="false" class="fixed top-0 bottom-0 right-0 z-50 w-80 max-w-[86vw] theme-surface border-l border-thm shadow-2xl translate-x-full transition-transform duration-300 flex flex-col justify-between p-5 overflow-y-auto">
+        <div>
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-thm">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-3 h-3 rounded-full bg-purple-600"></span>
+                    <h2 id="sidebar-brand" class="text-base font-black">حركة إيرس الوطنية</h2>
+                </div>
+                <button onclick="closeSidebar()" aria-label="إغلاق" class="w-8 h-8 rounded-xl theme-surface-alt flex items-center justify-center text-sec hover:text-purple-600">✕</button>
+            </div>
+
+            <nav id="sidebar-nav-links" class="space-y-1"></nav>
+        </div>
+
+        <div class="pt-4 mt-4 border-t border-thm space-y-2.5">
+            <!-- iPhone Install -->
+            <button onclick="sidebarNavigate('iphone-install')" class="w-full p-3.5 rounded-2xl bg-gradient-to-l from-purple-700 to-indigo-800 hover:from-purple-600 hover:to-indigo-700 text-white flex items-center justify-between shadow-md transition-all">
+                <div class="flex items-center gap-2.5">
+                    <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-1.15 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/>
+                    </svg>
+                    <span id="sidebar-iphone-label" class="text-xs sm:text-sm font-extrabold">تثبيت التطبيق للآيفون</span>
+                </div>
+                <span class="text-xs">←</span>
+            </button>
+
+            <!-- Android Install (Right below iPhone Install at bottom of sidebar) -->
+            <button onclick="sidebarNavigate('android-install')" class="w-full p-3.5 rounded-2xl bg-gradient-to-l from-indigo-800 via-purple-800 to-fuchsia-800 hover:from-indigo-700 hover:to-fuchsia-700 text-white flex items-center justify-between shadow-md transition-all">
+                <div class="flex items-center gap-2.5">
+                    <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.87 3.23c-1.4-.63-2.96-.99-4.64-.99s-3.24.36-4.64.99L5.35 6.81c-.18-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85L6.1 9.48C3.61 10.85 1.9 13.38 1.56 16.3h20.88c-.34-2.92-2.05-5.45-4.84-6.82zM7 13.75c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/>
+                    </svg>
+                    <span id="sidebar-android-label" class="text-xs sm:text-sm font-extrabold">تثبيت التطبيق للأندرويد</span>
+                </div>
+                <span class="text-xs">←</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== Main Dynamic Page Container ==================== -->
+    <main id="main-content" class="pt-20 min-h-screen"></main>
+
+    <!-- ==================== Footer ==================== -->
+    <footer class="theme-surface border-t border-thm pt-12 pb-8 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+            <div class="inline-flex items-center gap-3 px-6 py-4 rounded-2xl theme-surface-alt border border-purple-400/40 shadow-sm mb-6">
+                <svg class="w-6 h-6 text-purple-600 dark:text-purple-300 shrink-0" viewBox="0 0 64 64" fill="currentColor">
+                    <path d="M32 6C28 16 22 22 22 30C22 35 26 39 32 42C38 39 42 35 42 30C42 22 36 16 32 6Z"/>
+                    <path d="M22 28C13 25 6 29 5 36C4 42 11 46 21 44C26 43 29 41 31 39C26 36 23 32 22 28Z" opacity="0.82"/>
+                    <path d="M42 28C51 25 58 29 59 36C60 42 53 46 43 44C38 43 35 41 33 39C38 36 41 32 42 28Z" opacity="0.82"/>
+                    <path d="M32 42C27 45 22 50 24 56C26 60 32 58 32 58C32 58 38 60 40 56C42 50 37 45 32 42Z"/>
+                </svg>
+                <span id="footer-motto" class="text-base sm:text-xl font-black text-purple-800 dark:text-purple-100">
+                    لِتَبْقَى الحُرِّيَّةُ إِرْثاً لَا حُلْماً لِلْأَجْيَالِ
+                </span>
+            </div>
+
+            <!-- Social Links: Instagram, Facebook, X Twitter, TikTok -->
+            <div class="flex items-center justify-center gap-3.5 mb-7">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-11 h-11 rounded-2xl theme-surface hover:border-purple-500 flex items-center justify-center text-sec hover:text-purple-600 transition-all hover:-translate-y-1">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-11 h-11 rounded-2xl theme-surface hover:border-purple-500 flex items-center justify-center text-sec hover:text-purple-600 transition-all hover:-translate-y-1">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                </a>
+                <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X Twitter" class="w-11 h-11 rounded-2xl theme-surface hover:border-purple-500 flex items-center justify-center text-sec hover:text-purple-600 transition-all hover:-translate-y-1">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-11 h-11 rounded-2xl theme-surface hover:border-purple-500 flex items-center justify-center text-sec hover:text-purple-600 transition-all hover:-translate-y-1">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                </a>
+            </div>
+
+            <div class="w-full border-t border-thm pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mut">
+                <span class="font-bold text-purple-700 dark:text-purple-300">حركة إيرس الوطنية — Iris National Movement</span>
+                <span>© 2026</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== Modals ==================== -->
+    <!-- Square Leader Modal -->
+    <div id="leader-modal" onclick="if(event.target === this) closeLeaderModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+        <div class="theme-surface rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl animate-view relative">
+            <button onclick="closeLeaderModal()" aria-label="إغلاق" class="absolute top-4 left-4 w-9 h-9 rounded-xl theme-surface-alt flex items-center justify-center text-sec">✕</button>
+
+            <div class="w-28 h-28 mx-auto rounded-2xl theme-surface-alt border-2 border-purple-400/50 flex flex-col items-center justify-center mb-4">
+                <svg class="w-14 h-14 text-purple-500/80" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 3.134-7 7v1h14v-1c0-3.866-3.134-7-7-7z"/>
+                </svg>
+                <span id="lm-img-label" class="text-[10px] text-mut mt-0.5">صورة مجهولة</span>
+            </div>
+
+            <div class="text-center mb-5">
+                <h3 id="lm-name" class="text-xl font-black"></h3>
+                <span id="lm-role" class="inline-block mt-1.5 px-3.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-300 text-xs font-extrabold"></span>
+            </div>
+
+            <div class="space-y-3 text-start">
+                <div class="p-4 rounded-2xl theme-surface-alt">
+                    <span id="lm-bio-label" class="text-xs font-extrabold text-purple-700 dark:text-purple-300 block mb-1">نبذة</span>
+                    <p id="lm-bio" class="text-sm text-sec">لم تُنشر نبذة</p>
+                </div>
+                <div class="p-4 rounded-2xl theme-surface-alt">
+                    <span id="lm-tasks-label" class="text-xs font-extrabold text-purple-700 dark:text-purple-300 block mb-1">المهام</span>
+                    <p id="lm-tasks" class="text-sm text-sec">لم تُنشر نبذة</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add News Modal -->
+    <div id="media-modal" onclick="if(event.target === this) closeMediaModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+        <div class="theme-surface rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-view">
+            <div class="flex items-center justify-between border-b border-thm pb-3 mb-4">
+                <h3 id="media-modal-title" class="text-lg font-extrabold text-purple-700 dark:text-purple-300">إضافة الأخبار</h3>
+                <button onclick="closeMediaModal()" class="text-sec">✕</button>
+            </div>
+            <form onsubmit="addMediaEntry(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-sec mb-1">العنوان</label>
+                    <input id="in-m-title" type="text" required placeholder="عنوان الخبر أو البيان" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-sec mb-1">التاريخ</label>
+                        <input id="in-m-date" type="text" required value="2026/11/26" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-sec mb-1">التصنيف</label>
+                        <select id="in-m-cat" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
+                            <option value="news">الأخبار</option>
+                            <option value="statements">البيانات</option>
+                            <option value="field">الميدان</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-sec mb-1">رابط الصورة (اختياري)</label>
+                    <input id="in-m-img" type="url" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-sec mb-1">التفاصيل</label>
+                    <textarea id="in-m-body" rows="3" required placeholder="اكتب تفاصيل الخبر..." class="w-full px-4 py-2.5 rounded-xl theme-input text-sm"></textarea>
+                </div>
+                <div class="flex items-center justify-between pt-2">
+                    <button type="button" onclick="restoreDefaultMedia()" class="text-xs text-mut hover:text-purple-600 underline">استعادة الافتراضي</button>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="closeMediaModal()" class="px-4 py-2 rounded-xl theme-surface-alt text-xs font-bold">إلغاء</button>
+                        <button type="submit" class="btn-iris-royal px-5 py-2 rounded-xl text-xs font-bold">نشر الآن</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Box (Replaces alert) -->
+    <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-purple-900 text-white text-xs sm:text-sm font-bold shadow-2xl">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="toast-text"></span>
+    </div>
+
+    <script>
+        /**
+         * =====================================================================
+         * 1. Localization Dictionary & Data Sets (Arabic / English)
+         * =====================================================================
+         */
+        const I18N = {
+            ar: {
+                brandName: 'حركة إيرس الوطنية',
+                heroMotto: 'نهضة فكرية رافدية',
+                heroDesc: 'حركة شبابية وطنية مستقلة تأسست في 3 تشرين الأول 2026، لبناء عراق حر ومزدهر.',
+                navHome: 'الرئيسية',
+                navAbout: 'من نحن',
+                navDiscover: 'تعرف على الحركة',
+                navFaq: 'الأسئلة الشائعة',
+                navDirectives: 'التوجيهات الفكرية',
+                navMedia: 'المركز الإعلامي',
+                navStructure: 'هيكلة الحركة',
+                navLegal: 'الدليل القانوني',
+                navProgram: 'البرنامج الوطني',
+                navContact: 'تواصل معنا',
+                navJoin: 'انضم معنا',
+                navProfile: 'انتقل إلى ملفك الشخصي',
+                navIphone: 'تثبيت التطبيق للآيفون',
+                navAndroid: 'تثبيت التطبيق للأندرويد',
+                langToggle: 'EN',
+                mediaTitle: 'المركز الإعلامي والأخبار',
+                mediaSub: 'عرض بصري متغير ينقلك مباشرة إلى صفحة المركز الإعلامي المستقلة',
+                openMediaBtn: 'فتح المركز الإعلامي',
+                updateNewsBtn: '+ تحديث الخبر',
+                renewNewsBtn: 'تجديد الأخبار',
+                passcodeModalTitle: 'رمز الدخول لتجديد الأخبار',
+                passcodeModalDesc: 'أدخل رمز الدخول الخاص بالمسؤول للانتقال إلى قائمة إضافة الأخبار.',
+                passcodePlaceholder: 'أدخل رمز الدخول',
+                passcodeVerifyBtn: 'تحقق ومتابعة',
+                addNewsModalTitle: 'إضافة الأخبار',
+                prevBtn: 'السابق',
+                nextBtn: 'التالي',
+                footerMotto: 'لِتَبْقَى الحُرِّيَّةُ إِرْثاً لَا حُلْماً لِلْأَجْيَالِ',
+                unknownPhoto: 'صورة مجهولة',
+                bioLabel: 'نبذة',
+                tasksLabel: 'المهام',
+                noBio: 'لم تُنشر نبذة',
+                replaySigBtn: 'إعادة رسم التوقيع',
+                sigStepsBtn: 'خطوات التوقيع',
+                founderSigBtn: 'توقيع المؤسس',
+                founderName: 'أمجد كريم محمود',
+                practiceTitle: 'لوحة التدريب على التوقيع اليدوي',
+                practiceSub: 'جرّب رسم زهرة الأيرس والتوقيع الانسيابي بيدك مباشرة على اللوحة',
+                penTool: 'قلم أبيض',
+                eraserTool: 'ممحاة',
+                ghostGuideToggle: 'دليل خفيف',
+                clearPadBtn: 'مسح اللوحة'
+            },
+            en: {
+                brandName: 'Iris National Movement',
+                heroMotto: 'Mesopotamian Intellectual Renaissance',
+                heroDesc: 'An independent national youth movement founded on October 3, 2026, for a free and prosperous Iraq.',
+                navHome: 'Home',
+                navAbout: 'About Us',
+                navDiscover: 'Discover the Movement',
+                navFaq: 'FAQ',
+                navDirectives: 'Intellectual Directives',
+                navMedia: 'Media Center',
+                navStructure: 'Movement Structure',
+                navLegal: 'Legal Guide',
+                navProgram: 'National Program',
+                navContact: 'Contact Us',
+                navJoin: 'Join Us',
+                navProfile: 'Go to Your Profile',
+                navIphone: 'Install App for iPhone',
+                navAndroid: 'Install App for Android',
+                langToggle: 'عربي',
+                mediaTitle: 'Media Center & News',
+                mediaSub: 'Dynamic visual feed linking directly to the dedicated Media Center page',
+                openMediaBtn: 'Open Media Center',
+                updateNewsBtn: '+ Update News',
+                renewNewsBtn: 'Renew News',
+                passcodeModalTitle: 'Renew News Passcode',
+                passcodeModalDesc: 'Enter the admin passcode to open the Add News panel.',
+                passcodePlaceholder: 'Enter passcode',
+                passcodeVerifyBtn: 'Verify & Continue',
+                addNewsModalTitle: 'Add News',
+                prevBtn: 'Previous',
+                nextBtn: 'Next',
+                footerMotto: 'May Freedom Remain a Legacy, Not Merely a Dream for Generations',
+                unknownPhoto: 'Anonymous Photo',
+                bioLabel: 'Bio',
+                tasksLabel: 'Responsibilities',
+                noBio: 'No bio published yet',
+                replaySigBtn: 'Replay Signature',
+                sigStepsBtn: 'Signature Steps',
+                founderSigBtn: "Founder's Signature",
+                founderName: 'Amjad Kareem Mahmood',
+                practiceTitle: 'Live Hand-Signature Practice Pad',
+                practiceSub: 'Practice drawing the Iris flower and sweeping signature directly on the canvas',
+                penTool: 'White Pen',
+                eraserTool: 'Eraser',
+                ghostGuideToggle: 'Faint Guide',
+                clearPadBtn: 'Clear Pad'
+            }
+        };
+
+        const IRAQ_GOVERNORATES = [
+            'بغداد', 'البصرة', 'نينوى', 'أربيل', 'السليمانية', 'دهوك',
+            'كركوك', 'الأنبار', 'بابل', 'كربلاء المقدسة', 'النجف الأشرف',
+            'المثنى', 'القادسية', 'ذي قار', 'ميسان', 'واسط', 'ديالى', 'صلاح الدين'
+        ];
+
+        const DEFAULT_MEDIA = [
+            {
+                id: 'm-1',
+                date: '2026/10/05',
+                category: 'news',
+                categoryName: 'الأخبار',
+                title: 'انطلاقة حركة إيرس الوطنية — نهضة فكرية رافدية',
+                summary: 'حركة شبابية وطنية مستقلة تأسست في 3 تشرين الأول 2026 بقيادة المؤسس أمجد كريم محمود.',
+                body: 'أعلنت حركة إيرس الوطنية انطلاقتها التنظيمية لتكون مساحة فكرية ووطنية شبابية مستقلة، تجمع بين أصالة الانتماء والعمل المنظم لبناء عراق قوي ومستقر.',
+                image: createMediaArtworkUri('انطلاقة حركة إيرس الوطنية', 'نهضة فكرية رافدية • 3 تشرين الأول 2026', 'news')
+            },
+            {
+                id: 'm-2',
+                date: '2026/10/14',
+                category: 'statements',
+                categoryName: 'البيانات',
+                title: 'بيان حول الاستقلالية والتمويل الذاتي من الأعضاء',
+                summary: 'مصاريف الحركة ومواقفها من أعضائها جميعاً لضمان استقلالية القرار الوطني.',
+                body: 'تؤكد حركة إيرس الوطنية أن مصاريفها وأنشطتها تعتمد على مساهمات أعضائها جميعاً، صوناً لاستقلالية الموقف وحرية القرار الوطني بعيداً عن أي ارتهان.',
+                image: createMediaArtworkUri('الاستقلالية والتمويل الذاتي', 'المصاريف والمواقف من الأعضاء جميعاً', 'statements')
+            },
+            {
+                id: 'm-3',
+                date: '2026/11/03',
+                category: 'field',
+                categoryName: 'الميدان',
+                title: 'تحركات ميدانية وحوارات شبابية في المحافظات',
+                summary: 'تواصل مباشر مع الشباب والمواطنين لتعزيز الوعي والمبادرات المجتمعية.',
+                body: 'نفذت فرق حركة إيرس الوطنية لقاءات ميدانية وحوارية في عدد من المحافظات العراقية لمتابعة شؤون الشباب وطرح مبادرات عملية تخدم المجتمع.',
+                image: createMediaArtworkUri('الحراك الميداني والشبابي', 'لقاءات وحوارات في المحافظات العراقية', 'field')
+            }
+        ];
+
+        const SIGNATURE_STEPS_3 = [
+            {
+                step: 1,
+                title: '1. رسم زهرة الأيرس العلوية والبتلات',
+                detail: 'ابدأ برسم البتلة الوسطى العلوية المتدلية برقة، ثم أضف البتلة اليسرى واليمنى المنحنيتين للخارج، مع إبقاء الخطوط ناعمة ومتصلة دون تقطع حاد.'
+            },
+            {
+                step: 2,
+                title: '2. سحب الساق والأوراق الجانبية',
+                detail: 'انزل بساق الزهرة نحو الأسفل بانسيابية، واسحب ورقة جانبية رشيقة على اليسار لتشكّل قاعدة التوازن بين الزهرة والتوقيع.'
+            },
+            {
+                step: 3,
+                title: '3. الانطلاق بالحلقة والخط التوقيعي الطويل',
+                detail: 'من أسفل الساق، ارسم حلقة واسعة متجهة نحو اليسار ثم عد صعوداً لتكوين قوس التوقيع، واختمه بتموجات حروف متصلة تمتد بخط طويل ثابت نحو اليمين.'
+            }
+        ];
+
+        const FOUNDER_ITEM = {
+            id: 'founder',
+            name: 'أمجد كريم محمود',
+            role: 'المؤسس-رئيس المجلس الوطني',
+            bio: 'لم تُنشر نبذة',
+            tasks: 'لم تُنشر نبذة'
+        };
+
+        const LEADERS_4 = [
+            { id: 'l-1', name: '-', role: 'رئيس المكتب السياسي', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة' },
+            { id: 'l-2', name: '-', role: 'الأمين العام', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة' },
+            { id: 'l-3', name: 'كرار عباس العزاوي', role: 'رئيس الهيئة التنظيمية', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة' },
+            { id: 'l-4', name: '-', role: 'نائب رئيس الحركة', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة' }
+        ];
+
+        const COUNCIL_8 = [
+            { id: 'c-1', name: 'كمال الدين مصطفى', role: 'مدير المركز الاعلامي', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة' },
+            { id: 'c-2', name: '-', role: 'مدير الميدان', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة' },
+            { id: 'c-3', name: '-', role: 'مدير التخطيط الاستراتيجي', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة' },
+            { id: 'c-4', name: '-', role: 'مدير العلاقات العامة', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة' },
+            { id: 'c-5', name: '-', role: 'مدير الشؤون الشبابية', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة' },
+            { id: 'c-6', name: '-', role: 'مدير الإعلام الرقمي', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة' },
+            { id: 'c-7', name: '-', role: 'مدير التنمية المجتمعية', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة' },
+            { id: 'c-8', name: '-', role: 'مدير المتابعة والتنسيق', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة' }
+        ];
+
+        const IRIS_PILLARS = [
+            {
+                id: 'mithaq',
+                title: 'الميثاق',
+                hint: 'لماذا الميثاق؟ وما الذي يرسخه في مسيرة الحركة؟',
+                body: 'لماذا الميثاق؟ لأن العمل الوطني الجاد يحتاج إلى وثيقة مرجعية واضحة تحفظ الثوابت، وتضبط المسار، وتضمن التزام الجميع بالمبادئ والقيم التي قامت عليها الحركة منذ تأسيسها. الميثاق هو العهد الذي يجمع الأعضاء على خدمة الوطن بنزاهة وإخلاص.'
+            },
+            {
+                id: 'watan',
+                title: 'الوطن',
+                hint: 'العراق بوصفه الهوية الجامعة والغاية العليا',
+                body: 'الوطن هو الأرض والتاريخ والذاكرة والمستقبل المشترك لكل العراقيين. في حركة إيرس الوطنية، يُنظر إلى العراق كقيمة جامعة تتجاوز كل الانقسامات، وواجب يقتضي العمل الدؤوب لحماية سيادته وتعزيز استقراره وازدهاره.'
+            },
+            {
+                id: 'aqida',
+                title: 'العقيدة',
+                hint: 'الإيمان الراسخ بالقيم الوطنية والإنسانية والأخلاقية',
+                body: 'نعني بالعقيدة الإيمان الراسخ بالمبادئ والقيم التي تحكم سلوكنا الوطني: الإيمان بحق الإنسان في الكرامة والحرية، وبقوة الشباب في التغيير الإيجابي، وبأن الصدق والثبات هما أساس النهضة الحقيقية.'
+            },
+            {
+                id: 'nasab',
+                title: 'النسب',
+                hint: 'الامتداد الحضاري والانتماء الأصيل لأرض الرافدين',
+                body: 'نسبنا الوطني والحضاري يمتد إلى أرض الرافدين وتاريخها العريق، وإلى تضحيات الأجيال التي حافظت على كرامة هذا البلد. الانتماء لهذا النسب الأصيل يمنحنا فخراً ومسؤولية بأن نكون أوفياء لتاريخنا وصُنّاعاً لمستقبل يليق به.'
+            }
+        ];
+
+        const WHO_IS_IRIS = [
+            {
+                id: 'w1',
+                title: 'من نحن',
+                body: 'نحن حركة إيرس الوطنية؛ حركة شبابية وطنية مستقلة تأسست في 3 تشرين الأول 2026، تضم شباباً ومواطنين عراقيين يعملون بروح الفريق لبناء دولة قوية ومجتمع متماسك.'
+            },
+            {
+                id: 'w2',
+                title: 'لماذا تأسست حركة إيرس الوطنية',
+                body: 'تأسست الحركة لإيجاد إطار وطني شبابي مستقل يجمع الطاقات الفاعلة، ويطرح رؤى واقعية ومسؤولة، ويعزز الوعي والمشاركة الإيجابية في خدمة المجتمع والوطن.'
+            },
+            {
+                id: 'w3',
+                title: 'ما الذي نسعى إليه',
+                body: 'نسعى إلى بناء واقع أفضل يرتكز على سيادة القانون، التنمية المستدامة، تمكين الشباب والمرأة، تطوير التعليم والبيئة، وتحقيق العدالة وتكافؤ الفرص لكل العراقيين.'
+            },
+            {
+                id: 'w4',
+                title: 'بماذا نؤمن',
+                body: 'نؤمن بأن العراق يستحق الأفضل دائماً، وبأن الشباب هم صُنّاع الغد، وبأن الاستقلالية والعمل السلمي والشفافية هي السبيل الحقيقي لصناعة النهضة.'
+            },
+            {
+                id: 'w5',
+                title: 'حكاية إيرس',
+                body: 'بدأت حكاية إيرس من فكرة ونواة حملها المؤسس أمجد كريم محمود، الذي ينظر إلى مستقبل العراق بروح الأمل والبناء؛ يرى عراقاً قوياً مرفوع الهامة، مستقراً في مؤسساته، مزدهراً بأبنائه. ومن هنا وُلدت حركة إيرس الوطنية لتصنع مساراً يبني مستقبلاً مشرقاً لعراق عظيم، لتبقى الحرية إرثاً حقيقياً لا حلماً للأجيال.'
+            }
+        ];
+
+        const DIRECTIVES_15 = [
+            {
+                group: 'أولاً: الهوية والرمز والاستقلالية (1 — 3)',
+                items: [
+                    { n: 1, title: 'لماذا الإيرس؟', body: 'اخترنا زهرة الإيرس لأنها تجمع بين رقة الجمال وقوة البقاء في البيئات المتنوعة؛ فهي رمز للتجدد، الصفاء الفكري، والوحدة الوطنية التي تتجاوز الانقسامات وتمنح العمل العام هوية أصيلة نابضة بالحياة.' },
+                    { n: 2, title: 'لماذا نهضة فكرية رافدية؟', body: 'لأن العراق وبلاد الرافدين لم ينهضا يوماً بالارتجال أو الشعارات العابرة، بل بالفكر العميق، والعلم، والوعي الحضاري المتجذر في أرض صنعت الكتابة والقانون والمدنية، لتكون نهضة حاضرة تنظر للمستقبل بثقة.' },
+                    { n: 3, title: 'كيف نحمي استقلالية القرار الوطني؟', body: 'نحمي استقلالية القرار من خلال التمويل الذاتي من الأعضاء جميعاً، والشفافية المؤسسية، والالتزام بالمعايير الوطنية الخالصة بحيث لا يُشترى موقف ولا يُملى قرار من خارج إرادة الوطن.' }
+                ]
+            },
+            {
+                group: 'ثانياً: الدولة والقانون والعمل المدني (4 — 6)',
+                items: [
+                    { n: 4, title: 'ما دور الشباب في بناء الدولة والمؤسسات؟', body: 'الشباب هم العمود الفقري لأي تحول حقيقي؛ ودورهم لا يقتصر على الحماس بل يمتد إلى التخطيط، والكفاءة، والرقابة البناءة، والمشاركة الفاعلة في ترسيخ مؤسسات دولة عادلة تخدم المواطن وتصون كرامته.' },
+                    { n: 5, title: 'لماذا نتمسك بالعمل السلمي والمدني المنظم؟', body: 'لأن البناء المستدام لا يتحقق إلا عبر الحوار المسؤول، واحترام القانون، وتنظيم الطاقات المجتمعية في أطر مدنية واضحة تحمي المجتمع وتدفع بعجلة الإصلاح بثبات.' },
+                    { n: 6, title: 'كيف نرسخ الشفافية والنزاهة في الأداء؟', body: 'نرسخ الشفافية بجعل الوضوح قاعدة ثابتة في القرار والخطاب والعمل التنظيمي، وبإخضاع كل مبادرة لمعايير المساءلة الأخلاقية والوطنية التي تصون ثقة الناس.' }
+                ]
+            },
+            {
+                group: 'ثالثاً: الكرامة والعدالة والوعي المجتمعي (7 — 9)',
+                items: [
+                    { n: 7, title: 'كيف نصون كرامة المواطن ونعزز العدالة الاجتماعية؟', body: 'من خلال الدفاع عن تكافؤ الفرص، واحترام حقوق الإنسان، والعمل على بيئة تضمن العيش الكريم والعمل اللائق لكل مواطن دون إقصاء أو تمييز.' },
+                    { n: 8, title: 'لماذا نولي الوعي الثقافي والفكري أولوية؟', body: 'لأن الوعي المستنير هو الحصن الأول أمام التضليل والانقسام؛ فالمجتمع الواعي القادر على النقد الموضوعي والحوار الهادئ هو الأقدر على حماية خياراته ومستقبله.' },
+                    { n: 9, title: 'كيف نربط الأصالة بالانفتاح المعرفي الحديث؟', body: 'نعتز بجذورنا الرافدية والتاريخية دون انغلاق، وننفتح على العلوم والتجارب الحديثة بروح نقدية واعية توظف أدوات العصر لخدمة الإنسان والوطن.' }
+                ]
+            },
+            {
+                group: 'رابعاً: التنمية والبيئة والتكافل (10 — 12)',
+                items: [
+                    { n: 10, title: 'ما رؤيتنا للتنمية الاقتصادية المستدامة؟', body: 'نرى التنمية كمسار إنتاجي متوازن يدعم المبادرات الشابة، ويعزز الكفاءات المحلية، ويحول الموارد والطاقات إلى قيمة حقيقية ومستدامة للأجيال.' },
+                    { n: 11, title: 'لماذا تُعد حماية البيئة والماء واجباً وطنياً؟', body: 'لأن الأرض والماء والمناخ هي شريان الحياة ومستقبل الأبناء؛ وحمايتها مسؤولية أخلاقية ووطنية تتطلب وعياً يومياً وسياسات تحفظ التوازن البيئي.' },
+                    { n: 12, title: 'كيف نقوي التكافل والتضامن بين أبناء المجتمع؟', body: 'عبر المبادرات الاجتماعية والخدمية والإنسانية التي تترجم روح الأخوة الوطنية إلى أفعال ملموسة تساند الفئات المحتاجة وتعزز التماسك المجتمعي.' }
+                ]
+            },
+            {
+                group: 'خامساً: الرؤية بعيدة المدى وإرث الأجيال (13 — 15)',
+                items: [
+                    { n: 13, title: 'لماذا نفضل التخطيط بعيد المدى على الحلول المؤقتة؟', body: 'لأن الحلول السطحية المؤقتة تؤجل المشكلات ولا تعالج جذورها، بينما التخطيط الاستراتيجي يبني قواعد متينة قادرة على الصمود أمام المتغيرات.' },
+                    { n: 14, title: 'ما أهمية الذوق العام والأخلاق في الخطاب الوطني؟', body: 'الخطاب الراقي والانضباط الأخلاقي يعكسان نضج الفكرة واحترام الجمهور، ويجعلان الاختلاف وسيلة لإثراء الرأي لا سبباً للتجريح أو الفوضى.' },
+                    { n: 15, title: 'لماذا الحرية إرث لا حلماً للأجيال؟', body: 'لأن الحرية والكرامة الحقيقية لا ينبغي أن تظل مجرد أمنية مؤجلة في الوجدان، بل يجب أن تتحول بالعمل والوعي والثبات إلى إرث راسخ ومصون تتوارثه الأجيال.' }
+                ]
+            }
+        ];
+
+        const FAQS_15 = [
+            {
+                group: 'أولاً: التأسيس والقيادة والمستشار القانوني',
+                items: [
+                    { n: 1, q: 'من هو مؤسس حركة إيرس الوطنية؟', a: 'مؤسس حركة إيرس الوطنية ورئيس المجلس الوطني هو أمجد كريم محمود، وهو صاحب الفكرة والنواة الأولى التي انطلقت منها الحركة لبناء مستقبل وطني مشرق.' },
+                    { n: 2, q: 'متى تأسست حركة إيرس الوطنية؟', a: 'تأسست حركة إيرس الوطنية في 3 تشرين الأول 2026 كحركة شبابية وطنية مستقلة تهدف إلى خدمة المجتمع وبناء مستقبل أفضل للأجيال.' },
+                    { n: 3, q: 'من هو المستشار القانوني لحركة إيرس الوطنية؟', a: 'المستشار القانوني لحركة إيرس الوطنية هو جعفر كرار البحراني، الذي يتولى الإسناد والمشورة القانونية لضمان انسجام أعمال الحركة مع الدستور والقانون.' },
+                    { n: 4, q: 'ما هي طبيعة حركة إيرس الوطنية؟', a: 'هي حركة شبابية وطنية مستقلة تؤمن بالعمل المدني السلمي، وسيادة القانون، وتعزيز روح المواطنة والانتماء الوطني.' },
+                    { n: 5, q: 'لماذا سُمّيت الحركة بـ (إيرس)؟', a: 'استلهاماً لزهرة الإيرس البنفسجية التي ترمز للسمو، النقاء، التجدد، والوحدة الوطنية.' }
+                ]
+            },
+            {
+                group: 'ثانياً: المصاريف، المواقف، والشفافية',
+                items: [
+                    { n: 6, q: 'من أين تأتي مصاريف الحركة وتمويل أنشطتها؟', a: 'المصاريف من عندنا نحن الأعضاء جميعاً؛ فالحركة تعتمد على مساهمات أعضائها الذاتية الطوعية حفاظاً على استقلاليتها ونقاء قرارها.' },
+                    { n: 7, q: 'كيف تحدد حركة إيرس الوطنية مواقفها؟', a: 'تحدد الحركة مواقفها بناءً على المصلحة الوطنية العليا، ومبادئها الفكرية، ومؤسساتها التنظيمية بعيداً عن أي ضغوط خارجية.' },
+                    { n: 8, q: 'هل تشارك الحركة في المبادرات المجتمعية والخدمية؟', a: 'نعم، تولي الحركة اهتماماً كبيراً بالمبادرات الشبابية، التوعوية، البيئية، والمجتمعية في مختلف المحافظات.' },
+                    { n: 9, q: 'كيف يتم الحفاظ على استقلال قرار الحركة؟', a: 'من خلال الاعتماد الذاتي للأعضاء، والالتزام بالنظام الداخلي، ورفض أي ارتباطات تمس استقلالية القرار الوطني.' },
+                    { n: 10, q: 'أين تُنشر بيانات الحركة ومواقفها الرسمية؟', a: 'تُنشر كافة الأخبار والبيانات والتغطيات الميدانية عبر صفحة المركز الإعلامي المستقلة في الموقع.' }
+                ]
+            },
+            {
+                group: 'ثالثاً: العضوية والمشاركة المستقبلية',
+                items: [
+                    { n: 11, q: 'كيف يمكنني الانضمام إلى حركة إيرس الوطنية؟', a: 'عبر الضغط على "انضم معنا" في القائمة الجانبية أو أسفل الصفحة الرئيسية وإكمال خطوات التسجيل.' },
+                    { n: 12, q: 'ماذا يحدث بعد إتمام خطوات الانضمام؟', a: 'تظهر لك قائمة انتظار توضح الخطوات الثلاث وعليها علامة صح، ويتحول زر الانضمام إلى "انتقل إلى ملفك الشخصي" لمتابعة حالة الطلب.' },
+                    { n: 13, q: 'متى تظهر هوية الحركة وشارة عضو معتمد؟', a: 'عند قبول الطلب واعتماده تظهر في الملف الشخصي هوية الحركة وعليها شارة "عضو معتمد".' },
+                    { n: 14, q: 'هل يوجد دليل قانوني يوضح إطار عمل الحركة؟', a: 'نعم، توجد صفحة "الدليل القانوني" التي تضم 7 محاور مستندة إلى الدستور والقانون العراقي.' },
+                    { n: 15, q: 'كيف يمكن تثبيت الموقع كتطبيق على الآيفون أو الأندرويد؟', a: 'من أسفل القائمة الجانبية اختر "تثبيت التطبيق للآيفون" أو "تثبيت التطبيق للأندرويد" واتبع الخطوات البسيطة لإضافته إلى الشاشة الرئيسية.' }
+                ]
+            }
+        ];
+
+        const LEGAL_7 = [
+            { num: 1, title: 'حرية التعبير', lawRef: 'الدستور العراقي لعام 2005 — المادة (38 / أولاً)', summary: 'كفالة حرية التعبير عن الرأي بكل الوسائل بما لا يخل بالنظام العام والآداب.', detail: 'يكفل الدستور العراقي حرية التعبير عن الرأي باعتبارها ركيزة أساسية في الحياة المدنية والوطنية، وتمارس حركة إيرس الوطنية حق التعبير بمسؤولية واحترام للقانون.' },
+            { num: 2, title: 'الآداب والذوق العام', lawRef: 'الدستور العراقي لعام 2005 — المواد (37 و38) والقوانين النافذة', summary: 'الالتزام بالآداب العامة وصون الذوق العام واحترام كرامة المواطنين.', detail: 'تؤكد المبادئ القانونية والدستورية على ضرورة احترام الذوق العام والآداب المجتمعية وكرامة الإنسان في كل نشاط أو خطاب عام.' },
+            { num: 3, title: 'حرية التفكير', lawRef: 'الدستور العراقي لعام 2005 — المادة (42)', summary: 'حرية الفكر والضمير والبحث العلمي وطرح الرؤى الفكرية بمسؤولية.', detail: 'تستند النهضة الفكرية إلى حرية التفكير والاجتهاد البنّاء في طرح الأفكار التنموية والوطنية ضمن الأطر الدستورية والقانونية.' },
+            { num: 4, title: 'دعم المجتمع والمنظمات غير الحكومية', lawRef: 'الدستور العراقي لعام 2005 — المادة (45 / ثانياً) وقانون رقم (12) لسنة 2010', summary: 'تنظيم عمل منظمات المجتمع المدني وتعزيز المبادرات المجتمعية والتطوعية.', detail: 'ينظم القانون العراقي عمل المنظمات والمبادرات المدنية لدعم المجتمع وخدمة الصالح العام وفق ضوابط الشفافية والقانون.' },
+            { num: 5, title: 'المنظمات الحكومية', lawRef: 'الدستور العراقي لعام 2005 — أحكام السلطات والمؤسسات والهيئات العامة', summary: 'إطار عمل المؤسسات والهيئات الحكومية وخدمة المواطنين وفق القانون.', detail: 'تعمل المؤسسات الحكومية وفق الدستور والقوانين الإدارية لخدمة المواطنين، وتحرص الحركة على احترام الأطر المؤسسية وتعزيز ثقافة الإصلاح والخدمة.' },
+            { num: 6, title: 'حق تأسيس الحركة للمواطنين', lawRef: 'الدستور العراقي لعام 2005 — المادة (39 / أولاً)', summary: 'حق المواطنين في تأسيس الجمعيات والكيانات والانضمام إليها وفق القانون.', detail: 'تكفل المادة (39) من الدستور العراقي حق المواطنين في تأسيس الكيانات والجمعيات والانضمام إليها، وهو الأساس القانوني للعمل المنظم.' },
+            { num: 7, title: 'المعاهدات الدولية والمصادر الرسمية', lawRef: 'الدستور العراقي لعام 2005 — المادة (8) وجريدة الوقائع العراقية الرسمية', summary: 'الاستناد إلى النصوص الدستورية والتشريعات المنشورة رسمياً والاتفاقيات المصدقة.', detail: 'تُستمد المرجعية القانونية من الدستور، القوانين المنشورة في جريدة الوقائع العراقية، والالتزامات الدولية المصدقة أصولياً.' }
+        ];
+
+        const IPHONE_STEPS_3 = [
+            {
+                step: 1,
+                title: 'الخطوة الأولى: فتح الموقع عبر متصفح سفاري (Safari) والضغط على زر المشاركة',
+                detail: 'افتح رابط موقع حركة إيرس الوطنية باستخدام متصفح Safari الأساسي في جهاز الآيفون، ثم اضغط على أيقونة "المشاركة" (مربع يخرج منه سهم للأعلى) الموجودة في الشريط السفلي للشاشة.'
+            },
+            {
+                step: 2,
+                title: 'الخطوة الثانية: اختيار "إضافة إلى الشاشة الرئيسية" (Add to Home Screen)',
+                detail: 'اسحب قائمة خيارات المشاركة إلى الأعلى قليلاً حتى تجد خيار "إضافة إلى الشاشة الرئيسية" (Add to Home Screen) وبجانبه أيقونة علامة الجمع (+)، ثم اضغط عليه.'
+            },
+            {
+                step: 3,
+                title: 'الخطوة الثالثة: تأكيد الاسم والضغط على "إضافة" (Add)',
+                detail: 'سيظهر لك اسم التطبيق "حركة إيرس الوطنية" مع أيقونة زهرة الإيرس؛ اضغط على زر "إضافة" (Add) في الزاوية العلوية، وستظهر أيقونة التطبيق مباشرة على شاشة الآيفون الرئيسية كأي تطبيق مستقل.'
+            }
+        ];
+
+        const ANDROID_STEPS_3 = [
+            {
+                step: 1,
+                title: 'الخطوة الأولى: فتح الموقع في متصفح كروم (Google Chrome) والضغط على القائمة',
+                detail: 'افتح رابط موقع حركة إيرس الوطنية عبر متصفح Chrome على هاتف الأندرويد، ثم اضغط على زر القائمة الثلاثي النقاط (⋮) في أعلى الزاوية.'
+            },
+            {
+                step: 2,
+                title: 'الخطوة الثانية: اختيار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية"',
+                detail: 'من القائمة المنسدلة، اختر "تثبيت التطبيق" (Install app) أو "إضافة إلى الشاشة الرئيسية" (Add to Home screen).'
+            },
+            {
+                step: 3,
+                title: 'الخطوة الثالثة: تأكيد التثبيت وإضافة الأيقونة إلى الشاشة الرئيسية',
+                detail: 'اضغط على "تثبيت" أو "إضافة" في نافذة التأكيد، وستُضاف أيقونة حركة إيرس الوطنية مباشرة إلى شاشة الأندرويد الرئيسية للوصول السريع.'
+            }
+        ];
+
+        /**
+         * =====================================================================
+         * 2. State Management & Safe Persistence
+         * =====================================================================
+         */
+        function loadSavedMedia() {
+            try {
+                const raw = localStorage.getItem('iris_v4_media');
+                const parsed = raw ? JSON.parse(raw) : null;
+                return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...DEFAULT_MEDIA];
+            } catch (err) {
+                return [...DEFAULT_MEDIA];
+            }
+        }
+
+        function loadSavedApplication() {
+            try {
+                const raw = localStorage.getItem('iris_v4_app');
+                return raw ? JSON.parse(raw) : null;
+            } catch (err) {
+                return null;
+            }
+        }
+
+        const state = {
+            lang: localStorage.getItem('iris_v4_lang') === 'en' ? 'en' : 'ar',
+            theme: localStorage.getItem('iris_v4_theme') === 'light' ? 'light' : 'dark',
+            route: 'home',
+            mediaTab: 'all',
+            slideIndex: 0,
+            programTab: 'directives',
+            homeDrawer: null,
+            sigPanel: null, // 'steps' | 'founder' | 'practice' | null
+            sigPlaying: true,
+            sigAnimSeed: 1,
+            padTool: 'pen', // 'pen' | 'eraser'
+            padGhostGuide: true,
+            openAccordions: { 'ios-1': true, 'and-1': true },
+            mediaList: loadSavedMedia(),
+            joinStep: 1,
+            joinDraft: {
+                fullName: '',
+                birthYear: '2000',
+                birthMonth: '01',
+                birthDay: '01',
+                governorate: 'بغداد',
+                area: '',
+                landmark: '',
+                phone: '',
+                reason: '',
+                email: '',
+                password: '',
+                verifyCode: '',
+                generatedCode: '591842',
+                avatarDataUrl: ''
+            },
+            application: loadSavedApplication()
+        };
+
+        const ADMIN_NEWS_PASSCODE = '203917';
+        let autoSlideTimer = null;
+        let toastTimer = null;
+
+        // Practice canvas state
+        let padCanvas = null;
+        let padCtx = null;
+        let padDrawing = false;
+        let padLastPt = null;
+
+        function t(key) {
+            const val = (I18N[state.lang] && I18N[state.lang][key]) || I18N.ar[key] || key;
+            if (state.lang === 'en') {
+                const enOverrides = {
+                    homeDirectivesSub: '15 reflective questions with expandable explanations',
+                    homeFaqSub: '15 common questions with clear expandable answers',
+                    homeAccordionHint: 'Tap any question to expand or collapse its explanation',
+                    closePanel: 'Close'
+                };
+                if (enOverrides[key]) return enOverrides[key];
+            }
+            const arOverrides = {
+                homeDirectivesSub: '15 سؤالاً فكرياً بسندانات منسدلة وشرح وافٍ',
+                homeFaqSub: '15 سؤالاً شائعاً بسندانات منسدلة وإجابات واضحة',
+                homeAccordionHint: 'اضغط على أي سؤال لإنزال سندانته وقراءة شرحه',
+                closePanel: 'إغلاق'
+            };
+            return arOverrides[key] || val;
+        }
+
+        function createMediaArtworkUri(title, subtitle, category) {
+            const palette = {
+                news: { c1: '#4C1D95', c2: '#7C3AED', accent: '#E9D5FF' },
+                statements: { c1: '#31105F', c2: '#6D28D9', accent: '#DDD6FE' },
+                field: { c1: '#3B0764', c2: '#9333EA', accent: '#F3E8FF' }
+            };
+            const themeColors = palette[category] || palette.news;
+            const safeTitle = String(title || '').replace(/[<>&"]/g, '');
+            const safeSub = String(subtitle || '').replace(/[<>&"]/g, '');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
+                <defs>
+                    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="${themeColors.c1}"/>
+                        <stop offset="55%" stop-color="${themeColors.c2}"/>
+                        <stop offset="100%" stop-color="#1E0B4B"/>
+                    </linearGradient>
+                </defs>
+                <rect width="1200" height="700" fill="url(#bg)"/>
+                <circle cx="980" cy="150" r="220" fill="#FFFFFF" fill-opacity="0.06"/>
+                <circle cx="200" cy="580" r="260" fill="#D8B4FE" fill-opacity="0.08"/>
+                <g transform="translate(940, 350)" fill="${themeColors.accent}" fill-opacity="0.22">
+                    <path d="M0 -135C-32 -75 -45 -25 -35 20C-25 55 -10 72 0 78C10 72 25 55 35 20C45 -25 32 -75 0 -135Z"/>
+                    <path d="M-35 12C-95 -12 -145 5 -150 48C-155 90 -105 112 -52 88C-32 78 -22 60 -18 40Z"/>
+                    <path d="M35 12C95 -12 145 5 150 48C155 90 105 112 52 88C32 78 22 60 18 40Z"/>
+                </g>
+                <rect x="76" y="150" width="8" height="400" rx="4" fill="#FACC15"/>
+                <text x="115" y="295" fill="#FFFFFF" font-family="Cairo, Arial, sans-serif" font-size="48" font-weight="900">${safeTitle}</text>
+                <text x="115" y="365" fill="${themeColors.accent}" font-family="Cairo, Arial, sans-serif" font-size="28" font-weight="700">${safeSub}</text>
+                <text x="115" y="520" fill="#E9D5FF" fill-opacity="0.75" font-family="Cairo, Arial, sans-serif" font-size="22" font-weight="700">حركة إيرس الوطنية • Iris National Movement</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function resolveMediaImage(item) {
+            if (!item) return createMediaArtworkUri('حركة إيرس الوطنية', 'المركز الإعلامي', 'news');
+            if (item.image && typeof item.image === 'string' && item.image.startsWith('data:image/svg+xml')) {
+                return item.image;
+            }
+            return createMediaArtworkUri(item.title, item.summary || item.date, item.category);
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const txt = document.getElementById('toast-text');
+            txt.textContent = msg;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 3200);
+        }
+
+        function applyTheme() {
+            document.documentElement.setAttribute('data-theme', state.theme);
+            if (state.theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon-moon').classList.add('hidden');
+                document.getElementById('theme-icon-sun').classList.remove('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('theme-icon-moon').classList.remove('hidden');
+                document.getElementById('theme-icon-sun').classList.add('hidden');
+            }
+        }
+
+        function toggleTheme() {
+            state.theme = state.theme === 'light' ? 'dark' : 'light';
+            localStorage.setItem('iris_v4_theme', state.theme);
+            applyTheme();
+        }
+
+        function applyLanguageDirection() {
+            const isAr = state.lang === 'ar';
+            document.documentElement.lang = isAr ? 'ar' : 'en';
+            document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+            const sidebar = document.getElementById('sidebar-panel');
+            const isOpen = sidebar.dataset.open === 'true';
+
+            if (isAr) {
+                sidebar.classList.remove('left-0', 'border-r', '-translate-x-full');
+                sidebar.classList.add('right-0', 'border-l');
+                if (!isOpen) sidebar.classList.add('translate-x-full');
+            } else {
+                sidebar.classList.remove('right-0', 'border-l', 'translate-x-full');
+                sidebar.classList.add('left-0', 'border-r');
+                if (!isOpen) sidebar.classList.add('-translate-x-full');
+            }
+
+            document.getElementById('brand-title-text').textContent = t('brandName');
+            document.getElementById('sidebar-brand').textContent = t('brandName');
+            document.getElementById('lang-btn-label').textContent = t('langToggle');
+            document.getElementById('sidebar-iphone-label').textContent = t('navIphone');
+            document.getElementById('sidebar-android-label').textContent = t('navAndroid');
+            document.getElementById('footer-motto').textContent = t('footerMotto');
+            document.getElementById('lm-img-label').textContent = t('unknownPhoto');
+            document.getElementById('lm-bio-label').textContent = t('bioLabel');
+            document.getElementById('lm-tasks-label').textContent = t('tasksLabel');
+            renderSidebarLinks();
+        }
+
+        function toggleLanguage() {
+            state.lang = state.lang === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('iris_v4_lang', state.lang);
+            applyLanguageDirection();
+            renderPage();
+        }
+
+        function openSidebar() {
+            const overlay = document.getElementById('sidebar-overlay');
+            const panel = document.getElementById('sidebar-panel');
+            overlay.classList.remove('hidden');
+            panel.dataset.open = 'true';
+            panel.classList.remove('translate-x-full', '-translate-x-full');
+        }
+
+        function closeSidebar() {
+            const overlay = document.getElementById('sidebar-overlay');
+            const panel = document.getElementById('sidebar-panel');
+            overlay.classList.add('hidden');
+            panel.dataset.open = 'false';
+            if (state.lang === 'ar') {
+                panel.classList.add('translate-x-full');
+            } else {
+                panel.classList.add('-translate-x-full');
+            }
+        }
+
+        function sidebarNavigate(route) {
+            closeSidebar();
+            navigateTo(route);
+        }
+
+        function renderSidebarLinks() {
+            const nav = document.getElementById('sidebar-nav-links');
+            const joinLabel = state.application ? t('navProfile') : t('navJoin');
+
+            const links = [
+                { id: 'home', label: t('navHome') },
+                { id: 'about', label: t('navAbout') },
+                { id: 'discover', label: t('navDiscover') },
+                { id: 'faq', label: t('navFaq'), programTab: 'faq' },
+                { id: 'directives', label: t('navDirectives'), programTab: 'directives' },
+                { id: 'media', label: t('navMedia') },
+                { id: 'structure', label: t('navStructure') },
+                { id: 'legal', label: t('navLegal') },
+                { id: 'program', label: t('navProgram') },
+                { id: 'contact', label: t('navContact') },
+                { id: 'join', label: joinLabel, highlight: true }
+            ];
+
+            nav.innerHTML = links.map(item => {
+                const isActive = state.route === item.id || (item.programTab && state.route === 'program' && state.programTab === item.programTab);
+                const clickHandler = item.programTab
+                    ? `sidebarNavigateProgram('${item.programTab}')`
+                    : `sidebarNavigate('${item.id}')`;
+
+                return `
+                <button onclick="${clickHandler}" class="w-full text-start px-4 py-3 rounded-2xl text-sm font-extrabold flex items-center justify-between transition-all ${isActive ? 'btn-iris-royal shadow-sm' : item.highlight ? 'theme-surface-alt text-purple-700 dark:text-purple-300 hover:border-purple-500' : 'hover:bg-purple-600/10'}">
+                    <span>${item.label}</span>
+                    <span class="text-xs opacity-75">${state.lang === 'ar' ? '←' : '→'}</span>
+                </button>
+            `;
+            }).join('');
+        }
+
+        function sidebarNavigateProgram(tab) {
+            state.programTab = tab;
+            closeSidebar();
+            navigateTo('program');
+        }
+
+        function navigateTo(route) {
+            state.route = route;
+            renderSidebarLinks();
+            renderPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Toggle accordion smoothly on target element without full page reload
+         */
+        function toggleAccordion(key, btnEl) {
+            const isOpen = !Boolean(state.openAccordions[key]);
+            state.openAccordions[key] = isOpen;
+
+            const collapseEl = document.getElementById('collapse-' + key);
+            if (collapseEl) {
+                collapseEl.classList.toggle('open', isOpen);
+            }
+            if (btnEl) {
+                const arrow = btnEl.querySelector('[data-accordion-arrow]');
+                if (arrow) arrow.textContent = isOpen ? '▲' : '▼';
+            }
+        }
+
+        /**
+         * Toggle side-by-side Home Page drawers for Intellectual Directives and FAQ
+         * without reloading the page.
+         */
+        function toggleHomeDrawer(drawerKey) {
+            state.homeDrawer = state.homeDrawer === drawerKey ? null : drawerKey;
+
+            const dirCollapse = document.getElementById('collapse-home-directives');
+            const faqCollapse = document.getElementById('collapse-home-faq');
+            const dirBtn = document.getElementById('home-icon-directives');
+            const faqBtn = document.getElementById('home-icon-faq');
+
+            const isDirOpen = state.homeDrawer === 'directives';
+            const isFaqOpen = state.homeDrawer === 'faq';
+
+            if (dirCollapse) dirCollapse.classList.toggle('open', isDirOpen);
+            if (faqCollapse) faqCollapse.classList.toggle('open', isFaqOpen);
+
+            if (dirBtn) {
+                dirBtn.classList.toggle('ring-2', isDirOpen);
+                dirBtn.classList.toggle('ring-purple-500', isDirOpen);
+                const indicator = dirBtn.querySelector('[data-drawer-indicator]');
+                if (indicator) indicator.textContent = isDirOpen ? '▲' : '▼';
+            }
+
+            if (faqBtn) {
+                faqBtn.classList.toggle('ring-2', isFaqOpen);
+                faqBtn.classList.toggle('ring-purple-500', isFaqOpen);
+                const indicator = faqBtn.querySelector('[data-drawer-indicator]');
+                if (indicator) indicator.textContent = isFaqOpen ? '▲' : '▼';
+            }
+        }
+
+        function renderPage() {
+            const root = document.getElementById('main-content');
+            if (autoSlideTimer) clearInterval(autoSlideTimer);
+
+            switch (state.route) {
+                case 'home':
+                    root.innerHTML = renderHomePage();
+                    startMediaAutoSlide();
+                    if (state.sigPanel === 'practice') {
+                        setTimeout(initSignaturePracticeCanvas, 40);
+                    }
+                    break;
+                case 'about':
+                    root.innerHTML = renderAboutPage();
+                    break;
+                case 'discover':
+                    root.innerHTML = renderDiscoverPage();
+                    break;
+                case 'media':
+                    root.innerHTML = renderMediaCenterPage();
+                    break;
+                case 'structure':
+                    root.innerHTML = renderStructurePage();
+                    break;
+                case 'legal':
+                    root.innerHTML = renderLegalPage();
+                    break;
+                case 'program':
+                    root.innerHTML = renderNationalProgramPage();
+                    break;
+                case 'iphone-install':
+                    root.innerHTML = renderIphoneInstallPage();
+                    break;
+                case 'android-install':
+                    root.innerHTML = renderAndroidInstallPage();
+                    break;
+                case 'contact':
+                    root.innerHTML = renderContactPage();
+                    break;
+                case 'join':
+                    root.innerHTML = renderJoinPage();
+                    break;
+                default:
+                    root.innerHTML = renderHomePage();
+            }
+        }
+
+        function purpleIrisGraphic(size = 'w-56 h-56 sm:w-64 sm:h-64') {
+            return `
+            <svg class="${size} animate-iris drop-shadow-[0_16px_38px_rgba(124,58,237,0.38)]" viewBox="0 0 240 240" fill="none">
+                <defs>
+                    <linearGradient id="pTop" x1="120" y1="16" x2="120" y2="132" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#F3E8FF"/>
+                        <stop offset="40%" stop-color="#9333EA"/>
+                        <stop offset="100%" stop-color="#4C1D95"/>
+                    </linearGradient>
+                    <linearGradient id="pSide" x1="20" y1="95" x2="220" y2="175" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#7E22CE"/>
+                        <stop offset="50%" stop-color="#9333EA"/>
+                        <stop offset="100%" stop-color="#3B0764"/>
+                    </linearGradient>
+                </defs>
+                <path d="M120 155C118 182 119 205 122 228" stroke="#5B21B6" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M98 122C62 104 22 114 18 144C14 174 52 192 88 174C102 167 110 154 114 140Z" fill="url(#pSide)" stroke="#E9D5FF" stroke-opacity="0.45" stroke-width="1.2"/>
+                <path d="M142 122C178 104 218 114 222 144C226 174 188 192 152 174C138 167 130 154 126 140Z" fill="url(#pSide)" stroke="#E9D5FF" stroke-opacity="0.45" stroke-width="1.2"/>
+                <path d="M120 124C95 142 82 178 96 208C104 224 120 222 120 222C120 222 136 224 144 208C158 178 145 142 120 124Z" fill="#581C87" stroke="#F3E8FF" stroke-opacity="0.45" stroke-width="1.2"/>
+                <path d="M120 16C98 46 82 76 86 106C89 124 104 134 120 138C136 134 151 124 154 106C158 76 142 46 120 16Z" fill="url(#pTop)" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.4"/>
+                <path d="M88 64C62 52 38 66 42 94C45 114 68 124 92 118C84 100 84 80 88 64Z" fill="#7C3AED"/>
+                <path d="M152 64C178 52 202 66 198 94C195 114 172 124 148 118C156 100 156 80 152 64Z" fill="#7C3AED"/>
+                <path d="M115 128L120 152L125 128" stroke="#FACC15" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="120" cy="126" r="3.5" fill="#FEF08A"/>
+            </svg>
+            `;
+        }
+
+        /**
+         * Pure white calligraphic Iris flower signature matching the attached image
+         * (delicate Iris flower + stem/leaf + sweeping signature flourish, NO text labels).
+         */
+        function whiteIrisCalligraphySvg(idSuffix = 'main') {
+            return `
+            <svg id="iris-sig-svg-${idSuffix}" class="w-full max-w-2xl h-44 sm:h-56 mx-auto select-none ${state.sigPlaying ? 'is-playing' : ''}" viewBox="0 0 920 340" fill="none" aria-label="Iris Signature">
+                <g class="sig-animated-group">
+                    <!-- Stroke 1: Delicate Iris Flower Blossoms -->
+                    <path class="sig-stroke sig-draw-1" stroke-width="3.6"
+                        d="M325 142
+                           C320 112, 305 78, 326 56
+                           C340 42, 356 56, 352 76
+                           C365 60, 388 66, 384 90
+                           C380 108, 356 118, 342 124
+                           C364 114, 396 118, 400 138
+                           C404 156, 378 164, 354 152
+                           C346 148, 336 145, 325 142 Z
+                           M325 142
+                           C304 128, 274 126, 266 144
+                           C260 158, 282 168, 304 156
+                           C284 168, 278 188, 296 194
+                           C312 198, 324 176, 329 156" />
+
+                    <!-- Stroke 2: Stem & Graceful Left Leaf -->
+                    <path class="sig-stroke sig-draw-2" stroke-width="3.8"
+                        d="M332 152
+                           C330 184, 326 214, 318 242
+                           M324 198
+                           C302 186, 278 192, 270 214
+                           C264 230, 286 236, 316 226" />
+
+                    <!-- Stroke 3: Sweeping Calligraphic Signature Loop & Long Horizontal Flourish -->
+                    <path class="sig-stroke sig-draw-3" stroke-width="4.2"
+                        d="M318 242
+                           C282 252, 165 292, 152 272
+                           C142 256, 188 228, 245 232
+                           C305 236, 355 246, 395 224
+                           C432 204, 462 176, 488 184
+                           C514 192, 504 228, 465 244
+                           C425 260, 375 276, 358 294
+                           C345 308, 375 304, 412 278
+                           C445 255, 472 234, 488 238
+                           C502 242, 488 266, 506 266
+                           C522 266, 534 242, 550 244
+                           C564 246, 558 264, 576 262
+                           C594 260, 616 234, 626 228
+                           C634 224, 622 252, 642 256
+                           C675 262, 755 256, 855 252" />
+                </g>
+            </svg>
+            `;
+        }
+
+        function replaySignatureAnimation() {
+            state.sigAnimSeed += 1;
+            state.sigPlaying = true;
+            const stage = document.getElementById('iris-signature-svg-host');
+            if (stage) {
+                stage.innerHTML = whiteIrisCalligraphySvg('live-' + state.sigAnimSeed);
+            }
+        }
+
+        function toggleSignaturePanel(panelName) {
+            state.sigPanel = state.sigPanel === panelName ? null : panelName;
+            renderPage();
+            if (state.sigPanel === 'practice') {
+                setTimeout(initSignaturePracticeCanvas, 50);
+            }
+        }
+
+        function triggerFounderSignature() {
+            state.sigPanel = 'founder';
+            renderPage();
+            setTimeout(() => {
+                replaySignatureAnimation();
+                showToast(t('founderSigBtn') + ': ' + t('founderName'));
+            }, 40);
+        }
+
+        function initSignaturePracticeCanvas() {
+            padCanvas = document.getElementById('sig-practice-canvas');
+            if (!padCanvas) return;
+            const rect = padCanvas.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            const width = Math.max(280, Math.floor(rect.width || 600));
+            const height = 220;
+
+            padCanvas.width = width * dpr;
+            padCanvas.height = height * dpr;
+            padCanvas.style.height = height + 'px';
+
+            padCtx = padCanvas.getContext('2d');
+            padCtx.scale(dpr, dpr);
+            padCtx.lineCap = 'round';
+            padCtx.lineJoin = 'round';
+
+            drawPracticeGhostGuide();
+
+            padCanvas.onpointerdown = function(e) {
+                padDrawing = true;
+                padLastPt = getCanvasPoint(e);
+            };
+            padCanvas.onpointermove = function(e) {
+                if (!padDrawing || !padLastPt) return;
+                const pt = getCanvasPoint(e);
+                padCtx.save();
+                if (state.padTool === 'eraser') {
+                    padCtx.globalCompositeOperation = 'destination-out';
+                    padCtx.lineWidth = 22;
+                    padCtx.strokeStyle = 'rgba(0,0,0,1)';
+                } else {
+                    padCtx.globalCompositeOperation = 'source-over';
+                    padCtx.lineWidth = 3.6;
+                    padCtx.strokeStyle = '#FFFFFF';
+                    padCtx.shadowColor = 'rgba(255, 255, 255, 0.75)';
+                    padCtx.shadowBlur = 8;
+                }
+                padCtx.beginPath();
+                padCtx.moveTo(padLastPt.x, padLastPt.y);
+                padCtx.lineTo(pt.x, pt.y);
+                padCtx.stroke();
+                padCtx.restore();
+                padLastPt = pt;
+            };
+            window.addEventListener('pointerup', stopPadDrawing);
+            window.addEventListener('pointercancel', stopPadDrawing);
+        }
+
+        function stopPadDrawing() {
+            padDrawing = false;
+            padLastPt = null;
+        }
+
+        function getCanvasPoint(e) {
+            const rect = padCanvas.getBoundingClientRect();
+            return {
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top
+            };
+        }
+
+        function drawPracticeGhostGuide() {
+            if (!padCanvas || !padCtx) return;
+            const dpr = window.devicePixelRatio || 1;
+            const w = padCanvas.width / dpr;
+            const h = padCanvas.height / dpr;
+            padCtx.clearRect(0, 0, w, h);
+
+            if (!state.padGhostGuide) return;
+
+            padCtx.save();
+            const scaleX = w / 920;
+            const scaleY = h / 340;
+            padCtx.scale(scaleX, scaleY);
+            padCtx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+            padCtx.lineWidth = 3;
+            padCtx.setLineDash([7, 7]);
+            padCtx.beginPath();
+            padCtx.moveTo(325, 142);
+            padCtx.bezierCurveTo(320, 112, 305, 78, 326, 56);
+            padCtx.bezierCurveTo(340, 42, 356, 56, 352, 76);
+            padCtx.moveTo(332, 152);
+            padCtx.lineTo(318, 242);
+            padCtx.moveTo(318, 242);
+            padCtx.bezierCurveTo(282, 252, 165, 292, 152, 272);
+            padCtx.bezierCurveTo(220, 230, 420, 250, 855, 252);
+            padCtx.stroke();
+            padCtx.restore();
+        }
+
+        function clearPracticePad() {
+            if (!padCanvas || !padCtx) return;
+            const dpr = window.devicePixelRatio || 1;
+            padCtx.clearRect(0, 0, padCanvas.width / dpr, padCanvas.height / dpr);
+            drawPracticeGhostGuide();
+        }
+
+        function togglePracticeGhost() {
+            state.padGhostGuide = !state.padGhostGuide;
+            drawPracticeGhostGuide();
+        }
+
+        function setPadTool(tool) {
+            state.padTool = tool;
+            renderPage();
+            setTimeout(initSignaturePracticeCanvas, 40);
+        }
+
+        function renewNewsButtonMarkup(extraClasses = '') {
+            return `
+            <button onclick="openNewsPasscodeModal()" class="${extraClasses} inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                <span>${t('renewNewsBtn')}</span>
+            </button>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * 3. Home Page
+         * =====================================================================
+         */
+        function renderHomePage() {
+            const slide = state.mediaList[state.slideIndex % state.mediaList.length];
+            const slideSrc = resolveMediaImage(slide);
+            const joinBtnLabel = state.application ? t('navProfile') : t('navJoin');
+            const isDirOpen = state.homeDrawer === 'directives';
+            const isFaqOpen = state.homeDrawer === 'faq';
+
+            return `
+            <section class="hero-backdrop border-b border-thm py-12 sm:py-16">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center animate-view">
+                    ${purpleIrisGraphic('w-52 h-52 sm:w-64 sm:h-64')}
+
+                    <h1 class="text-3xl sm:text-5xl font-black mt-4 tracking-tight">
+                        ${t('heroMotto')}
+                    </h1>
+                    <p class="text-sm sm:text-lg text-sec font-semibold max-w-2xl mt-2.5 leading-relaxed">
+                        ${t('heroDesc')}
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+                        <button onclick="navigateTo('discover')" class="btn-iris-royal px-6 py-3 rounded-full text-xs sm:text-sm font-extrabold shadow-md">
+                            ${t('navDiscover')}
+                        </button>
+                        <button onclick="navigateTo('structure')" class="px-6 py-3 rounded-full text-xs sm:text-sm font-extrabold theme-surface hover:border-purple-500">
+                            ${t('navStructure')}
+                        </button>
+                        <button onclick="navigateTo('legal')" class="px-6 py-3 rounded-full text-xs sm:text-sm font-extrabold theme-surface hover:border-purple-500">
+                            ${t('navLegal')}
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Side-by-Side Home Icons: Intellectual Directives & FAQ with Smooth Sandanas -->
+            <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-5">
+                <div class="grid grid-cols-2 gap-3 sm:gap-5">
+                    <button id="home-icon-directives" type="button" onclick="toggleHomeDrawer('directives')" class="theme-surface hover:border-purple-500 ${isDirOpen ? 'ring-2 ring-purple-500' : ''} rounded-3xl p-4 sm:p-6 flex items-center justify-between gap-3 text-start transition-all hover:-translate-y-0.5">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-purple-600/15 text-purple-700 dark:text-purple-300 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                </svg>
+                            </span>
+                            <div class="min-w-0">
+                                <h2 class="text-sm sm:text-lg font-black truncate">${t('navDirectives')}</h2>
+                                <p class="text-[11px] sm:text-xs text-mut truncate">${t('homeDirectivesSub')}</p>
+                            </div>
+                        </div>
+                        <span data-drawer-indicator class="text-xs font-extrabold text-purple-700 dark:text-purple-300 shrink-0">${isDirOpen ? '▲' : '▼'}</span>
+                    </button>
+
+                    <button id="home-icon-faq" type="button" onclick="toggleHomeDrawer('faq')" class="theme-surface hover:border-purple-500 ${isFaqOpen ? 'ring-2 ring-purple-500' : ''} rounded-3xl p-4 sm:p-6 flex items-center justify-between gap-3 text-start transition-all hover:-translate-y-0.5">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-purple-600/15 text-purple-700 dark:text-purple-300 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </span>
+                            <div class="min-w-0">
+                                <h2 class="text-sm sm:text-lg font-black truncate">${t('navFaq')}</h2>
+                                <p class="text-[11px] sm:text-xs text-mut truncate">${t('homeFaqSub')}</p>
+                            </div>
+                        </div>
+                        <span data-drawer-indicator class="text-xs font-extrabold text-purple-700 dark:text-purple-300 shrink-0">${isFaqOpen ? '▲' : '▼'}</span>
+                    </button>
+                </div>
+
+                <!-- Drawer 1: Intellectual Directives -->
+                <div id="collapse-home-directives" class="sandana-collapse ${isDirOpen ? 'open' : ''}">
+                    <div class="sandana-collapse-inner">
+                        <div class="theme-surface rounded-3xl p-5 sm:p-7 space-y-5">
+                            <div class="flex items-center justify-between gap-2 border-b border-thm pb-3">
+                                <div>
+                                    <h3 class="text-base sm:text-xl font-black text-purple-700 dark:text-purple-300">${t('navDirectives')}</h3>
+                                    <p class="text-xs text-mut mt-0.5">${t('homeAccordionHint')}</p>
+                                </div>
+                                <button type="button" onclick="toggleHomeDrawer('directives')" class="px-3 py-1.5 rounded-xl theme-surface-alt text-xs font-bold text-sec hover:text-purple-600">${t('closePanel')} ▲</button>
+                            </div>
+
+                            ${DIRECTIVES_15.map(grp => `
+                                <div class="space-y-2.5">
+                                    <span class="inline-block text-xs font-extrabold text-purple-700 dark:text-purple-300 bg-purple-600/15 px-3.5 py-1 rounded-xl">${grp.group}</span>
+                                    <div class="space-y-2">
+                                        ${grp.items.map(it => {
+                                            const key = 'home-dir-' + it.n;
+                                            const open = Boolean(state.openAccordions[key]);
+                                            return `
+                                            <div class="rounded-2xl theme-surface-alt overflow-hidden">
+                                                <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start hover:bg-purple-600/5 transition-colors">
+                                                    <span class="text-xs sm:text-sm font-extrabold">${it.n}) ${it.title}</span>
+                                                    <span data-accordion-arrow class="text-purple-700 dark:text-purple-300 text-xs shrink-0">${open ? '▲' : '▼'}</span>
+                                                </button>
+                                                <div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}">
+                                                    <div class="sandana-collapse-inner">
+                                                        <p class="px-4 pb-4 pt-2 text-xs sm:text-sm text-sec leading-relaxed border-t border-thm">${it.body}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drawer 2: FAQ -->
+                <div id="collapse-home-faq" class="sandana-collapse ${isFaqOpen ? 'open' : ''}">
+                    <div class="sandana-collapse-inner">
+                        <div class="theme-surface rounded-3xl p-5 sm:p-7 space-y-5">
+                            <div class="flex items-center justify-between gap-2 border-b border-thm pb-3">
+                                <div>
+                                    <h3 class="text-base sm:text-xl font-black text-purple-700 dark:text-purple-300">${t('navFaq')}</h3>
+                                    <p class="text-xs text-mut mt-0.5">${t('homeAccordionHint')}</p>
+                                </div>
+                                <button type="button" onclick="toggleHomeDrawer('faq')" class="px-3 py-1.5 rounded-xl theme-surface-alt text-xs font-bold text-sec hover:text-purple-600">${t('closePanel')} ▲</button>
+                            </div>
+
+                            ${FAQS_15.map(grp => `
+                                <div class="space-y-2.5">
+                                    <span class="inline-block text-xs font-extrabold text-purple-700 dark:text-purple-300 bg-purple-600/15 px-3.5 py-1 rounded-xl">${grp.group}</span>
+                                    <div class="space-y-2">
+                                        ${grp.items.map(it => {
+                                            const key = 'home-faq-' + it.n;
+                                            const open = Boolean(state.openAccordions[key]);
+                                            return `
+                                            <div class="rounded-2xl theme-surface-alt overflow-hidden">
+                                                <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start hover:bg-purple-600/5 transition-colors">
+                                                    <span class="text-xs sm:text-sm font-extrabold">${it.n}) ${it.q}</span>
+                                                    <span data-accordion-arrow class="text-purple-700 dark:text-purple-300 text-xs shrink-0">${open ? '▲' : '▼'}</span>
+                                                </button>
+                                                <div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}">
+                                                    <div class="sandana-collapse-inner">
+                                                        <p class="px-4 pb-4 pt-2 text-xs sm:text-sm text-sec leading-relaxed border-t border-thm">${it.a}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-black">${t('mediaTitle')}</h2>
+                        <p class="text-xs text-mut">${t('mediaSub')}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="navigateTo('media')" class="btn-iris-royal px-4 py-2 rounded-xl text-xs font-extrabold">
+                            ${t('openMediaBtn')}
+                        </button>
+                    </div>
+                </div>
+
+                <div class="theme-surface rounded-3xl overflow-hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-12">
+                        <div class="md:col-span-5 relative h-60 md:h-auto min-h-[240px] overflow-hidden bg-purple-950/30">
+                            <img key="home-slide-${slide.id}-${state.slideIndex}" src="${slideSrc}" alt="${slide.title}" onerror="this.src=createMediaArtworkUri('${slide.title}', '${slide.date}', '${slide.category}')" class="w-full h-full object-cover media-slide-img">
+                            <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-purple-700 text-white text-xs font-extrabold shadow">
+                                ${slide.categoryName}
+                            </span>
+                            <div class="absolute bottom-3 inset-x-3 flex items-center justify-center gap-1.5">
+                                ${state.mediaList.map((_, idx) => `
+                                    <button type="button" aria-label="Slide ${idx + 1}" onclick="state.slideIndex = ${idx}; renderPage();" class="h-2 rounded-full transition-all ${idx === (state.slideIndex % state.mediaList.length) ? 'w-6 bg-white shadow' : 'w-2 bg-white/50 hover:bg-white/80'}"></button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div class="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-bold text-purple-700 dark:text-purple-300">${slide.date}</span>
+                                <h3 class="text-lg sm:text-2xl font-black mt-1 mb-2">${slide.title}</h3>
+                                <p class="text-xs sm:text-sm text-sec leading-relaxed">${slide.summary}</p>
+                            </div>
+                            <div class="pt-5 mt-5 border-t border-thm flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <button onclick="shiftHomeSlide(-1)" class="px-3.5 py-1.5 rounded-xl theme-surface-alt hover:border-purple-500 text-xs font-extrabold">${t('prevBtn')}</button>
+                                    <button onclick="shiftHomeSlide(1)" class="px-3.5 py-1.5 rounded-xl theme-surface-alt hover:border-purple-500 text-xs font-extrabold">${t('nextBtn')}</button>
+                                </div>
+                                <button onclick="navigateTo('media')" class="text-xs font-extrabold text-purple-700 dark:text-purple-300 hover:underline">
+                                    ${t('openMediaBtn')} ←
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <button onclick="navigateTo('discover')" class="theme-surface hover:border-purple-500 rounded-2xl p-5 text-start transition-all hover:-translate-y-1">
+                        <span class="w-9 h-9 rounded-xl bg-purple-600/15 text-purple-700 dark:text-purple-300 font-black text-xs flex items-center justify-center mb-3">01</span>
+                        <h3 class="font-extrabold text-sm sm:text-base">${t('navDiscover')}</h3>
+                        <p class="text-xs text-mut mt-1">أركان إيرس ومن هي الحركة</p>
+                    </button>
+
+                    <button onclick="navigateTo('media')" class="theme-surface hover:border-purple-500 rounded-2xl p-5 text-start transition-all hover:-translate-y-1">
+                        <span class="w-9 h-9 rounded-xl bg-purple-600/15 text-purple-700 dark:text-purple-300 font-black text-xs flex items-center justify-center mb-3">02</span>
+                        <h3 class="font-extrabold text-sm sm:text-base">${t('navMedia')}</h3>
+                        <p class="text-xs text-mut mt-1">الكل • الأخبار • البيانات • الميدان</p>
+                    </button>
+
+                    <button onclick="navigateTo('program')" class="theme-surface hover:border-purple-500 rounded-2xl p-5 text-start transition-all hover:-translate-y-1">
+                        <span class="w-9 h-9 rounded-xl bg-purple-600/15 text-purple-700 dark:text-purple-300 font-black text-xs flex items-center justify-center mb-3">03</span>
+                        <h3 class="font-extrabold text-sm sm:text-base">${t('navProgram')}</h3>
+                        <p class="text-xs text-mut mt-1">التوجيهات الفكرية والأسئلة الشائعة</p>
+                    </button>
+
+                    <button onclick="navigateTo('legal')" class="theme-surface hover:border-purple-500 rounded-2xl p-5 text-start transition-all hover:-translate-y-1">
+                        <span class="w-9 h-9 rounded-xl bg-purple-600/15 text-purple-700 dark:text-purple-300 font-black text-xs flex items-center justify-center mb-3">04</span>
+                        <h3 class="font-extrabold text-sm sm:text-base">${t('navLegal')}</h3>
+                        <p class="text-xs text-mut mt-1">الدليل الدستوري والقانوني (7)</p>
+                    </button>
+                </div>
+            </section>
+
+            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-6">
+                <div class="theme-surface rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-purple-400/40">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-black">كن جزءاً من حركة إيرس الوطنية</h3>
+                        <p class="text-xs sm:text-sm text-sec mt-1">
+                            ${state.application ? `مرحباً بك يا ${state.application.fullName} — يمكنك متابعة حالة طلبك في ملفك الشخصي.` : 'سجل بياناتك في خطوات منظمة وتابع حالة انضمامك في قائمة الانتظار.'}
+                        </p>
+                    </div>
+                    <button onclick="navigateTo('join')" class="${state.application ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'btn-iris-royal'} px-7 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold shadow-md shrink-0 transition-all">
+                        ${joinBtnLabel}
+                    </button>
+                </div>
+
+                <!-- ==================== Animated White Iris Signature & Practice Area ==================== -->
+                <div id="future-signature-placeholder" class="theme-surface rounded-3xl p-5 sm:p-7 space-y-5">
+                    <div class="iris-signature-stage rounded-2xl border border-purple-300/25 p-5 sm:p-7 flex flex-col items-center justify-center min-h-[220px]">
+                        <div id="iris-signature-svg-host" class="w-full flex items-center justify-center">
+                            ${whiteIrisCalligraphySvg('live-' + state.sigAnimSeed)}
+                        </div>
+                    </div>
+
+                    <!-- Action Controls: Replay, Signature Steps Icon, Founder's Signature, Live Practice Pad -->
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                        <button type="button" onclick="replaySignatureAnimation()" class="btn-iris-royal px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-2">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                            <span>${t('replaySigBtn')}</span>
+                        </button>
+
+                        <button type="button" onclick="toggleSignaturePanel('steps')" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 transition-all ${state.sigPanel === 'steps' ? 'bg-purple-700 text-white shadow-md' : 'theme-surface-alt hover:border-purple-500 text-purple-700 dark:text-purple-200'}">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                            </svg>
+                            <span>${t('sigStepsBtn')}</span>
+                        </button>
+
+                        <button type="button" onclick="triggerFounderSignature()" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 transition-all ${state.sigPanel === 'founder' ? 'bg-purple-700 text-white shadow-md' : 'theme-surface-alt hover:border-purple-500 text-purple-700 dark:text-purple-200'}">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                            </svg>
+                            <span>${t('founderSigBtn')}</span>
+                        </button>
+
+                        <button type="button" onclick="toggleSignaturePanel('practice')" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 transition-all ${state.sigPanel === 'practice' ? 'bg-purple-700 text-white shadow-md' : 'theme-surface-alt hover:border-purple-500 text-purple-700 dark:text-purple-200'}">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                            </svg>
+                            <span>${t('practiceTitle')}</span>
+                        </button>
+                    </div>
+
+                    <!-- Signature Steps Panel -->
+                    ${state.sigPanel === 'steps' ? `
+                    <div class="rounded-2xl theme-surface-alt p-5 space-y-3 animate-view">
+                        <div class="flex items-center justify-between border-b border-thm pb-2.5">
+                            <h4 class="text-sm sm:text-base font-black text-purple-700 dark:text-purple-300">${t('sigStepsBtn')}</h4>
+                            <button type="button" onclick="toggleSignaturePanel(null)" class="text-xs font-bold text-mut hover:text-purple-600">✕</button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            ${SIGNATURE_STEPS_3.map(st => `
+                                <div class="rounded-2xl theme-surface p-4 space-y-1.5">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-lg bg-purple-600/15 text-purple-700 dark:text-purple-300 text-xs font-black">0${st.step}</span>
+                                    <h5 class="text-xs sm:text-sm font-extrabold">${st.title}</h5>
+                                    <p class="text-xs text-sec leading-relaxed">${st.detail}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    ` : ''}
+
+                    <!-- Founder Signature Focus Panel -->
+                    ${state.sigPanel === 'founder' ? `
+                    <div class="rounded-2xl theme-surface-alt p-5 flex flex-col sm:flex-row items-center justify-between gap-4 animate-view">
+                        <div>
+                            <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">${t('founderSigBtn')}</span>
+                            <h4 class="text-base sm:text-lg font-black mt-0.5">${FOUNDER_ITEM.name}</h4>
+                            <p class="text-xs text-sec">${FOUNDER_ITEM.role}</p>
+                        </div>
+                        <button type="button" onclick="replaySignatureAnimation()" class="btn-iris-royal px-4 py-2 rounded-xl text-xs font-extrabold shrink-0">
+                            ${t('replaySigBtn')}
+                        </button>
+                    </div>
+                    ` : ''}
+
+                    <!-- Real-Life Practice Pad Panel -->
+                    ${state.sigPanel === 'practice' ? `
+                    <div class="rounded-2xl theme-surface-alt p-4 sm:p-5 space-y-3.5 animate-view">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h4 class="text-sm sm:text-base font-black text-purple-700 dark:text-purple-300">${t('practiceTitle')}</h4>
+                                <p class="text-xs text-mut">${t('practiceSub')}</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="setPadTool('pen')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${state.padTool === 'pen' ? 'btn-iris-royal' : 'theme-surface text-sec'}">${t('penTool')}</button>
+                                <button type="button" onclick="setPadTool('eraser')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${state.padTool === 'eraser' ? 'btn-iris-royal' : 'theme-surface text-sec'}">${t('eraserTool')}</button>
+                                <button type="button" onclick="togglePracticeGhost()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${state.padGhostGuide ? 'bg-purple-600/20 text-purple-700 dark:text-purple-200 border border-purple-400/50' : 'theme-surface text-mut'}">${t('ghostGuideToggle')}</button>
+                                <button type="button" onclick="clearPracticePad()" class="px-3 py-1.5 rounded-xl theme-surface text-xs font-extrabold text-rose-600 dark:text-rose-300">${t('clearPadBtn')}</button>
+                            </div>
+                        </div>
+
+                        <div class="iris-signature-stage rounded-2xl border border-purple-300/30 p-2 touch-none">
+                            <canvas id="sig-practice-canvas" class="w-full block cursor-crosshair rounded-xl"></canvas>
+                        </div>
+                    </div>
+                    ` : ''}
+                </div>
+            </section>
+            `;
+        }
+
+        function shiftHomeSlide(step) {
+            state.slideIndex = (state.slideIndex + step + state.mediaList.length) % state.mediaList.length;
+            renderPage();
+        }
+
+        function startMediaAutoSlide() {
+            if (autoSlideTimer) clearInterval(autoSlideTimer);
+            autoSlideTimer = setInterval(() => {
+                if (state.route === 'home') shiftHomeSlide(1);
+            }, 5000);
+        }
+
+        /**
+         * =====================================================================
+         * 4. Dedicated Media Center Page
+         * =====================================================================
+         */
+        function renderMediaCenterPage() {
+            const tabs = [
+                { id: 'all', label: 'الكل' },
+                { id: 'news', label: 'الأخبار' },
+                { id: 'statements', label: 'البيانات' },
+                { id: 'field', label: 'الميدان' }
+            ];
+
+            const list = state.mediaTab === 'all'
+                ? state.mediaList
+                : state.mediaList.filter(item => item.category === state.mediaTab);
+
+            const activeItem = list[state.slideIndex % Math.max(1, list.length)];
+            const activeSrc = resolveMediaImage(activeItem);
+
+            return `
+            <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">صفحة مستقلة</span>
+                        <h1 class="text-3xl sm:text-4xl font-black mt-1">المركز الإعلامي</h1>
+                        <p class="text-xs sm:text-sm text-sec mt-1">تصفح الأخبار والبيانات الرسمية والتغطيات الميدانية لحركة إيرس الوطنية</p>
+                    </div>
+                    ${renewNewsButtonMarkup('btn-iris-royal px-5 py-2.5 rounded-2xl text-xs font-extrabold')}
+                </div>
+
+                <div class="flex flex-wrap gap-2 p-1.5 rounded-2xl theme-surface w-fit">
+                    ${tabs.map(tab => `
+                        <button onclick="switchMediaTab('${tab.id}')" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${state.mediaTab === tab.id ? 'btn-iris-royal' : 'text-sec hover:text-purple-700'}">
+                            ${tab.label}
+                        </button>
+                    `).join('')}
+                </div>
+
+                ${activeItem ? `
+                <div class="theme-surface rounded-3xl overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        <div class="lg:col-span-6 relative h-64 sm:h-80 overflow-hidden bg-purple-950/30">
+                            <img src="${activeSrc}" alt="${activeItem.title}" onerror="this.src=createMediaArtworkUri('${activeItem.title}', '${activeItem.date}', '${activeItem.category}')" class="w-full h-full object-cover media-slide-img">
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-purple-700 text-white text-xs font-extrabold">${activeItem.categoryName}</span>
+                            <span class="absolute bottom-4 left-4 px-3 py-1 rounded-xl bg-black/60 text-white text-xs font-bold">${activeItem.date}</span>
+                        </div>
+                        <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-black mb-3">${activeItem.title}</h2>
+                                <p class="text-sm text-sec leading-loose">${activeItem.body}</p>
+                            </div>
+                            <div class="pt-5 mt-5 border-t border-thm flex items-center gap-2">
+                                <button onclick="shiftMediaCenterSlide(-1, ${list.length})" class="px-4 py-2 rounded-xl theme-surface-alt hover:border-purple-500 text-xs font-extrabold">${t('prevBtn')}</button>
+                                <button onclick="shiftMediaCenterSlide(1, ${list.length})" class="px-4 py-2 rounded-xl theme-surface-alt hover:border-purple-500 text-xs font-extrabold">${t('nextBtn')}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                ` : '<p class="text-sm text-mut">لا توجد مواد في هذه النافذة حالياً.</p>'}
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    ${list.map((item, idx) => `
+                        <button onclick="state.slideIndex = ${idx}; renderPage();" class="text-start p-4 rounded-2xl theme-surface hover:border-purple-500 transition-all ${idx === (state.slideIndex % list.length) ? 'ring-2 ring-purple-500' : ''}">
+                            <span class="text-[11px] font-bold text-purple-700 dark:text-purple-300">${item.categoryName} • ${item.date}</span>
+                            <h3 class="text-sm font-extrabold mt-1 line-clamp-1">${item.title}</h3>
+                            <p class="text-xs text-mut mt-1 line-clamp-2">${item.summary}</p>
+                        </button>
+                    `).join('')}
+                </div>
+            </section>
+            `;
+        }
+
+        function switchMediaTab(tabId) {
+            state.mediaTab = tabId;
+            state.slideIndex = 0;
+            renderPage();
+        }
+
+        function shiftMediaCenterSlide(delta, len) {
+            if (len <= 0) return;
+            state.slideIndex = (state.slideIndex + delta + len) % len;
+            renderPage();
+        }
+
+        /**
+         * =====================================================================
+         * 5. Dedicated Discover Page (4 Pillars + 5 Who Is Iris Accordions)
+         * =====================================================================
+         */
+        function renderDiscoverPage() {
+            return `
+            <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 animate-view">
+                <div>
+                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">صفحة مستقلة</span>
+                    <h1 class="text-3xl sm:text-4xl font-black mt-1">أركان إيرس</h1>
+                    <p class="text-xs sm:text-sm text-mut mt-1 mb-6">اضغط على أي ركن لعرض التفاصيل</p>
+
+                    <div class="space-y-3">
+                        ${IRIS_PILLARS.map((p, idx) => {
+                            const key = 'pillar-' + p.id;
+                            const isOpen = Boolean(state.openAccordions[key]);
+                            return `
+                            <div class="theme-surface rounded-2xl overflow-hidden">
+                                <button onclick="toggleAccordion('${key}', this)" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-start hover:bg-purple-600/5 transition-colors">
+                                    <div>
+                                        <span class="text-[11px] font-extrabold text-purple-700 dark:text-purple-300">الركن (${idx + 1})</span>
+                                        <h2 class="text-base sm:text-lg font-black">${p.title}</h2>
+                                        <p class="text-xs text-mut mt-0.5">${p.hint}</p>
+                                    </div>
+                                    <span data-accordion-arrow class="text-purple-700 dark:text-purple-300 font-bold text-sm shrink-0">${isOpen ? '▲' : '▼'}</span>
+                                </button>
+                                <div id="collapse-${key}" class="sandana-collapse ${isOpen ? 'open' : ''}">
+                                    <div class="sandana-collapse-inner">
+                                        <p class="px-5 pb-5 pt-2.5 text-sm text-sec leading-loose border-t border-thm">${p.body}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-black">من هي حركة إيرس الوطنية</h2>
+                    <p class="text-xs sm:text-sm text-mut mt-1 mb-6">اضغط على أي محور لعرض شرحه التفصيلي</p>
+
+                    <div class="space-y-3">
+                        ${WHO_IS_IRIS.map((w, idx) => {
+                            const key = 'who-' + w.id;
+                            const isOpen = Boolean(state.openAccordions[key]);
+                            return `
+                            <div class="theme-surface rounded-2xl overflow-hidden">
+                                <button onclick="toggleAccordion('${key}', this)" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-start hover:bg-purple-600/5 transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-7 h-7 rounded-lg bg-purple-600/15 text-purple-700 dark:text-purple-300 text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
+                                        <h3 class="text-base sm:text-lg font-extrabold">${w.title}</h3>
+                                    </div>
+                                    <span data-accordion-arrow class="text-purple-700 dark:text-purple-300 font-bold text-sm shrink-0">${isOpen ? '▲' : '▼'}</span>
+                                </button>
+                                <div id="collapse-${key}" class="sandana-collapse ${isOpen ? 'open' : ''}">
+                                    <div class="sandana-collapse-inner">
+                                        <p class="px-5 pb-5 pt-2.5 text-sm text-sec leading-loose border-t border-thm">${w.body}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            </section>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * 6. Dedicated About Us Page
+         * =====================================================================
+         */
+        function renderAboutPage() {
+            return `
+            <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
+                <div class="theme-surface rounded-3xl p-7 sm:p-10">
+                    <span class="px-3.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-300 text-xs font-extrabold">تأسست في 3 تشرين الأول 2026</span>
+                    <h1 class="text-3xl sm:text-4xl font-black mt-4 mb-4">من نحن</h1>
+                    <p class="text-sm sm:text-base text-sec leading-loose">
+                        حركة إيرس الوطنية هي حركة شبابية وطنية مستقلة، انطلقت برؤية تأسيسية من أمجد كريم محمود، لتكون إطاراً وطنياً جامعاً يؤمن بسيادة القانون، وبناء دولة المؤسسات، وتمكين الشباب والمرأة، وصون كرامة المواطن العراقي.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="theme-surface rounded-3xl p-6">
+                        <h3 class="text-lg font-black text-purple-700 dark:text-purple-300 mb-2">رؤيتنا</h3>
+                        <p class="text-sm text-sec leading-relaxed">نهضة فكرية رافدية تصنع عراقاً قوياً مستقراً ومزدهراً، تبقى فيه الحرية إرثاً حقيقياً للأجيال.</p>
+                    </div>
+                    <div class="theme-surface rounded-3xl p-6">
+                        <h3 class="text-lg font-black text-purple-700 dark:text-purple-300 mb-2">استقلاليتنا</h3>
+                        <p class="text-sm text-sec leading-relaxed">حركة مستقلة في قرارها وتمويلها، حيث تعتمد في مصاريفها على مساهمات أعضائها جميعاً لضمان نزاهة الموقف.</p>
+                    </div>
+                </div>
+            </section>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * 7. Dedicated Movement Structure Page
+         * =====================================================================
+         */
+        function renderStructurePage() {
+            return `
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-view">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="px-3.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-300 text-xs font-extrabold">التنظيم القيادي</span>
+                    <h1 class="text-3xl sm:text-5xl font-black mt-3">هيكلة الحركة</h1>
+                    <p class="text-sm sm:text-base text-purple-700 dark:text-purple-300 font-bold mt-2">قيادة حركة إيرس الوطنية</p>
+                    <p class="text-xs text-mut mt-1">اضغط على أي أيقونة لعرض البطاقة المربعة (النبذة والمهام)</p>
+                </div>
+
+                <div class="w-full flex flex-col items-center mb-10">
+                    <div class="w-full max-w-xs">
+                        ${leaderCardItem(FOUNDER_ITEM, true)}
+                    </div>
+                    <div class="w-0.5 h-6 bg-purple-500/50"></div>
+                    <div class="w-full max-w-4xl border-t-2 border-purple-500/40 pt-5">
+                        <h2 class="text-xs font-extrabold text-purple-700 dark:text-purple-300 text-center mb-4">القيادة العليا (4)</h2>
+                        <div class="grid grid-cols-4 gap-2 sm:gap-4">
+                            ${LEADERS_4.map(l => leaderCardItem(l, false)).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-xs font-extrabold text-purple-700 dark:text-purple-300 text-center mb-4">أعضاء المجلس الوطني</h2>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-6xl mx-auto">
+                        ${COUNCIL_8.map(c => leaderCardItem(c, false)).join('')}
+                    </div>
+                </div>
+            </section>
+            `;
+        }
+
+        function leaderCardItem(person, isFounder) {
+            return `
+            <button onclick="openLeaderModal('${person.id}')" class="w-full theme-surface hover:border-purple-500 ${isFounder ? 'ring-2 ring-purple-500/50' : ''} rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center text-center transition-all hover:-translate-y-1">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl theme-surface-alt border border-purple-400/40 flex items-center justify-center mb-3">
+                    <svg class="w-8 h-8 sm:w-9 sm:h-9 text-purple-600/80 dark:text-purple-300/80" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 3.134-7 7v1h14v-1c0-3.866-3.134-7-7-7z"/>
+                    </svg>
+                </div>
+                <span class="text-xs sm:text-sm font-black leading-snug">${person.name}</span>
+                <span class="text-[11px] text-purple-700 dark:text-purple-300 mt-1 font-bold leading-snug">${person.role}</span>
+            </button>
+            `;
+        }
+
+        function openLeaderModal(id) {
+            const person = id === 'founder'
+                ? FOUNDER_ITEM
+                : (LEADERS_4.find(x => x.id === id) || COUNCIL_8.find(x => x.id === id) || FOUNDER_ITEM);
+
+            document.getElementById('lm-name').textContent = person.name;
+            document.getElementById('lm-role').textContent = person.role;
+            document.getElementById('lm-bio').textContent = person.bio === 'لم تُنشر نبذة' ? t('noBio') : person.bio;
+            document.getElementById('lm-tasks').textContent = person.tasks === 'لم تُنشر نبذة' ? t('noBio') : person.tasks;
+
+            const m = document.getElementById('leader-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeLeaderModal() {
+            const m = document.getElementById('leader-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        /**
+         * =====================================================================
+         * 8. Dedicated Legal Guide Page (7 Pages)
+         * =====================================================================
+         */
+        function renderLegalPage() {
+            return `
+            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
+                <div class="theme-surface rounded-3xl p-7 sm:p-10 text-center">
+                    <h1 class="text-3xl sm:text-5xl font-black">الدليل القانوني للحركة</h1>
+                    <p class="text-sm sm:text-lg text-purple-700 dark:text-purple-300 font-bold mt-4 max-w-3xl mx-auto leading-relaxed">
+                        "الدليل القانوني للحرية تعبير وصون الكرامة الوطنية في ظل القانون والدستور العراقي"
+                    </p>
+                    <div class="mt-6 pt-5 border-t border-thm flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-10 text-xs sm:text-sm">
+                        <div><span class="text-mut">إعداد: </span><strong class="text-purple-700 dark:text-purple-300">علي صفاء غني</strong></div>
+                        <div><span class="text-mut">المستشار القانوني: </span><strong class="text-purple-700 dark:text-purple-300">جعفر كرار البحراني</strong></div>
+                    </div>
+                </div>
+
+                <div class="space-y-5">
+                    ${LEGAL_7.map(p => `
+                        <article class="theme-surface rounded-3xl p-6 sm:p-8">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-3.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-300 text-xs font-extrabold">
+                                    الصفحة القانونية ${p.num} من 7
+                                </span>
+                                <span class="text-xs font-bold text-purple-700 dark:text-purple-300">${p.lawRef}</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-black mb-2">${p.num}. ${p.title}</h2>
+                            <p class="text-xs sm:text-sm font-bold text-sec mb-2">${p.summary}</p>
+                            <p class="text-sm text-sec leading-loose">${p.detail}</p>
+                        </article>
+                    `).join('')}
+                </div>
+            </section>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * 9. Dedicated National Program Page (15 Directives + 15 FAQs)
+         * =====================================================================
+         */
+        function renderNationalProgramPage() {
+            return `
+            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
+                <div>
+                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">الرؤية والأجوبة</span>
+                    <h1 class="text-3xl sm:text-4xl font-black mt-1">البرنامج الوطني</h1>
+                    <p class="text-xs sm:text-sm text-sec mt-1">اختر بين التوجيهات الفكرية (15 توجيهاً) والأسئلة الشائعة (15 سؤالاً)</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <button onclick="state.programTab = 'directives'; renderPage();" class="p-5 rounded-3xl text-start transition-all ${state.programTab === 'directives' ? 'btn-iris-royal shadow-lg' : 'theme-surface hover:border-purple-500'}">
+                        <h2 class="text-lg font-black">التوجيهات الفكرية</h2>
+                        <p class="text-xs opacity-85 mt-1">اكتشف رؤيتنا وأفكارنا (15 توجيهاً بسندانات منسدلة)</p>
+                    </button>
+
+                    <button onclick="state.programTab = 'faq'; renderPage();" class="p-5 rounded-3xl text-start transition-all ${state.programTab === 'faq' ? 'btn-iris-royal shadow-lg' : 'theme-surface hover:border-purple-500'}">
+                        <h2 class="text-lg font-black">الأسئلة الشائعة</h2>
+                        <p class="text-xs opacity-85 mt-1">إجابات واضحة عن الأسئلة الشائعة (15 سؤالاً)</p>
+                    </button>
+                </div>
+
+                ${state.programTab === 'directives' ? `
+                <div class="space-y-6">
+                    ${DIRECTIVES_15.map((grp, gIdx) => `
+                        <div class="theme-surface rounded-3xl p-6 space-y-3">
+                            <span class="inline-block text-xs font-extrabold text-purple-700 dark:text-purple-300 bg-purple-600/15 px-3.5 py-1 rounded-xl mb-1">${grp.group}</span>
+                            ${grp.items.map(it => {
+                                const key = 'pdir-' + gIdx + '-' + it.n;
+                                const open = Boolean(state.openAccordions[key]);
+                                return `
+                                <div class="rounded-2xl theme-surface-alt overflow-hidden">
+                                    <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start hover:bg-purple-600/5 transition-colors">
+                                        <span class="text-xs sm:text-sm font-extrabold">توجيه (${it.n}) — ${it.title}</span>
+                                        <span data-accordion-arrow class="text-purple-700 dark:text-purple-300 text-xs shrink-0">${open ? '▲' : '▼'}</span>
+                                    </button>
+                                    <div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}">
+                                        <div class="sandana-collapse-inner">
+                                            <p class="px-4 pb-4 pt-2 text-xs sm:text-sm text-sec leading-relaxed border-t border-thm">${it.body}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    `).join('')}
+                </div>
+                ` : `
+                <div class="space-y-6">
+                    ${FAQS_15.map(grp => `
+                        <div class="theme-surface rounded-3xl p-6 space-y-3">
+                            <span class="inline-block text-xs font-extrabold text-purple-700 dark:text-purple-300 bg-purple-600/15 px-3.5 py-1 rounded-xl mb-1">${grp.group}</span>
+                            ${grp.items.map(it => {
+                                const key = 'pfaq-' + it.n;
+                                const open = Boolean(state.openAccordions[key]);
+                                return `
+                                <div class="rounded-2xl theme-surface-alt overflow-hidden">
+                                    <button onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start">
+                                        <span class="text-xs sm:text-sm font-extrabold">${it.n}) ${it.q}</span>
+                                        <span data-accordion-arrow class="text-purple-700 dark:text-purple-300 text-xs shrink-0">${open ? '▲' : '▼'}</span>
+                                    </button>
+                                    <div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}">
+                                        <div class="sandana-collapse-inner">
+                                            <p class="px-4 pb-4 pt-2 text-xs sm:text-sm text-sec leading-relaxed border-t border-thm">${it.a}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    `).join('')}
+                </div>
+                `}
+            </section>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * 10. Dedicated iPhone & Android Install Pages
+         * =====================================================================
+         */
+        function renderIphoneInstallPage() {
+            return `
+            <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
+                <div class="theme-surface rounded-3xl p-7 sm:p-9 text-center">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-purple-600/15 text-purple-700 dark:text-purple-300 flex items-center justify-center mb-4">
+                        <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-1.15 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-black">تثبيت التطبيق للآيفون</h1>
+                    <p class="text-xs sm:text-sm text-sec mt-2 max-w-xl mx-auto leading-relaxed">
+                        يمكنك إخراج موقع حركة إيرس الوطنية وتثبيته كتطبيق مباشر على شاشة الآيفون الرئيسية عبر ثلاث خطوات بسيطة:
+                    </p>
+                </div>
+
+                <div class="space-y-3.5">
+                    ${IPHONE_STEPS_3.map(item => {
+                        const key = 'ios-' + item.step;
+                        const isOpen = Boolean(state.openAccordions[key]);
+                        return `
+                        <div class="theme-surface rounded-2xl overflow-hidden">
+                            <button onclick="toggleAccordion('${key}', this)" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-start hover:bg-purple-600/5 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-xl btn-iris-royal text-xs font-black flex items-center justify-center shrink-0">
+                                        ${item.step}
+                                    </span>
+                                    <h2 class="text-sm sm:text-base font-extrabold">${item.title}</h2>
+                                </div>
+                                <span data-accordion-arrow class="text-purple-700 dark:text-purple-300 text-xs font-bold shrink-0">${isOpen ? '▲' : '▼'}</span>
+                            </button>
+                            <div id="collapse-${key}" class="sandana-collapse ${isOpen ? 'open' : ''}">
+                                <div class="sandana-collapse-inner">
+                                    <p class="px-5 pb-5 pt-2.5 text-sm text-sec leading-loose border-t border-thm">
+                                        ${item.detail}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        `;
+                    }).join('')}
+                </div>
+            </section>
+            `;
+        }
+
+        function renderAndroidInstallPage() {
+            return `
+            <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
+                <div class="theme-surface rounded-3xl p-7 sm:p-9 text-center">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-purple-600/15 text-purple-700 dark:text-purple-300 flex items-center justify-center mb-4">
+                        <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.87 3.23c-1.4-.63-2.96-.99-4.64-.99s-3.24.36-4.64.99L5.35 6.81c-.18-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85L6.1 9.48C3.61 10.85 1.9 13.38 1.56 16.3h20.88c-.34-2.92-2.05-5.45-4.84-6.82zM7 13.75c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-black">تثبيت التطبيق للأندرويد</h1>
+                    <p class="text-xs sm:text-sm text-sec mt-2 max-w-xl mx-auto leading-relaxed">
+                        يمكنك تثبيت موقع حركة إيرس الوطنية كتطبيق سريع على شاشة الأندرويد الرئيسية عبر ثلاث خطوات بسيطة:
+                    </p>
+                </div>
+
+                <div class="space-y-3.5">
+                    ${ANDROID_STEPS_3.map(item => {
+                        const key = 'and-' + item.step;
+                        const isOpen = Boolean(state.openAccordions[key]);
+                        return `
+                        <div class="theme-surface rounded-2xl overflow-hidden">
+                            <button onclick="toggleAccordion('${key}', this)" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-start hover:bg-purple-600/5 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-xl btn-iris-royal text-xs font-black flex items-center justify-center shrink-0">
+                                        ${item.step}
+                                    </span>
+                                    <h2 class="text-sm sm:text-base font-extrabold">${item.title}</h2>
+                                </div>
+                                <span data-accordion-arrow class="text-purple-700 dark:text-purple-300 text-xs font-bold shrink-0">${isOpen ? '▲' : '▼'}</span>
+                            </button>
+                            <div id="collapse-${key}" class="sandana-collapse ${isOpen ? 'open' : ''}">
+                                <div class="sandana-collapse-inner">
+                                    <p class="px-5 pb-5 pt-2.5 text-sm text-sec leading-loose border-t border-thm">
+                                        ${item.detail}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        `;
+                    }).join('')}
+                </div>
+            </section>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * 11. Multi-Step Join Us / Waiting List / Profile Page
+         * =====================================================================
+         */
+        function renderJoinPage() {
+            if (state.application) {
+                const app = state.application;
+                const approved = app.status === 'approved';
+
+                return `
+                <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6 animate-view">
+                    <div class="theme-surface rounded-3xl p-6 sm:p-8">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-thm pb-4 mb-5">
+                            <div>
+                                <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">متابعة طلب الانضمام</span>
+                                <h1 class="text-2xl sm:text-3xl font-black mt-0.5">الملف الشخصي</h1>
+                            </div>
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold ${approved ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'}">
+                                ${approved ? 'عضو معتمد' : 'قيد المراجعة'}
+                            </span>
+                        </div>
+
+                        <p class="text-sm font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 mb-6">
+                            طلبك وصل وسيتم مراجعته من قِبل الجهات المختصة في حركة إيرس الوطنية.
+                        </p>
+
+                        <div class="mb-6">
+                            <h2 class="text-sm font-black mb-3">قائمة الانتظار — الخطوات المكتملة:</h2>
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between p-3.5 rounded-2xl theme-surface-alt">
+                                    <span class="text-xs sm:text-sm font-bold">1. إدخال الاسم، المواليد، السكن، الهاتف، وسبب الانضمام</span>
+                                    <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 font-black flex items-center justify-center text-xs">✓</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3.5 rounded-2xl theme-surface-alt">
+                                    <span class="text-xs sm:text-sm font-bold">2. البريد الإلكتروني وكلمة السر وتأكيد رمز التحقق</span>
+                                    <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 font-black flex items-center justify-center text-xs">✓</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3.5 rounded-2xl theme-surface-alt">
+                                    <span class="text-xs sm:text-sm font-bold">3. إضافة الصورة الشخصية وإرسال الطلب للمراجعة</span>
+                                    <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 font-black flex items-center justify-center text-xs">✓</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-thm">
+                            <button onclick="togglePreviewApproval()" class="px-4 py-2 rounded-xl theme-surface-alt hover:border-purple-500 text-xs font-extrabold text-purple-700 dark:text-purple-300">
+                                ${approved ? 'إرجاع إلى قيد المراجعة' : 'معاينة حالة القبول (عضو معتمد)'}
+                            </button>
+                            <button onclick="resetJoinApplication()" class="text-xs text-rose-600 dark:text-rose-400 hover:underline">تقديم طلب جديد</button>
+                        </div>
+                    </div>
+
+                    ${approved ? `
+                    <div class="bg-gradient-to-br from-purple-900 via-indigo-950 to-purple-950 text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-purple-400/50 animate-view">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-4 py-1.5 rounded-full bg-emerald-400 text-slate-950 text-xs font-black">عضو معتمد</span>
+                            <span class="text-xs font-mono text-purple-200">${app.memberCode}</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-center gap-5 border-t border-white/15 pt-5">
+                            <div class="w-24 h-24 rounded-2xl overflow-hidden border-2 border-purple-300/60 bg-purple-950 shrink-0 flex items-center justify-center">
+                                ${app.avatarDataUrl
+                                    ? `<img src="${app.avatarDataUrl}" alt="${app.fullName}" class="w-full h-full object-cover">`
+                                    : `<svg class="w-12 h-12 text-purple-300/80" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 3.134-7 7v1h14v-1c0-3.866-3.134-7-7-7z"/></svg>`
+                                }
+                            </div>
+                            <div class="space-y-1 text-center sm:text-start">
+                                <span class="text-xs font-bold text-purple-300">هوية حركة إيرس الوطنية</span>
+                                <h3 class="text-xl font-black">${app.fullName}</h3>
+                                <p class="text-xs text-purple-100/90">السكن: ${app.governorate} — ${app.area} (${app.landmark})</p>
+                                <p class="text-xs text-purple-200">المواليد: ${app.birthYear}/${app.birthMonth}/${app.birthDay}</p>
+                            </div>
+                        </div>
+                    </div>
+                    ` : ''}
+                </section>
+                `;
+            }
+
+            const d = state.joinDraft;
+            const years = Array.from({ length: 55 }, (_, i) => 2010 - i);
+            const months = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'));
+            const days = Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0'));
+
+            if (state.joinStep === 1) {
+                return `
+                <section class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-view">
+                    <div class="theme-surface rounded-3xl p-6 sm:p-9">
+                        <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">الخطوة 1 من 3</span>
+                        <h1 class="text-2xl sm:text-3xl font-black mt-0.5 mb-6">انضم معنا</h1>
+
+                        <form onsubmit="handleStep1(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-sec mb-1">1. الاسم</label>
+                                <input id="f-name" type="text" required value="${d.fullName}" placeholder="الاسم الكامل" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-sec mb-1">2. السنة والشهر واليوم</label>
+                                <div class="grid grid-cols-3 gap-2.5">
+                                    <select id="f-year" class="px-3 py-3 rounded-xl theme-input text-sm">
+                                        ${years.map(y => `<option value="${y}" ${String(d.birthYear) === String(y) ? 'selected' : ''}>${y}</option>`).join('')}
+                                    </select>
+                                    <select id="f-month" class="px-3 py-3 rounded-xl theme-input text-sm">
+                                        ${months.map(m => `<option value="${m}" ${d.birthMonth === m ? 'selected' : ''}>شهر ${m}</option>`).join('')}
+                                    </select>
+                                    <select id="f-day" class="px-3 py-3 rounded-xl theme-input text-sm">
+                                        ${days.map(day => `<option value="${day}" ${d.birthDay === day ? 'selected' : ''}>يوم ${day}</option>`).join('')}
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-sec mb-1">3. السكن (محافظات العراق)</label>
+                                <select id="f-gov" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
+                                    ${IRAQ_GOVERNORATES.map(g => `<option value="${g}" ${d.governorate === g ? 'selected' : ''}>${g}</option>`).join('')}
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-sec mb-1">4. المنطقة</label>
+                                    <input id="f-area" type="text" required value="${d.area}" placeholder="اسم المنطقة" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-sec mb-1">5. أقرب نقطة دالة</label>
+                                    <input id="f-landmark" type="text" required value="${d.landmark}" placeholder="أقرب نقطة دالة بجانب المنطقة" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-sec mb-1">6. رقم الهاتف</label>
+                                <input id="f-phone" type="tel" required value="${d.phone}" placeholder="07XX XXX XXXX" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-sec mb-1">7. لماذا تريد الانضمام للحركة؟</label>
+                                <textarea id="f-reason" rows="3" required placeholder="اكتب سبب رغبتك بالانضمام..." class="w-full px-4 py-3 rounded-xl theme-input text-sm">${d.reason}</textarea>
+                            </div>
+
+                            <button type="submit" class="w-full btn-iris-royal py-3.5 rounded-2xl text-sm font-extrabold shadow-md">التالي</button>
+                        </form>
+                    </div>
+                </section>
+                `;
+            }
+
+            if (state.joinStep === 2) {
+                return `
+                <section class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-view">
+                    <div class="theme-surface rounded-3xl p-6 sm:p-9">
+                        <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">الخطوة 2 من 3</span>
+                        <h2 class="text-2xl font-black mt-0.5 mb-5">البريد الإلكتروني وكلمة السر</h2>
+                        <form onsubmit="handleStep2(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-sec mb-1">البريد الإلكتروني</label>
+                                <input id="f-email" type="email" required value="${d.email}" placeholder="name@example.com" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-sec mb-1">كلمة السر</label>
+                                <input id="f-pass" type="password" required minlength="6" value="${d.password}" placeholder="كلمة السر" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-sec mb-1">تأكيد كلمة السر</label>
+                                <input id="f-pass2" type="password" required minlength="6" value="${d.password}" placeholder="تأكيد كلمة السر" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
+                            </div>
+                            <div class="flex items-center gap-3 pt-2">
+                                <button type="button" onclick="state.joinStep = 1; renderPage();" class="px-5 py-3.5 rounded-2xl theme-surface-alt text-xs font-bold">السابق</button>
+                                <button type="submit" class="flex-1 btn-iris-royal py-3.5 rounded-2xl text-sm font-extrabold">التالي</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+                `;
+            }
+
+            if (state.joinStep === 2.5) {
+                return `
+                <section class="max-w-lg mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-view">
+                    <div class="theme-surface rounded-3xl p-6 sm:p-8 text-center">
+                        <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">رمز تحقق البريد الإلكتروني</span>
+                        <h2 class="text-2xl font-black mt-1 mb-2">تأكيد البريد الإلكتروني</h2>
+                        <p class="text-xs text-sec mb-4">تم إرسال رمز التحقق إلى: <strong>${d.email}</strong></p>
+                        <div class="inline-block px-4 py-1.5 rounded-xl theme-surface-alt text-xs font-bold text-purple-700 dark:text-purple-300 mb-5">
+                            الرمز التجريبي: <span class="font-mono tracking-widest">${d.generatedCode}</span>
+                        </div>
+                        <form onsubmit="handleVerifyStep(event)" class="space-y-4">
+                            <input id="f-code" type="text" required value="${d.verifyCode || d.generatedCode}" class="w-full text-center font-mono tracking-widest text-lg px-4 py-3 rounded-xl theme-input">
+                            <div class="flex items-center gap-3">
+                                <button type="button" onclick="state.joinStep = 2; renderPage();" class="px-5 py-3.5 rounded-2xl theme-surface-alt text-xs font-bold">السابق</button>
+                                <button type="submit" class="flex-1 btn-iris-royal py-3.5 rounded-2xl text-sm font-extrabold">التالي</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+                `;
+            }
+
+            return `
+            <section class="max-w-lg mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-view">
+                <div class="theme-surface rounded-3xl p-6 sm:p-8 text-center">
+                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">الخطوة 3 من 3</span>
+                    <h2 class="text-2xl font-black mt-0.5 mb-2">إضافة صورة شخصية</h2>
+                    <p class="text-xs text-sec mb-6">اضغط على أيقونة إضافة صورة لاختيار صورتك الشخصية من جهازك</p>
+
+                    <label class="cursor-pointer group flex flex-col items-center justify-center p-6 rounded-3xl border-2 border-dashed border-purple-400/60 theme-surface-alt hover:border-purple-600 transition-all mb-6">
+                        <div class="w-24 h-24 rounded-2xl overflow-hidden theme-surface border border-purple-400/40 flex items-center justify-center mb-3">
+                            ${d.avatarDataUrl
+                                ? `<img src="${d.avatarDataUrl}" alt="الصورة الشخصية" class="w-full h-full object-cover">`
+                                : `<svg class="w-10 h-10 text-purple-600 dark:text-purple-300 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>`
+                            }
+                        </div>
+                        <span class="text-sm font-extrabold text-purple-700 dark:text-purple-300">أيقونة إضافة صورة</span>
+                        <span class="text-[11px] text-mut mt-1">اختر صورة من جهازك</span>
+                        <input type="file" accept="image/*" onchange="onAvatarPicked(event)" class="hidden">
+                    </label>
+
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="state.joinStep = 2.5; renderPage();" class="px-5 py-3.5 rounded-2xl theme-surface-alt text-xs font-bold">السابق</button>
+                        <button type="button" onclick="completeJoinRequest()" class="flex-1 btn-iris-royal py-3.5 rounded-2xl text-sm font-extrabold shadow-md">التالي</button>
+                    </div>
+                </div>
+            </section>
+            `;
+        }
+
+        function handleStep1(e) {
+            e.preventDefault();
+            state.joinDraft.fullName = document.getElementById('f-name').value.trim();
+            state.joinDraft.birthYear = document.getElementById('f-year').value;
+            state.joinDraft.birthMonth = document.getElementById('f-month').value;
+            state.joinDraft.birthDay = document.getElementById('f-day').value;
+            state.joinDraft.governorate = document.getElementById('f-gov').value;
+            state.joinDraft.area = document.getElementById('f-area').value.trim();
+            state.joinDraft.landmark = document.getElementById('f-landmark').value.trim();
+            state.joinDraft.phone = document.getElementById('f-phone').value.trim();
+            state.joinDraft.reason = document.getElementById('f-reason').value.trim();
+            state.joinStep = 2;
+            renderPage();
+        }
+
+        function handleStep2(e) {
+            e.preventDefault();
+            const p1 = document.getElementById('f-pass').value;
+            const p2 = document.getElementById('f-pass2').value;
+            if (p1 !== p2) {
+                showToast('كلمة السر وتأكيد كلمة السر غير متطابقين.');
+                return;
+            }
+            state.joinDraft.email = document.getElementById('f-email').value.trim();
+            state.joinDraft.password = p1;
+            state.joinStep = 2.5;
+            renderPage();
+        }
+
+        function handleVerifyStep(e) {
+            e.preventDefault();
+            state.joinDraft.verifyCode = document.getElementById('f-code').value.trim();
+            state.joinStep = 3;
+            renderPage();
+        }
+
+        function onAvatarPicked(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                state.joinDraft.avatarDataUrl = ev.target.result;
+                renderPage();
+                showToast('تم اختيار الصورة الشخصية.');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function completeJoinRequest() {
+            const saved = {
+                ...state.joinDraft,
+                status: 'pending',
+                memberCode: 'IRIS-' + Math.floor(100000 + Math.random() * 900000)
+            };
+            state.application = saved;
+            localStorage.setItem('iris_v4_app', JSON.stringify(saved));
+            renderSidebarLinks();
+            showToast('طلبك وصل وسيتم مراجعته!');
+            renderPage();
+        }
+
+        function togglePreviewApproval() {
+            if (!state.application) return;
+            state.application.status = state.application.status === 'approved' ? 'pending' : 'approved';
+            localStorage.setItem('iris_v4_app', JSON.stringify(state.application));
+            renderPage();
+        }
+
+        function resetJoinApplication() {
+            state.application = null;
+            state.joinStep = 1;
+            localStorage.removeItem('iris_v4_app');
+            renderSidebarLinks();
+            renderPage();
+        }
+
+        /**
+         * =====================================================================
+         * 12. Contact Page & Passcode-Protected News Renewal
+         * =====================================================================
+         */
+        function renderContactPage() {
+            return `
+            <section class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-view">
+                <div class="theme-surface rounded-3xl p-7 sm:p-9">
+                    <h1 class="text-3xl font-black mb-2">تواصل معنا</h1>
+                    <p class="text-xs sm:text-sm text-sec mb-6">أرسل رسالتك أو مقترحك إلى حركة إيرس الوطنية.</p>
+                    <form onsubmit="submitContactMsg(event)" class="space-y-4">
+                        <input type="text" required placeholder="الاسم الكامل" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
+                        <input type="text" required placeholder="رقم الهاتف أو البريد الإلكتروني" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
+                        <textarea rows="4" required placeholder="اكتب رسالتك..." class="w-full px-4 py-3 rounded-xl theme-input text-sm"></textarea>
+                        <button type="submit" class="btn-iris-royal px-7 py-3.5 rounded-2xl text-sm font-extrabold">إرسال</button>
+                    </form>
+                </div>
+            </section>
+            `;
+        }
+
+        function submitContactMsg(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('تم إرسال رسالتك بنجاح.');
+        }
+
+        function openMediaModal() {
+            const mediaTitleEl = document.getElementById('media-modal-title');
+            if (mediaTitleEl) {
+                mediaTitleEl.textContent = t('addNewsModalTitle');
+            }
+            const m = document.getElementById('media-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function openNewsPasscodeModal() {
+            let modal = document.getElementById('news-passcode-modal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'news-passcode-modal';
+                modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4';
+                modal.addEventListener('click', function(ev) {
+                    if (ev.target === modal) closeNewsPasscodeModal();
+                });
+                document.body.appendChild(modal);
+            }
+
+            modal.innerHTML = `
+                <div class="theme-surface rounded-3xl max-w-md w-full p-6 shadow-2xl animate-view">
+                    <div class="flex items-center justify-between border-b border-thm pb-3 mb-4">
+                        <h3 class="text-lg font-extrabold text-purple-700 dark:text-purple-300">${t('passcodeModalTitle')}</h3>
+                        <button type="button" onclick="closeNewsPasscodeModal()" class="text-sec">✕</button>
+                    </div>
+                    <p class="text-xs sm:text-sm text-sec mb-4">${t('passcodeModalDesc')}</p>
+                    <form onsubmit="verifyNewsPasscode(event)" class="space-y-4">
+                        <div>
+                            <input id="in-news-passcode" type="password" inputmode="numeric" required placeholder="${t('passcodePlaceholder')}" class="w-full px-4 py-3 rounded-xl theme-input text-sm text-center tracking-widest font-mono">
+                            <p id="news-passcode-error" class="hidden text-xs font-bold text-rose-600 dark:text-rose-400 mt-2"></p>
+                        </div>
+                        <div class="flex justify-end gap-2 pt-1">
+                            <button type="button" onclick="closeNewsPasscodeModal()" class="px-4 py-2 rounded-xl theme-surface-alt text-xs font-bold">إلغاء</button>
+                            <button type="submit" class="btn-iris-royal px-5 py-2 rounded-xl text-xs font-bold">${t('passcodeVerifyBtn')}</button>
+                        </div>
+                    </form>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const inputEl = document.getElementById('in-news-passcode');
+            if (inputEl) {
+                inputEl.value = '';
+                setTimeout(() => inputEl.focus(), 50);
+            }
+        }
+
+        function closeNewsPasscodeModal() {
+            const modal = document.getElementById('news-passcode-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function verifyNewsPasscode(e) {
+            e.preventDefault();
+            const inputEl = document.getElementById('in-news-passcode');
+            const errEl = document.getElementById('news-passcode-error');
+            const entered = inputEl ? inputEl.value.trim() : '';
+
+            if (entered === ADMIN_NEWS_PASSCODE) {
+                closeNewsPasscodeModal();
+                openMediaModal();
+            } else {
+                const msg = state.lang === 'en'
+                    ? 'Incorrect passcode. Please try again.'
+                    : 'رمز الدخول غير صحيح. يرجى المحاولة مرة أخرى.';
+                if (errEl) {
+                    errEl.textContent = msg;
+                    errEl.classList.remove('hidden');
+                }
+                showToast(msg);
+            }
+        }
+
+        function closeMediaModal() {
+            const m = document.getElementById('media-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function addMediaEntry(e) {
+            e.preventDefault();
+            const cat = document.getElementById('in-m-cat').value;
+            const labels = { news: 'الأخبار', statements: 'البيانات', field: 'الميدان' };
+            const body = document.getElementById('in-m-body').value.trim();
+            const img = document.getElementById('in-m-img').value.trim();
+
+            const entry = {
+                id: 'm-' + Date.now(),
+                title: document.getElementById('in-m-title').value.trim(),
+                date: document.getElementById('in-m-date').value.trim() || '2026/11/26',
+                category: cat,
+                categoryName: labels[cat] || 'الأخبار',
+                summary: body.slice(0, 85),
+                body: body,
+                image: img || 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=80'
+            };
+
+            state.mediaList.unshift(entry);
+            state.slideIndex = 0;
+            localStorage.setItem('iris_v4_media', JSON.stringify(state.mediaList));
+            closeMediaModal();
+            showToast('تم تحديث الأخبار بنجاح.');
+            renderPage();
+        }
+
+        function restoreDefaultMedia() {
+            state.mediaList = [...DEFAULT_MEDIA];
+            state.slideIndex = 0;
+            localStorage.removeItem('iris_v4_media');
+            closeMediaModal();
+            showToast('تمت استعادة الأخبار الافتراضية.');
+            renderPage();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            applyTheme();
+            applyLanguageDirection();
+            renderPage();
+        });
+
+        window.addEventListener('resize', () => {
+            if (state.route === 'home' && state.sigPanel === 'practice') {
+                initSignaturePracticeCanvas();
+            }
+        });
+    </script>
+</body>
+</html>
