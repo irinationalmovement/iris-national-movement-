@@ -256,6 +256,16 @@
             border: 1.5px solid rgba(196, 181, 253, 0.45);
             box-shadow: 0 16px 32px -10px rgba(76, 29, 149, 0.45);
         }
+
+        /* Standard Rectangular Movement ID Card (ISO/ID-1 ~ 1.586:1 ratio) */
+        .iris-id-rect {
+            aspect-ratio: 1.586 / 1;
+            min-height: 255px;
+            max-height: 390px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-purple-600 selection:text-white">
@@ -1230,6 +1240,9 @@
             selectedAdminReqId: null,
             adminIdTierId: ID_CARD_TIERS[1].id,
             adminCustomRankInput: '',
+            adminCustomTitleInput: '',
+            adminCustomCodeInput: '',
+            adminCustomIdInput: '',
             adminCustomBarcodeInput: '',
             adminCustomIdBackNote: 'هوية عضوية رسمية صادرة عن حركة إيرس الوطنية — تُصان وتُبرز عند الطلب الرسمي.',
             adminRejectReasonOpen: false,
@@ -1348,1152 +1361,51 @@
 
         /**
          * =====================================================================
-         * 4. Theme, Language & PWA App Title ("إيرس" / "Iris")
+         * 9. Official ID Card Renderer (Standard Rectangular 1.586:1 + Sun &
+         *    Babylonian Watermark + Rank Above Photo + Title/Status/Code/ID)
          * =====================================================================
          */
-        function syncAppInstallTitle() {
-            const appName = state.lang === 'en' ? 'Iris' : 'إيرس';
-            document.querySelectorAll('meta[name="application-name"], meta[name="apple-mobile-web-app-title"]').forEach(meta => {
-                meta.setAttribute('content', appName);
-            });
-            const manifestLink = document.getElementById('dynamic-pwa-manifest');
-            if (manifestLink) {
-                const manifestObj = {
-                    name: appName,
-                    short_name: appName,
-                    start_url: '.',
-                    display: 'standalone',
-                    background_color: state.theme === 'dark' ? '#0A0617' : '#FAF8FF',
-                    theme_color: '#8B5CF6'
-                };
-                manifestLink.setAttribute('href', 'data:application/manifest+json;charset=UTF-8,' + encodeURIComponent(JSON.stringify(manifestObj)));
-            }
-        }
+        function transliterateNameToEnglish(arName) {
+            const cleaned = String(arName || '').trim();
+            if (!cleaned) return 'Member Name';
+            if (/^[A-Za-z\s\-'.]+$/.test(cleaned)) return cleaned;
 
-        function applyTheme() {
-            document.documentElement.setAttribute('data-theme', state.theme);
-            const moon = document.getElementById('theme-icon-moon');
-            const sun = document.getElementById('theme-icon-sun');
-            if (moon && sun) {
-                if (state.theme === 'dark') {
-                    moon.classList.remove('hidden');
-                    sun.classList.add('hidden');
-                } else {
-                    moon.classList.add('hidden');
-                    sun.classList.remove('hidden');
-                }
-            }
-            syncAppInstallTitle();
-        }
+            const map = {
+                'أ': 'A', 'إ': 'I', 'آ': 'A', 'ا': 'A', 'ب': 'B', 'ت': 'T', 'ث': 'Th',
+                'ج': 'J', 'ح': 'H', 'خ': 'Kh', 'د': 'D', 'ذ': 'Dh', 'ر': 'R', 'ز': 'Z',
+                'س': 'S', 'ش': 'Sh', 'ص': 'S', 'ض': 'D', 'ط': 'T', 'ظ': 'Z', 'ع': 'A',
+                'غ': 'Gh', 'ف': 'F', 'ق': 'Q', 'ك': 'K', 'ل': 'L', 'م': 'M', 'ن': 'N',
+                'ه': 'H', 'ة': 'A', 'و': 'W', 'ي': 'Y', 'ى': 'A', 'ؤ': 'W', 'ئ': 'Y',
+                'ء': '', ' ': ' '
+            };
 
-        function toggleTheme() {
-            state.theme = state.theme === 'dark' ? 'light' : 'dark';
-            localStorage.setItem('iris_join_theme', state.theme);
-            applyTheme();
-        }
-
-        function applyLanguageDirection() {
-            const isEn = state.lang === 'en';
-            document.documentElement.lang = isEn ? 'en' : 'ar';
-            document.documentElement.dir = isEn ? 'ltr' : 'rtl';
-
-            const brandEl = document.getElementById('brand-title-text');
-            const sidebarBrandEl = document.getElementById('sidebar-brand');
-            const langLabelEl = document.getElementById('lang-btn-label');
-            const iphoneLabelEl = document.getElementById('sidebar-iphone-label');
-            const androidLabelEl = document.getElementById('sidebar-android-label');
-            const footerMottoEl = document.getElementById('footer-motto');
-
-            if (brandEl) brandEl.textContent = t('brandName');
-            if (sidebarBrandEl) sidebarBrandEl.textContent = t('brandName');
-            if (langLabelEl) langLabelEl.textContent = t('langToggle');
-            if (iphoneLabelEl) iphoneLabelEl.textContent = t('navIphone');
-            if (androidLabelEl) androidLabelEl.textContent = t('navAndroid');
-            if (footerMottoEl) footerMottoEl.textContent = t('footerMotto');
-
-            syncAppInstallTitle();
-            renderSidebarLinks();
-        }
-
-        function toggleLanguage() {
-            state.lang = state.lang === 'ar' ? 'en' : 'ar';
-            localStorage.setItem('iris_join_lang', state.lang);
-            applyLanguageDirection();
-            scheduleRender();
-        }
-
-        /**
-         * =====================================================================
-         * 5. Sidebar & Page Routing
-         * =====================================================================
-         */
-        function openSidebar() {
-            const overlay = document.getElementById('sidebar-overlay');
-            const panel = document.getElementById('sidebar-panel');
-            if (!overlay || !panel) return;
-            overlay.classList.remove('hidden');
-            panel.classList.remove('translate-x-full');
-            panel.setAttribute('data-open', 'true');
-        }
-
-        function closeSidebar() {
-            const overlay = document.getElementById('sidebar-overlay');
-            const panel = document.getElementById('sidebar-panel');
-            if (!overlay || !panel) return;
-            overlay.classList.add('hidden');
-            panel.classList.add('translate-x-full');
-            panel.setAttribute('data-open', 'false');
-        }
-
-        function sidebarNavigate(route) {
-            closeSidebar();
-            navigateTo(route);
-        }
-
-        function sidebarOpenAdminAuth() {
-            closeSidebar();
-            if (state.adminUnlocked) {
-                navigateTo('admin');
-                return;
-            }
-            openAdminPasscodeModal();
-        }
-
-        function hasSubmittedJoinApplication() {
-            const rec = getCurrentUserRecord();
-            if (rec && rec.application) {
-                state.application = rec.application;
-                return true;
-            }
-            return Boolean(state.application);
-        }
-
-        function renderSidebarLinks() {
-            const nav = document.getElementById('sidebar-nav-links');
-            if (!nav) return;
-            const isJoined = hasSubmittedJoinApplication();
-            const joinLabel = isJoined ? t('navProfile') : t('navJoin');
-
-            const links = [
-                { id: 'home', label: t('navHome') },
-                { id: 'about', label: t('navAbout') },
-                { id: 'discover', label: t('navDiscover') },
-                { id: 'media', label: t('navMedia') },
-                { id: 'structure', label: t('navStructure') },
-                { id: 'legal', label: t('navLegal') },
-                { id: 'program', label: t('navProgram') },
-                { id: 'contact', label: t('navContact') },
-                { id: 'join', label: joinLabel, highlight: true },
-                { id: 'admin', label: t('navAdmin'), isAdmin: true }
-            ];
-
-            nav.innerHTML = links.map(item => {
-                const isActive = state.route === item.id;
-                const clickHandler = item.isAdmin
-                    ? 'sidebarOpenAdminAuth()'
-                    : `sidebarNavigate('${item.id}')`;
-
-                return `
-                <button type="button" onclick="${clickHandler}" class="w-full text-start px-4 py-3 rounded-2xl text-sm font-extrabold flex items-center justify-between transition-all ${isActive ? 'btn-iris-royal shadow-sm' : item.isAdmin ? 'bg-purple-900/20 dark:bg-purple-500/20 text-purple-800 dark:text-purple-200 border border-purple-500/40 hover:border-purple-400' : item.highlight ? 'theme-surface-alt text-purple-700 dark:text-purple-200 hover:border-purple-400' : 'hover:bg-purple-600/10'}">
-                    <span>${item.label}</span>
-                    <span class="text-xs opacity-75">${state.lang === 'ar' ? '←' : '→'}</span>
-                </button>
-                `;
-            }).join('');
-        }
-
-        function navigateTo(route) {
-            state.route = route;
-            state.idFlipped = false;
-            if (route === 'home') {
-                state.homeSunSeed += 1;
-                state.homeSigSeed += 1;
-            }
-            renderSidebarLinks();
-            renderPage();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function renderPage() {
-            const root = document.getElementById('main-content');
-            if (!root) return;
-            if (autoSlideTimer) {
-                clearInterval(autoSlideTimer);
-                autoSlideTimer = null;
-            }
-
-            switch (state.route) {
-                case 'home':
-                    root.innerHTML = renderHomePage();
-                    startMediaAutoSlide();
-                    if (state.sigPanel === 'practice') {
-                        setTimeout(initSignaturePracticeCanvas, 25);
+            const words = cleaned.split(/\s+/).map(word => {
+                let out = '';
+                for (let i = 0; i < word.length; i++) {
+                    const ch = word[i];
+                    if (ch === 'ل' && word[i + 1] === 'ا') {
+                        out += 'La';
+                        i++;
+                        continue;
                     }
-                    break;
-                case 'about':
-                    root.innerHTML = renderAboutPage();
-                    break;
-                case 'discover':
-                    root.innerHTML = renderDiscoverPage();
-                    break;
-                case 'media':
-                    root.innerHTML = renderMediaCenterPage();
-                    break;
-                case 'structure':
-                    root.innerHTML = renderStructurePage();
-                    break;
-                case 'legal':
-                    root.innerHTML = renderLegalPage();
-                    break;
-                case 'program':
-                    root.innerHTML = renderNationalProgramPage();
-                    break;
-                case 'iphone-install':
-                    root.innerHTML = renderIphoneInstallPage();
-                    break;
-                case 'android-install':
-                    root.innerHTML = renderAndroidInstallPage();
-                    break;
-                case 'contact':
-                    root.innerHTML = renderContactPage();
-                    break;
-                case 'join':
-                    root.innerHTML = renderJoinPage();
-                    break;
-                case 'admin':
-                    if (!state.adminUnlocked) {
-                        state.route = 'home';
-                        root.innerHTML = renderHomePage();
-                        openAdminPasscodeModal();
-                    } else {
-                        root.innerHTML = renderAdminDashboardPage();
+                    if (map[ch] !== undefined) {
+                        out += map[ch];
                     }
-                    break;
-                default:
-                    root.innerHTML = renderHomePage();
-            }
-            updateNotificationBadge();
-        }
-
-        /**
-         * =====================================================================
-         * 6. Home Page
-         * =====================================================================
-         */
-        function renderHomePage() {
-            const isJoined = hasSubmittedJoinApplication();
-            const joinBtnText = isJoined ? t('navProfile') : t('navJoin');
-            const slides = state.mediaList;
-            const currentSlide = slides.length > 0 ? slides[state.slideIndex % slides.length] : null;
-            const isDirOpen = state.homeDrawer === 'directives';
-            const isFaqOpen = state.homeDrawer === 'faq';
-
-            return `
-            <section class="hero-backdrop pt-8 pb-10">
-                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-view">
-                    <div class="flex flex-col items-center justify-center mb-6">
-                        ${buildSunStarMarkup({
-                            className: 'w-48 h-48 sm:w-60 sm:h-60 text-purple-800 dark:text-white',
-                            animateOnce: true,
-                            seed: state.homeSunSeed,
-                            strokeWidth: 3.1
-                        })}
-                        <span class="mt-3 px-4 py-1.5 rounded-full theme-surface-alt text-xs sm:text-sm font-extrabold text-purple-700 dark:text-purple-200">
-                            ${t('heroMotto')}
-                        </span>
-                    </div>
-
-                    <h1 class="text-3xl sm:text-5xl font-black tracking-tight mb-3">
-                        ${t('brandName')}
-                    </h1>
-                    <p class="text-sm sm:text-lg text-sec max-w-2xl mx-auto leading-relaxed mb-6">
-                        ${t('heroDesc')}
-                    </p>
-
-                    <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
-                        <button type="button" onclick="navigateTo('join')" class="btn-iris-royal px-7 py-3 rounded-2xl text-sm font-extrabold">
-                            ${joinBtnText}
-                        </button>
-                        <button type="button" onclick="navigateTo('discover')" class="px-6 py-3 rounded-2xl theme-surface hover:border-purple-400 text-sm font-bold text-sec">
-                            ${t('navDiscover')}
-                        </button>
-                    </div>
-
-                    <!-- Two Square Cards Right Below Sun Emblem -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
-                        <button id="home-icon-faq" type="button" onclick="toggleHomeDrawer('faq')" class="aspect-square sm:aspect-[4/3] w-full rounded-3xl theme-surface hover:border-purple-400 p-6 flex flex-col items-center justify-center text-center gap-3 transition-all ${isFaqOpen ? 'ring-2 ring-purple-400' : ''}">
-                            <div class="w-14 h-14 rounded-2xl theme-surface-alt flex items-center justify-center text-purple-700 dark:text-purple-200">
-                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <span class="text-base sm:text-lg font-black block">${t('navFaq')}</span>
-                                <span class="text-xs text-mut mt-0.5 block">15 سؤالاً وجواباً</span>
-                            </div>
-                            <span data-drawer-indicator class="text-xs font-bold text-purple-700 dark:text-purple-200">${isFaqOpen ? '▲' : '▼'}</span>
-                        </button>
-
-                        <button id="home-icon-directives" type="button" onclick="toggleHomeDrawer('directives')" class="aspect-square sm:aspect-[4/3] w-full rounded-3xl theme-surface hover:border-purple-400 p-6 flex flex-col items-center justify-center text-center gap-3 transition-all ${isDirOpen ? 'ring-2 ring-purple-400' : ''}">
-                            <div class="w-14 h-14 rounded-2xl theme-surface-alt flex items-center justify-center text-purple-700 dark:text-purple-200">
-                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <span class="text-base sm:text-lg font-black block">${t('navDirectives')}</span>
-                                <span class="text-xs text-mut mt-0.5 block">15 توجيهاً فكرياً</span>
-                            </div>
-                            <span data-drawer-indicator class="text-xs font-bold text-purple-700 dark:text-purple-200">${isDirOpen ? '▲' : '▼'}</span>
-                        </button>
-                    </div>
-
-                    <!-- Collapsible FAQ Drawer -->
-                    <div id="collapse-home-faq" class="sandana-collapse ${isFaqOpen ? 'open' : ''} mt-4 text-start">
-                        <div class="sandana-collapse-inner">
-                            <div class="theme-surface rounded-3xl p-5 sm:p-6 space-y-2.5">
-                                <div class="flex items-center justify-between border-b border-thm pb-3 mb-2">
-                                    <h2 class="text-lg font-black text-purple-700 dark:text-purple-200">${t('navFaq')}</h2>
-                                    <button type="button" onclick="toggleHomeDrawer('faq')" class="text-xs font-bold text-mut hover:text-purple-500">إغلاق ✕</button>
-                                </div>
-                                ${FAQS_15.flatMap(g => g.items).map(item => {
-                                    const key = 'hfaq-' + item.n;
-                                    const open = Boolean(state.openAccordions[key]);
-                                    return `
-                                    <div class="rounded-2xl theme-surface-alt overflow-hidden">
-                                        <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-start">
-                                            <span class="text-xs sm:text-sm font-extrabold">${item.n}) ${item.q}</span>
-                                            <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs shrink-0">${open ? '▲' : '▼'}</span>
-                                        </button>
-                                        <div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}">
-                                            <div class="sandana-collapse-inner">
-                                                <p class="px-4 pb-3.5 pt-2 text-xs sm:text-sm text-sec leading-relaxed border-t border-thm">${item.a}</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    `;
-                                }).join('')}
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Collapsible Directives Drawer -->
-                    <div id="collapse-home-directives" class="sandana-collapse ${isDirOpen ? 'open' : ''} mt-4 text-start">
-                        <div class="sandana-collapse-inner">
-                            <div class="theme-surface rounded-3xl p-5 sm:p-6 space-y-2.5">
-                                <div class="flex items-center justify-between border-b border-thm pb-3 mb-2">
-                                    <h2 class="text-lg font-black text-purple-700 dark:text-purple-200">${t('navDirectives')}</h2>
-                                    <button type="button" onclick="toggleHomeDrawer('directives')" class="text-xs font-bold text-mut hover:text-purple-500">إغلاق ✕</button>
-                                </div>
-                                ${DIRECTIVES_15.flatMap(g => g.items).map(item => {
-                                    const key = 'hdir-' + item.n;
-                                    const open = Boolean(state.openAccordions[key]);
-                                    return `
-                                    <div class="rounded-2xl theme-surface-alt overflow-hidden">
-                                        <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-start">
-                                            <span class="text-xs sm:text-sm font-extrabold">توجيه (${item.n}) — ${item.title}</span>
-                                            <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs shrink-0">${open ? '▲' : '▼'}</span>
-                                        </button>
-                                        <div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}">
-                                            <div class="sandana-collapse-inner">
-                                                <p class="px-4 pb-3.5 pt-2 text-xs sm:text-sm text-sec leading-relaxed border-t border-thm">${item.body}</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    `;
-                                }).join('')}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Media & News Section -->
-            <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-                    <div>
-                        <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">${t('navMedia')}</span>
-                        <h2 class="text-2xl sm:text-3xl font-black mt-0.5">${t('mediaTitle')}</h2>
-                        <p class="text-xs sm:text-sm text-sec mt-1">${t('mediaSub')}</p>
-                    </div>
-                    <button type="button" onclick="navigateTo('media')" class="btn-iris-royal px-5 py-2.5 rounded-2xl text-xs font-extrabold self-start sm:self-auto">
-                        ${t('openMediaBtn')}
-                    </button>
-                </div>
-
-                ${currentSlide ? `
-                <div class="theme-surface rounded-3xl overflow-hidden">
-                    <div class="grid grid-cols-1 md:grid-cols-12">
-                        <div class="md:col-span-5 relative h-60 md:h-auto bg-purple-950/30">
-                            <img src="${escapeAttr(currentSlide.image)}" onerror="this.src='${escapeAttr(createMediaArtworkUri(currentSlide.title, currentSlide.date, currentSlide.categoryName))}'" alt="${escapeAttr(currentSlide.title)}" class="w-full h-full object-cover">
-                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-purple-950/80 text-white text-xs font-bold">
-                                ${escapeAttr(currentSlide.categoryName)}
-                            </span>
-                        </div>
-                        <div class="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
-                            <div>
-                                <span class="text-xs font-bold text-purple-700 dark:text-purple-300">${escapeAttr(currentSlide.date)}</span>
-                                <h3 class="text-lg sm:text-2xl font-black mt-1 mb-2">${escapeAttr(currentSlide.title)}</h3>
-                                <p class="text-xs sm:text-sm text-sec leading-relaxed">${escapeAttr(currentSlide.summary)}</p>
-                            </div>
-
-                            <div class="pt-5 mt-5 border-t border-thm flex items-center justify-between gap-3">
-                                <div class="flex items-center gap-2">
-                                    <button type="button" onclick="prevSlide()" class="px-3.5 py-1.5 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-bold">${t('prevBtn')}</button>
-                                    <button type="button" onclick="nextSlide()" class="px-3.5 py-1.5 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-bold">${t('nextBtn')}</button>
-                                </div>
-                                <div class="flex items-center gap-1.5">
-                                    ${slides.map((_, i) => `
-                                        <button type="button" onclick="goToSlide(${i})" aria-label="Slide ${i + 1}" class="h-2.5 rounded-full transition-all ${i === (state.slideIndex % slides.length) ? 'w-7 bg-purple-500' : 'w-2.5 bg-purple-400/35'}"></button>
-                                    `).join('')}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                ` : `
-                <div class="theme-surface rounded-3xl p-8 text-center text-sm text-mut">
-                    لا توجد أخبار منشورة حالياً.
-                </div>
-                `}
-            </section>
-
-            <!-- Signature Section at Bottom of Home -->
-            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
-                <div class="theme-surface rounded-3xl overflow-hidden">
-                    <div class="iris-signature-stage p-6 sm:p-10 text-center">
-                        <div id="iris-signature-svg-host">
-                            ${buildSignatureSvgMarkup('home-' + state.homeSigSeed, true)}
-                        </div>
-
-                        <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 relative z-10">
-                            <button type="button" onclick="replaySignatureAnimation()" class="px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/30 text-xs sm:text-sm font-extrabold transition-all">
-                                ${t('replaySigBtn')}
-                            </button>
-                            <button type="button" onclick="toggleSignaturePanel('steps')" class="px-4 py-2.5 rounded-2xl ${state.sigPanel === 'steps' ? 'bg-white text-purple-950' : 'bg-white/15 hover:bg-white/25 text-white border border-white/30'} text-xs sm:text-sm font-extrabold transition-all">
-                                ${t('sigStepsBtn')}
-                            </button>
-                            <button type="button" onclick="triggerFounderSignature()" class="px-4 py-2.5 rounded-2xl ${state.sigPanel === 'founder' ? 'bg-white text-purple-950' : 'bg-white/15 hover:bg-white/25 text-white border border-white/30'} text-xs sm:text-sm font-extrabold transition-all">
-                                ${t('founderSigBtn')}
-                            </button>
-                            <button type="button" onclick="toggleSignaturePanel('practice')" class="px-4 py-2.5 rounded-2xl ${state.sigPanel === 'practice' ? 'bg-white text-purple-950' : 'bg-white/15 hover:bg-white/25 text-white border border-white/30'} text-xs sm:text-sm font-extrabold transition-all">
-                                ${t('practiceTitle')}
-                            </button>
-                        </div>
-                    </div>
-
-                    ${state.sigPanel === 'steps' ? `
-                    <div class="p-6 sm:p-7 border-t border-thm space-y-3 animate-view">
-                        <h3 class="text-base sm:text-lg font-black text-purple-700 dark:text-purple-200 mb-2">${t('sigStepsBtn')}</h3>
-                        ${SIGNATURE_STEPS_3.map(st => `
-                            <div class="p-4 rounded-2xl theme-surface-alt flex items-start gap-3.5">
-                                <span class="w-8 h-8 rounded-xl btn-iris-royal text-xs font-black flex items-center justify-center shrink-0">${st.step}</span>
-                                <div>
-                                    <h4 class="text-sm font-extrabold">${st.title}</h4>
-                                    <p class="text-xs sm:text-sm text-sec leading-relaxed mt-1">${st.detail}</p>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                    ` : ''}
-
-                    ${state.sigPanel === 'founder' ? `
-                    <div class="p-6 sm:p-7 border-t border-thm animate-view">
-                        <div class="p-5 rounded-2xl theme-surface-alt flex flex-col sm:flex-row items-center justify-between gap-4">
-                            <div class="text-center sm:text-start">
-                                <span class="text-xs font-extrabold text-purple-700 dark:text-purple-200">${t('founderSigBtn')}</span>
-                                <h3 class="text-xl font-black mt-0.5">${escapeAttr(state.structure.founder.name || t('founderName'))}</h3>
-                                <p class="text-xs text-sec mt-1">${escapeAttr(state.structure.founder.role)}</p>
-                            </div>
-                            <button type="button" onclick="replaySignatureAnimation()" class="btn-iris-royal px-5 py-2.5 rounded-2xl text-xs font-extrabold">
-                                ${t('replaySigBtn')}
-                            </button>
-                        </div>
-                    </div>
-                    ` : ''}
-
-                    ${state.sigPanel === 'practice' ? `
-                    <div class="p-6 sm:p-7 border-t border-thm space-y-4 animate-view">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div>
-                                <h3 class="text-base sm:text-lg font-black text-purple-700 dark:text-purple-200">${t('practiceTitle')}</h3>
-                                <p class="text-xs text-sec mt-0.5">${t('practiceSub')}</p>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <button type="button" onclick="setPadTool('pen')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${state.padTool === 'pen' ? 'btn-iris-royal' : 'theme-surface-alt text-sec'}">${t('penTool')}</button>
-                                <button type="button" onclick="setPadTool('eraser')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${state.padTool === 'eraser' ? 'btn-iris-royal' : 'theme-surface-alt text-sec'}">${t('eraserTool')}</button>
-                                <button id="ghost-toggle-btn" type="button" onclick="togglePracticeGhost()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${state.padGhostGuide ? 'bg-purple-600/20 text-purple-700 dark:text-purple-200 border border-purple-400/50' : 'theme-surface-alt text-mut'}">${t('ghostGuideToggle')}</button>
-                                <button type="button" onclick="clearPracticePad()" class="px-3.5 py-1.5 rounded-xl theme-surface-alt text-xs font-extrabold text-rose-600 dark:text-rose-300">${t('clearPadBtn')}</button>
-                            </div>
-                        </div>
-
-                        <div class="rounded-2xl overflow-hidden border border-purple-400/40 bg-[#1B0D3E]">
-                            <canvas id="sig-practice-canvas" class="w-full block touch-none"></canvas>
-                        </div>
-                    </div>
-                    ` : ''}
-                </div>
-            </section>
-            `;
-        }
-
-        function toggleAccordion(key, btnEl) {
-            const isOpen = !Boolean(state.openAccordions[key]);
-            state.openAccordions[key] = isOpen;
-
-            const collapseEl = document.getElementById('collapse-' + key);
-            if (collapseEl) {
-                collapseEl.classList.toggle('open', isOpen);
-            }
-            if (btnEl) {
-                const arrow = btnEl.querySelector('[data-accordion-arrow]');
-                if (arrow) arrow.textContent = isOpen ? '▲' : '▼';
-            }
-        }
-
-        function toggleHomeDrawer(drawerKey) {
-            state.homeDrawer = state.homeDrawer === drawerKey ? null : drawerKey;
-
-            const dirCollapse = document.getElementById('collapse-home-directives');
-            const faqCollapse = document.getElementById('collapse-home-faq');
-            const dirBtn = document.getElementById('home-icon-directives');
-            const faqBtn = document.getElementById('home-icon-faq');
-
-            const isDirOpen = state.homeDrawer === 'directives';
-            const isFaqOpen = state.homeDrawer === 'faq';
-
-            if (dirCollapse) dirCollapse.classList.toggle('open', isDirOpen);
-            if (faqCollapse) faqCollapse.classList.toggle('open', isFaqOpen);
-
-            if (dirBtn) {
-                dirBtn.classList.toggle('ring-2', isDirOpen);
-                dirBtn.classList.toggle('ring-purple-400', isDirOpen);
-                const indicator = dirBtn.querySelector('[data-drawer-indicator]');
-                if (indicator) indicator.textContent = isDirOpen ? '▲' : '▼';
-            }
-
-            if (faqBtn) {
-                faqBtn.classList.toggle('ring-2', isFaqOpen);
-                faqBtn.classList.toggle('ring-purple-400', isFaqOpen);
-                const indicator = faqBtn.querySelector('[data-drawer-indicator]');
-                if (indicator) indicator.textContent = isFaqOpen ? '▲' : '▼';
-            }
-        }
-
-        function startMediaAutoSlide() {
-            if (autoSlideTimer) clearInterval(autoSlideTimer);
-            autoSlideTimer = setInterval(() => {
-                if (state.route === 'home' && state.mediaList.length > 1) {
-                    state.slideIndex = (state.slideIndex + 1) % state.mediaList.length;
-                    scheduleRender();
                 }
-            }, 6500);
+                if (!out) return '';
+                return out.charAt(0).toUpperCase() + out.slice(1).toLowerCase();
+            }).filter(Boolean);
+
+            return words.length > 0 ? words.join(' ') : 'Iris Member';
         }
 
-        function nextSlide() {
-            if (!state.mediaList.length) return;
-            state.slideIndex = (state.slideIndex + 1) % state.mediaList.length;
-            scheduleRender();
-        }
-
-        function prevSlide() {
-            if (!state.mediaList.length) return;
-            state.slideIndex = (state.slideIndex - 1 + state.mediaList.length) % state.mediaList.length;
-            scheduleRender();
-        }
-
-        function goToSlide(idx) {
-            state.slideIndex = idx;
-            scheduleRender();
-        }
-
-        function toggleSignaturePanel(panelName) {
-            state.sigPanel = state.sigPanel === panelName ? null : panelName;
-            scheduleRender();
-            if (state.sigPanel === 'practice') {
-                setTimeout(initSignaturePracticeCanvas, 35);
-            }
-        }
-
-        function triggerFounderSignature() {
-            state.sigPanel = 'founder';
-            scheduleRender();
-            setTimeout(() => {
-                replaySignatureAnimation();
-                showToast(t('founderSigBtn') + ': ' + (state.structure.founder.name || t('founderName')));
-            }, 35);
-        }
-
-        function initSignaturePracticeCanvas() {
-            padCanvas = document.getElementById('sig-practice-canvas');
-            if (!padCanvas) return;
-            const rect = padCanvas.getBoundingClientRect();
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            const width = Math.max(260, Math.floor(rect.width || 600));
-            const height = 210;
-
-            padCanvas.width = width * dpr;
-            padCanvas.height = height * dpr;
-            padCanvas.style.height = height + 'px';
-
-            padCtx = padCanvas.getContext('2d');
-            padCtx.scale(dpr, dpr);
-            padCtx.lineCap = 'round';
-            padCtx.lineJoin = 'round';
-
-            drawPracticeGhostGuide();
-
-            padCanvas.onpointerdown = function(e) {
-                padDrawing = true;
-                padLastPt = getCanvasPoint(e);
-            };
-            padCanvas.onpointermove = function(e) {
-                if (!padDrawing || !padLastPt) return;
-                const pt = getCanvasPoint(e);
-                padCtx.save();
-                if (state.padTool === 'eraser') {
-                    padCtx.globalCompositeOperation = 'destination-out';
-                    padCtx.lineWidth = 22;
-                    padCtx.strokeStyle = 'rgba(0,0,0,1)';
-                } else {
-                    padCtx.globalCompositeOperation = 'source-over';
-                    padCtx.lineWidth = 3.6;
-                    padCtx.strokeStyle = '#FFFFFF';
-                }
-                padCtx.beginPath();
-                padCtx.moveTo(padLastPt.x, padLastPt.y);
-                padCtx.lineTo(pt.x, pt.y);
-                padCtx.stroke();
-                padCtx.restore();
-                padLastPt = pt;
-            };
-            window.onpointerup = stopPadDrawing;
-            window.onpointercancel = stopPadDrawing;
-        }
-
-        function stopPadDrawing() {
-            padDrawing = false;
-            padLastPt = null;
-        }
-
-        function getCanvasPoint(e) {
-            const rect = padCanvas.getBoundingClientRect();
-            return {
-                x: e.clientX - rect.left,
-                y: e.clientY - rect.top
-            };
-        }
-
-        function drawPracticeGhostGuide() {
-            if (!padCanvas || !padCtx) return;
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            const w = padCanvas.width / dpr;
-            const h = padCanvas.height / dpr;
-            padCtx.clearRect(0, 0, w, h);
-
-            if (!state.padGhostGuide) return;
-
-            padCtx.save();
-            const scaleX = w / 900;
-            const scaleY = h / 320;
-            padCtx.scale(scaleX, scaleY);
-            padCtx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
-            padCtx.lineWidth = 3;
-            padCtx.setLineDash([7, 7]);
-            padCtx.beginPath();
-            padCtx.arc(410, 152, 48, Math.PI, 0, false);
-            padCtx.moveTo(198, 198);
-            padCtx.bezierCurveTo(260, 210, 520, 185, 795, 148);
-            padCtx.stroke();
-            padCtx.restore();
-        }
-
-        function clearPracticePad() {
-            if (!padCanvas || !padCtx) return;
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            padCtx.clearRect(0, 0, padCanvas.width / dpr, padCanvas.height / dpr);
-            drawPracticeGhostGuide();
-        }
-
-        function togglePracticeGhost() {
-            state.padGhostGuide = !state.padGhostGuide;
-            drawPracticeGhostGuide();
-            const btn = document.getElementById('ghost-toggle-btn');
-            if (btn) {
-                btn.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold ${state.padGhostGuide ? 'bg-purple-600/20 text-purple-700 dark:text-purple-200 border border-purple-400/50' : 'theme-surface-alt text-mut'}`;
-            }
-        }
-
-        function setPadTool(tool) {
-            state.padTool = tool;
-            scheduleRender();
-            setTimeout(initSignaturePracticeCanvas, 25);
-        }
-
-        /**
-         * =====================================================================
-         * 7. Secondary Pages: About, Discover, Media Center, Structure, Legal, Program
-         * =====================================================================
-         */
-        function renderAboutPage() {
-            return `
-            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 animate-view">
-                <div class="theme-surface rounded-3xl p-7 sm:p-10 text-center">
-                    <div class="flex justify-center mb-4">
-                        ${buildSunStarMarkup({ className: 'w-20 h-20 text-purple-700 dark:text-purple-200', strokeWidth: 3.3 })}
-                    </div>
-                    <h1 class="text-3xl sm:text-5xl font-black">من نحن</h1>
-                    <p class="text-sm sm:text-lg text-purple-700 dark:text-purple-300 font-bold mt-2">
-                        تأسست في 3 تشرين الأول 2026 • حركة شبابية وطنية مستقلة
-                    </p>
-                    <p class="text-sm sm:text-base text-sec max-w-3xl mx-auto mt-4 leading-relaxed">
-                        حركة إيرس الوطنية إطار وطني شبابي مستقل يجمع الطاقات الواعية للعمل من أجل عراق حر، مستقر، ومزدهر، تُصان فيه كرامة الإنسان وتترسخ فيه سيادة القانون.
-                    </p>
-                </div>
-
-                <div class="space-y-4">
-                    <h2 class="text-2xl font-black text-purple-700 dark:text-purple-300">من هي إيرس؟</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        ${WHO_IS_IRIS.map((item, idx) => `
-                            <div class="theme-surface rounded-3xl p-6 ${idx === WHO_IS_IRIS.length - 1 ? 'md:col-span-2 bg-gradient-to-br from-purple-900/15 to-transparent' : ''}">
-                                <h3 class="text-lg font-black text-purple-700 dark:text-purple-200 mb-2">${item.title}</h3>
-                                <p class="text-sm text-sec leading-relaxed">${item.body}</p>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            </section>
-            `;
-        }
-
-        function renderDiscoverPage() {
-            return `
-            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
-                <div class="text-center max-w-2xl mx-auto">
-                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">الركائز الأربع</span>
-                    <h1 class="text-3xl sm:text-4xl font-black mt-1">تعرف على الحركة</h1>
-                    <p class="text-xs sm:text-sm text-sec mt-2">الميثاق، الوطن، العقيدة، والنسب — الركائز الفكرية والوطنية لحركة إيرس الوطنية</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    ${IRIS_PILLARS.map(p => `
-                        <div class="theme-surface rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
-                            <div>
-                                <h2 class="text-xl font-black text-purple-700 dark:text-purple-200">${p.title}</h2>
-                                <p class="text-xs font-bold text-mut mt-1 mb-4">${p.hint}</p>
-                                <p class="text-sm text-sec leading-relaxed">${p.body}</p>
-                            </div>
-                        </div>
-                    `).join('')}
-                </div>
-            </section>
-            `;
-        }
-
-        function renderMediaCenterPage() {
-            const tabs = [
-                { id: 'all', label: 'الكل' },
-                { id: 'news', label: 'الأخبار' },
-                { id: 'statements', label: 'البيانات' },
-                { id: 'field', label: 'الميدان' }
-            ];
-
-            const list = state.mediaTab === 'all'
-                ? state.mediaList
-                : state.mediaList.filter(m => m.category === state.mediaTab);
-
-            const activeItem = list.length > 0 ? list[state.slideIndex % list.length] : null;
-
-            return `
-            <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
-                <div>
-                    <h1 class="text-3xl sm:text-4xl font-black">المركز الإعلامي</h1>
-                    <p class="text-xs sm:text-sm text-sec mt-1">الأخبار والبيانات الرسمية والتغطيات الميدانية لحركة إيرس الوطنية</p>
-                </div>
-
-                <div class="flex flex-wrap gap-2">
-                    ${tabs.map(tb => `
-                        <button type="button" onclick="state.mediaTab = '${tb.id}'; state.slideIndex = 0; scheduleRender();" class="px-4 py-2 rounded-2xl text-xs font-extrabold transition-all ${state.mediaTab === tb.id ? 'btn-iris-royal' : 'theme-surface text-sec hover:border-purple-400'}">
-                            ${tb.label}
-                        </button>
-                    `).join('')}
-                </div>
-
-                ${activeItem ? `
-                <div class="theme-surface rounded-3xl overflow-hidden">
-                    <div class="grid grid-cols-1 lg:grid-cols-12">
-                        <div class="lg:col-span-6 h-64 lg:h-auto bg-purple-950/30">
-                            <img src="${escapeAttr(activeItem.image)}" onerror="this.src='${escapeAttr(createMediaArtworkUri(activeItem.title, activeItem.date, activeItem.categoryName))}'" alt="${escapeAttr(activeItem.title)}" class="w-full h-full object-cover">
-                        </div>
-                        <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between gap-2 mb-2">
-                                    <span class="px-3 py-0.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold">${escapeAttr(activeItem.categoryName)}</span>
-                                    <span class="text-xs font-bold text-mut">${escapeAttr(activeItem.date)}</span>
-                                </div>
-                                <h2 class="text-xl sm:text-2xl font-black mb-3">${escapeAttr(activeItem.title)}</h2>
-                                <p class="text-sm text-sec leading-loose">${escapeAttr(activeItem.body)}</p>
-                            </div>
-                            <div class="pt-5 mt-5 border-t border-thm flex items-center gap-2">
-                                <button type="button" onclick="shiftMediaCenterSlide(-1, ${list.length})" class="px-4 py-2 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-extrabold">${t('prevBtn')}</button>
-                                <button type="button" onclick="shiftMediaCenterSlide(1, ${list.length})" class="px-4 py-2 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-extrabold">${t('nextBtn')}</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                ` : '<p class="text-sm text-mut">لا توجد مواد في هذه النافذة حالياً.</p>'}
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    ${list.map((item, idx) => `
-                        <button type="button" onclick="state.slideIndex = ${idx}; scheduleRender();" class="p-4 rounded-2xl theme-surface hover:border-purple-400 transition-all text-start flex flex-col justify-between gap-2 ${idx === (state.slideIndex % list.length) ? 'ring-2 ring-purple-400' : ''}">
-                            <div>
-                                <span class="text-[11px] font-bold text-purple-700 dark:text-purple-300">${escapeAttr(item.categoryName)} • ${escapeAttr(item.date)}</span>
-                                <h3 class="text-sm font-extrabold mt-1 line-clamp-1">${escapeAttr(item.title)}</h3>
-                                <p class="text-xs text-mut mt-1 line-clamp-2">${escapeAttr(item.summary)}</p>
-                            </div>
-                        </button>
-                    `).join('')}
-                </div>
-            </section>
-            `;
-        }
-
-        function shiftMediaCenterSlide(delta, total) {
-            if (!total) return;
-            state.slideIndex = (state.slideIndex + delta + total) % total;
-            scheduleRender();
-        }
-
-        function renderMemberAvatarSquare(member, sizeClass = 'w-20 h-20', iconClass = 'w-10 h-10') {
-            if (member && member.photoDataUrl) {
-                return `
-                <div class="${sizeClass} mx-auto rounded-2xl overflow-hidden theme-surface-alt border-2 border-purple-400/50 flex items-center justify-center mb-3">
-                    <img src="${member.photoDataUrl}" alt="${escapeAttr(member.name || member.role)}" class="w-full h-full object-cover">
-                </div>
-                `;
-            }
-            return `
-            <div class="${sizeClass} mx-auto rounded-2xl theme-surface-alt border-2 border-purple-400/50 flex flex-col items-center justify-center mb-3">
-                <svg class="${iconClass} text-purple-600 dark:text-purple-300" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 3.134-7 7v1h14v-1c0-3.866-3.134-7-7-7z"/>
-                </svg>
-                <span class="text-[9px] text-mut mt-0.5">${t('unknownPhoto')}</span>
-            </div>
-            `;
-        }
-
-        function renderStructurePage() {
-            const f = state.structure.founder;
-            return `
-            <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 animate-view">
-                <div class="text-center max-w-2xl mx-auto">
-                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">القيادة والمجلس الوطني والمديريات الثمانية</span>
-                    <h1 class="text-3xl sm:text-4xl font-black mt-1">هيكلة الحركة</h1>
-                    <p class="text-xs sm:text-sm text-sec mt-2">اضغط على أي شخصية لعرض البطاقة التعريفية المربعة (النبذة والمهام)</p>
-                </div>
-
-                <!-- Founder -->
-                <div class="flex justify-center">
-                    <button type="button" onclick="openLeaderModal('founder')" class="w-72 sm:w-80 rounded-3xl theme-surface hover:border-purple-400 p-6 text-center transition-all hover:-translate-y-1">
-                        ${renderMemberAvatarSquare(f, 'w-24 h-24', 'w-12 h-12')}
-                        <h2 class="text-lg font-black">${escapeAttr(f.name)}</h2>
-                        <span class="inline-block mt-1.5 px-3.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold">${escapeAttr(f.role)}</span>
-                    </button>
-                </div>
-
-                <!-- 4 Executive Leaders -->
-                <div>
-                    <h3 class="text-lg font-black text-purple-700 dark:text-purple-300 mb-4 text-center">القيادة التنفيذية</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        ${state.structure.leaders.map(l => `
-                            <button type="button" onclick="openLeaderModal('${escapeAttr(l.id)}')" class="rounded-3xl theme-surface hover:border-purple-400 p-5 text-center transition-all hover:-translate-y-1">
-                                ${renderMemberAvatarSquare(l, 'w-20 h-20', 'w-10 h-10')}
-                                <h4 class="text-base font-black">${escapeAttr(l.name)}</h4>
-                                <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-[11px] font-extrabold">${escapeAttr(l.role)}</span>
-                            </button>
-                        `).join('')}
-                    </div>
-                </div>
-
-                <!-- 8 Council & Directorate Leads -->
-                <div>
-                    <h3 class="text-lg font-black text-purple-700 dark:text-purple-300 mb-4 text-center">المديريات الثمانية والمجلس</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        ${state.structure.council.map(c => `
-                            <button type="button" onclick="openLeaderModal('${escapeAttr(c.id)}')" class="rounded-3xl theme-surface hover:border-purple-400 p-5 text-center transition-all hover:-translate-y-1">
-                                ${renderMemberAvatarSquare(c, 'w-20 h-20', 'w-10 h-10')}
-                                <h4 class="text-base font-black">${escapeAttr(c.name)}</h4>
-                                <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-[11px] font-extrabold">${escapeAttr(c.role)}</span>
-                            </button>
-                        `).join('')}
-                    </div>
-                </div>
-            </section>
-            `;
-        }
-
-        function openLeaderModal(id) {
-            const person = getStructureMemberById(id) || state.structure.founder;
-            const photoBox = document.getElementById('lm-photo-box');
-            if (photoBox) {
-                if (person.photoDataUrl) {
-                    photoBox.innerHTML = `<img src="${person.photoDataUrl}" alt="${escapeAttr(person.name || person.role)}" class="w-full h-full object-cover">`;
-                } else {
-                    photoBox.innerHTML = `
-                        <svg class="w-14 h-14 text-purple-500/80" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 3.134-7 7v1h14v-1c0-3.866-3.134-7-7-7z"/>
-                        </svg>
-                        <span class="text-[10px] text-mut mt-0.5">${t('unknownPhoto')}</span>
-                    `;
-                }
-            }
-
-            document.getElementById('lm-name').textContent = person.name || '-';
-            document.getElementById('lm-role').textContent = person.role || '';
-            document.getElementById('lm-bio-label').textContent = t('bioLabel');
-            document.getElementById('lm-tasks-label').textContent = t('tasksLabel');
-            document.getElementById('lm-bio').textContent = (!person.bio || person.bio === 'لم تُنشر نبذة') ? t('noBio') : person.bio;
-            document.getElementById('lm-tasks').textContent = (!person.tasks || person.tasks === 'لم تُنشر نبذة') ? t('noBio') : person.tasks;
-
-            const m = document.getElementById('leader-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function closeLeaderModal() {
-            const m = document.getElementById('leader-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        function renderLegalPage() {
-            return `
-            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
-                <div class="theme-surface rounded-3xl p-7 sm:p-10 text-center">
-                    <h1 class="text-3xl sm:text-5xl font-black">الدليل القانوني للحركة</h1>
-                    <p class="text-sm sm:text-lg text-purple-700 dark:text-purple-300 font-bold mt-4 max-w-3xl mx-auto leading-relaxed">
-                        "الدليل القانوني للحرية تعبير وصون الكرامة الوطنية في ظل القانون والدستور العراقي"
-                    </p>
-                    <div class="mt-6 pt-5 border-t border-thm flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-10 text-xs sm:text-sm">
-                        <div><span class="text-mut">إعداد: </span><strong class="text-purple-700 dark:text-purple-200">علي صفاء غني</strong></div>
-                        <div><span class="text-mut">المستشار القانوني: </span><strong class="text-purple-700 dark:text-purple-200">جعفر كرار البحراني</strong></div>
-                    </div>
-                </div>
-
-                <div class="space-y-4">
-                    ${LEGAL_7.map(item => {
-                        const key = 'legal-' + item.num;
-                        const open = Boolean(state.openAccordions[key]);
-                        return `
-                        <div class="theme-surface rounded-3xl overflow-hidden">
-                            <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-start hover:bg-purple-600/5 transition-colors">
-                                <div class="space-y-1">
-                                    <div class="flex items-center gap-2 flex-wrap">
-                                        <span class="px-2.5 py-0.5 rounded-lg bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-black">محور ${item.num}</span>
-                                        <span class="text-xs text-mut font-semibold">${item.lawRef}</span>
-                                    </div>
-                                    <h2 class="text-lg font-black">${item.title}</h2>
-                                    <p class="text-xs sm:text-sm text-sec">${item.summary}</p>
-                                </div>
-                                <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs font-bold shrink-0">${open ? '▲' : '▼'}</span>
-                            </button>
-                            <div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}">
-                                <div class="sandana-collapse-inner">
-                                    <p class="px-6 pb-6 pt-3 text-sm text-sec leading-loose border-t border-thm">${item.detail}</p>
-                                </div>
-                            </div>
-                        </div>
-                        `;
-                    }).join('')}
-                </div>
-            </section>
-            `;
-        }
-
-        function renderNationalProgramPage() {
-            return `
-            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
-                <div>
-                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">الرؤية والأجوبة</span>
-                    <h1 class="text-3xl sm:text-4xl font-black mt-1">البرنامج الوطني</h1>
-                    <p class="text-xs sm:text-sm text-sec mt-1">اختر بين التوجيهات الفكرية (15 توجيهاً) والأسئلة الشائعة (15 سؤالاً)</p>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <button type="button" onclick="state.programTab = 'directives'; scheduleRender();" class="p-5 rounded-3xl text-start transition-all ${state.programTab === 'directives' ? 'btn-iris-royal shadow-lg' : 'theme-surface hover:border-purple-400'}">
-                        <h2 class="text-lg font-black">التوجيهات الفكرية</h2>
-                        <p class="text-xs opacity-85 mt-1">اكتشف رؤيتنا وأفكارنا (15 توجيهاً)</p>
-                    </button>
-
-                    <button type="button" onclick="state.programTab = 'faq'; scheduleRender();" class="p-5 rounded-3xl text-start transition-all ${state.programTab === 'faq' ? 'btn-iris-royal shadow-lg' : 'theme-surface hover:border-purple-400'}">
-                        <h2 class="text-lg font-black">الأسئلة الشائعة</h2>
-                        <p class="text-xs opacity-85 mt-1">إجابات واضحة عن الأسئلة الشائعة (15 سؤالاً)</p>
-                    </button>
-                </div>
-
-                ${state.programTab === 'directives' ? `
-                <div class="space-y-6">
-                    ${DIRECTIVES_15.map((grp, gIdx) => `
-                        <div class="theme-surface rounded-3xl p-6 space-y-3">
-                            <span class="inline-block text-xs font-extrabold text-purple-700 dark:text-purple-200 bg-purple-600/15 px-3.5 py-1 rounded-xl mb-1">${grp.group}</span>
-                            ${grp.items.map(it => {
-                                const key = 'pdir-' + gIdx + '-' + it.n;
-                                const open = Boolean(state.openAccordions[key]);
-                                return `
-                                <div class="rounded-2xl theme-surface-alt overflow-hidden">
-                                    <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start hover:bg-purple-600/5 transition-colors">
-                                        <span class="text-xs sm:text-sm font-extrabold">توجيه (${it.n}) — ${it.title}</span>
-                                        <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs shrink-0">${open ? '▲' : '▼'}</span>
-                                    </button>
-                                    <div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}">
-                                        <div class="sandana-collapse-inner">
-                                            <p class="px-4 pb-4 pt-2 text-xs sm:text-sm text-sec leading-relaxed border-t border-thm">${it.body}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                `;
-                            }).join('')}
-                        </div>
-                    `).join('')}
-                </div>
-                ` : `
-                <div class="space-y-6">
-                    ${FAQS_15.map(grp => `
-                        <div class="theme-surface rounded-3xl p-6 space-y-3">
-                            <span class="inline-block text-xs font-extrabold text-purple-700 dark:text-purple-200 bg-purple-600/15 px-3.5 py-1 rounded-xl mb-1">${grp.group}</span>
-                            ${grp.items.map(it => {
-                                const key = 'pfaq-' + it.n;
-                                const open = Boolean(state.openAccordions[key]);
-                                return `
-                                <div class="rounded-2xl theme-surface-alt overflow-hidden">
-                                    <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start">
-                                        <span class="text-xs sm:text-sm font-extrabold">${it.n}) ${it.q}</span>
-                                        <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs shrink-0">${open ? '▲' : '▼'}</span>
-                                    </button>
-                                    <div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}">
-                                        <div class="sandana-collapse-inner">
-                                            <p class="px-4 pb-4 pt-2 text-xs sm:text-sm text-sec leading-relaxed border-t border-thm">${it.a}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                `;
-                            }).join('')}
-                        </div>
-                    `).join('')}
-                </div>
-                `}
-            </section>
-            `;
-        }
-
-        /**
-         * =====================================================================
-         * 8. iPhone & Android Install Pages
-         * =====================================================================
-         */
-        function renderIphoneInstallPage() {
-            const phoneAppName = state.lang === 'en' ? 'Iris' : 'إيرس';
-            return `
-            <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
-                <div class="theme-surface rounded-3xl p-7 sm:p-9 text-center">
-                    <div class="w-16 h-16 mx-auto rounded-2xl theme-surface-alt text-purple-700 dark:text-purple-200 flex items-center justify-center mb-4">
-                        ${buildSunStarMarkup({ className: 'w-11 h-11', strokeWidth: 3.3 })}
-                    </div>
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold mb-2">
-                        اسم التطبيق على الهاتف: ${phoneAppName}
-                    </span>
-                    <h1 class="text-2xl sm:text-4xl font-black">تثبيت التطبيق للآيفون</h1>
-                    <p class="text-xs sm:text-sm text-sec mt-2 max-w-xl mx-auto leading-relaxed">
-                        أضف التطبيق إلى شاشة الآيفون الرئيسية ليظهر باسم <strong>"${phoneAppName}"</strong>:
-                    </p>
-                </div>
-
-                <div class="space-y-3.5">
-                    ${IPHONE_STEPS_3.map(item => {
-                        const key = 'ios-' + item.step;
-                        const isOpen = Boolean(state.openAccordions[key]);
-                        return `
-                        <div class="theme-surface rounded-2xl overflow-hidden">
-                            <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-start hover:bg-purple-600/5 transition-colors">
-                                <div class="flex items-center gap-3">
-                                    <span class="w-8 h-8 rounded-xl btn-iris-royal text-xs font-black flex items-center justify-center shrink-0">
-                                        ${item.step}
-                                    </span>
-                                    <h2 class="text-sm sm:text-base font-extrabold">${item.title}</h2>
-                                </div>
-                                <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs font-bold shrink-0">${isOpen ? '▲' : '▼'}</span>
-                            </button>
-                            <div id="collapse-${key}" class="sandana-collapse ${isOpen ? 'open' : ''}">
-                                <div class="sandana-collapse-inner">
-                                    <p class="px-5 pb-5 pt-2.5 text-sm text-sec leading-loose border-t border-thm">
-                                        ${item.detail}
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        `;
-                    }).join('')}
-                </div>
-            </section>
-            `;
-        }
-
-        function renderAndroidInstallPage() {
-            const phoneAppName = state.lang === 'en' ? 'Iris' : 'إيرس';
-            return `
-            <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
-                <div class="theme-surface rounded-3xl p-7 sm:p-9 text-center">
-                    <div class="w-16 h-16 mx-auto rounded-2xl theme-surface-alt text-purple-700 dark:text-purple-200 flex items-center justify-center mb-4">
-                        ${buildSunStarMarkup({ className: 'w-11 h-11', strokeWidth: 3.3 })}
-                    </div>
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold mb-2">
-                        اسم التطبيق على الهاتف: ${phoneAppName}
-                    </span>
-                    <h1 class="text-2xl sm:text-4xl font-black">تثبيت التطبيق للأندرويد</h1>
-                    <p class="text-xs sm:text-sm text-sec mt-2 max-w-xl mx-auto leading-relaxed">
-                        أضف التطبيق إلى شاشة الأندرويد الرئيسية ليظهر باسم <strong>"${phoneAppName}"</strong>:
-                    </p>
-                </div>
-
-                <div class="space-y-3.5">
-                    ${ANDROID_STEPS_3.map(item => {
-                        const key = 'and-' + item.step;
-                        const isOpen = Boolean(state.openAccordions[key]);
-                        return `
-                        <div class="theme-surface rounded-2xl overflow-hidden">
-                            <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-start hover:bg-purple-600/5 transition-colors">
-                                <div class="flex items-center gap-3">
-                                    <span class="w-8 h-8 rounded-xl btn-iris-royal text-xs font-black flex items-center justify-center shrink-0">
-                                        ${item.step}
-                                    </span>
-                                    <h2 class="text-sm sm:text-base font-extrabold">${item.title}</h2>
-                                </div>
-                                <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs font-bold shrink-0">${isOpen ? '▲' : '▼'}</span>
-                            </button>
-                            <div id="collapse-${key}" class="sandana-collapse ${isOpen ? 'open' : ''}">
-                                <div class="sandana-collapse-inner">
-                                    <p class="px-5 pb-5 pt-2.5 text-sm text-sec leading-loose border-t border-thm">
-                                        ${item.detail}
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        `;
-                    }).join('')}
-                </div>
-            </section>
-            `;
-        }
-
-        /**
-         * =====================================================================
-         * 9. Official ID Card Renderer (Live Updates + 3 Tiers + Barcode & Flip)
-         * =====================================================================
-         */
         function renderOfficialIdCardFlippable(memberObj, options = {}) {
             const {
                 tierId = 'members',
                 customRank = '',
+                customTitle = '',
+                customCode = '',
+                customId = '',
                 customBarcode = '',
                 customBackNote = '',
                 flipped = false,
@@ -2504,62 +1416,133 @@
             const isApproved = memberObj.status === 'approved';
             const displayRank = customRank
                 ? customRank
-                : (memberObj.assignedRank || (isApproved ? 'عضو معتمد' : 'طلبك قيد المراجعة'));
-            const displayDirectorate = inferDirectorateFromRank(displayRank, memberObj.directorate);
-            const idCodeText = customBarcode || memberObj.barcodeValue || memberObj.idNumber || memberObj.memberCode || 'IRS-000000';
+                : (memberObj.assignedRank || (isApproved ? 'عضو معتمد' : 'قيد المراجعة'));
+            const displayTitle = customTitle
+                ? customTitle
+                : (memberObj.customTitle || memberObj.specialty || 'عضو في الحركة');
+            const displayStatus = memberObj.memberStatusText
+                || (isApproved ? 'عضو معتمد' : (memberObj.status === 'cancelled' || memberObj.status === 'rejected' ? 'فشل طلبك' : 'قيد المراجعة'));
+            const codeVal = customCode || memberObj.privateCode || 'IRS-000000';
+            const idVal = customId || memberObj.idNumber || memberObj.memberCode || 'ID-000000';
+            const barcodeVal = customBarcode || memberObj.barcodeValue || idVal;
+            const englishName = memberObj.englishName || transliterateNameToEnglish(memberObj.fullName);
             const backNoteText = customBackNote || memberObj.idBackNote || state.adminCustomIdBackNote;
+
+            // Subtle Babylonian cuneiform & ancient Mesopotamian motifs in background
+            const babylonianChars = ['𒀀', '𒁹', '𒀭', '𒂗', '𒆠', '𒌓', '𒈗', '𒉌', '𒊏', '𒋢'];
 
             return `
             <div class="space-y-3">
                 <div onclick="${toggleFnName}" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${toggleFnName};}" class="id-flip-scene select-none">
                     <div class="id-flip-card ${flipped ? 'is-flipped' : ''}">
-                        <!-- Front Face -->
-                        <div class="id-flip-face ${tier.cssClass} text-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[245px]">
-                            <div class="flex items-start justify-between gap-3 border-b border-white/15 pb-3.5">
-                                <div>
-                                    <span class="text-sm sm:text-base font-black block tracking-wide">حركة إيرس الوطنية</span>
-                                    <span class="text-[11px] text-white/75 block mt-0.5">${escapeAttr(tier.subtitle)}</span>
+                        <!-- Front Face: Standard Rectangular ID Card -->
+                        <div class="id-flip-face iris-id-rect ${tier.cssClass} text-white rounded-3xl p-4 sm:p-6 flex flex-col justify-between">
+                            <!-- Transparent Movement Sun Emblem & Babylonian Characters Watermark -->
+                            <div class="pointer-events-none absolute inset-0 overflow-hidden flex items-center justify-center" aria-hidden="true">
+                                <div class="opacity-[0.11] text-white transform -rotate-12 scale-110">
+                                    ${buildSunStarMarkup({ className: 'w-48 h-48 sm:w-60 sm:h-60', strokeWidth: 2.6 })}
                                 </div>
-                                <span data-live-card-tier class="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-black shrink-0" style="color: ${tier.accentHex};">
-                                    ${escapeAttr(tier.name)}
-                                </span>
-                            </div>
-
-                            <div class="flex items-center gap-4 my-4">
-                                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border border-white/35 bg-black/25 shrink-0 flex items-center justify-center">
-                                    ${memberObj.avatarDataUrl
-                                        ? `<img src="${memberObj.avatarDataUrl}" alt="${escapeAttr(memberObj.fullName)}" class="w-full h-full object-cover">`
-                                        : `<span class="text-xs font-extrabold text-white/70 px-2 text-center">${escapeAttr(memberObj.fullName || 'صورة')}</span>`
-                                    }
-                                </div>
-
-                                <div class="space-y-1 flex-1 min-w-0">
-                                    <h3 data-live-card-name class="text-lg sm:text-xl font-black truncate">${escapeAttr(memberObj.fullName || 'الاسم الكامل')}</h3>
-                                    <p data-live-card-rank class="text-xs font-extrabold" style="color: ${tier.accentHex};">الرتبة / الصفة: ${escapeAttr(displayRank)}</p>
-                                    <p data-live-card-dir class="text-xs text-white/85">المديرية / التبعية: ${escapeAttr(displayDirectorate)}</p>
-                                    <p data-live-card-meta class="text-[11px] text-white/75">المحافظة: ${escapeAttr(memberObj.governorate || 'بغداد')} • الاختصاص: ${escapeAttr(memberObj.specialty || 'عام')}</p>
+                                <div class="absolute inset-0 flex flex-wrap items-center justify-around gap-4 px-4 py-3 opacity-[0.13] text-purple-100 font-serif text-lg sm:text-2xl tracking-[0.35em] select-none">
+                                    ${babylonianChars.map(ch => `<span>${ch}</span>`).join('')}
                                 </div>
                             </div>
 
-                            <div class="pt-3 border-t border-white/15 flex items-center justify-between gap-2 text-[11px] font-mono text-white/85">
-                                <span data-live-card-code>الرقم / الباركود: ${escapeAttr(idCodeText)}</span>
-                                <span>الكود: ${escapeAttr(memberObj.privateCode || 'قيد الإصدار')}</span>
+                            <!-- Main Two-Side Body: Left/Opposite (Movement + Names + Title + Status) & Right/Photo Side (Rank Above Photo) -->
+                            <div class="relative z-10 flex items-stretch justify-between gap-3 sm:gap-5 flex-1 min-h-0">
+                                <!-- Opposite Side of Photo: Movement Name + Small Sun Emblem, Arabic Name, Faint English Name, Custom Title (الصفة), Status (عضو معتمد) -->
+                                <div class="flex-1 min-w-0 flex flex-col justify-between py-0.5 text-start">
+                                    <div class="flex items-center gap-2 border-b border-white/15 pb-2">
+                                        <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white/15 flex items-center justify-center text-white shrink-0">
+                                            ${buildSunStarMarkup({ className: 'w-4 h-4 sm:w-5 sm:h-5', strokeWidth: 3.4 })}
+                                        </span>
+                                        <div class="min-w-0">
+                                            <span class="text-xs sm:text-sm font-black block leading-tight truncate">حركة إيرس الوطنية</span>
+                                            <span class="text-[9px] sm:text-[10px] text-white/70 block tracking-wider uppercase truncate">Iris National Movement</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="my-auto space-y-0.5 py-1">
+                                        <h3 data-live-card-name class="text-sm sm:text-lg font-black leading-tight truncate">
+                                            ${escapeAttr(memberObj.fullName || 'الاسم الكامل')}
+                                        </h3>
+                                        <p data-live-card-en-name class="text-[11px] sm:text-xs font-semibold tracking-wide text-white/40 leading-tight truncate" dir="ltr">
+                                            ${escapeAttr(englishName)}
+                                        </p>
+                                        <p data-live-card-title class="text-xs sm:text-sm font-extrabold pt-1 leading-snug truncate" style="color: ${tier.accentHex};">
+                                            الصفة: ${escapeAttr(displayTitle)}
+                                        </p>
+                                    </div>
+
+                                    <div class="flex items-center gap-2 pt-1">
+                                        <span data-live-card-status class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-[10px] sm:text-xs font-extrabold text-emerald-200">
+                                            ${escapeAttr(displayStatus)}
+                                        </span>
+                                        <span data-live-card-tier class="text-[10px] text-white/75 font-bold truncate">
+                                            ${escapeAttr(tier.name)}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Photo Side: Rank ("الرتبة") Directly Above Personal Photo -->
+                                <div class="w-28 sm:w-36 shrink-0 flex flex-col items-center justify-center text-center">
+                                    <span data-live-card-rank class="w-full px-2 py-1 rounded-xl bg-black/30 border border-white/25 text-[10px] sm:text-xs font-black leading-tight mb-1.5 truncate" style="color: ${tier.accentHex};">
+                                        ${escapeAttr(displayRank)}
+                                    </span>
+
+                                    <div class="w-20 h-24 sm:w-24 sm:h-28 rounded-2xl overflow-hidden border-2 border-white/40 bg-black/30 flex items-center justify-center shadow-md">
+                                        ${memberObj.avatarDataUrl
+                                            ? `<img src="${memberObj.avatarDataUrl}" alt="${escapeAttr(memberObj.fullName)}" class="w-full h-full object-cover">`
+                                            : `<span class="text-[11px] font-bold text-white/75 px-2">${escapeAttr(memberObj.fullName || 'صورة')}</span>`
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Footer Strip: Code (الكود), ID (الآيدي) & Barcode -->
+                            <div class="relative z-10 pt-2.5 mt-1 border-t border-white/20 flex items-center justify-between gap-2 text-[10px] sm:text-xs font-mono">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <span data-live-card-code class="truncate font-bold text-white/95">الكود: ${escapeAttr(codeVal)}</span>
+                                    <span data-live-card-id class="truncate font-bold text-white/95">الآيدي: ${escapeAttr(idVal)}</span>
+                                </div>
+
+                                <div class="bg-white px-2 py-1 rounded-lg flex items-center gap-1.5 shrink-0">
+                                    <svg class="w-14 sm:w-20 h-5" viewBox="0 0 120 24" preserveAspectRatio="none" aria-label="Mini Barcode">
+                                        <rect x="2" y="1" width="3" height="22" fill="#0F172A"/>
+                                        <rect x="8" y="1" width="2" height="22" fill="#0F172A"/>
+                                        <rect x="13" y="1" width="4" height="22" fill="#0F172A"/>
+                                        <rect x="21" y="1" width="2" height="22" fill="#0F172A"/>
+                                        <rect x="26" y="1" width="5" height="22" fill="#0F172A"/>
+                                        <rect x="35" y="1" width="2" height="22" fill="#0F172A"/>
+                                        <rect x="40" y="1" width="4" height="22" fill="#0F172A"/>
+                                        <rect x="48" y="1" width="3" height="22" fill="#0F172A"/>
+                                        <rect x="55" y="1" width="5" height="22" fill="#0F172A"/>
+                                        <rect x="64" y="1" width="2" height="22" fill="#0F172A"/>
+                                        <rect x="70" y="1" width="4" height="22" fill="#0F172A"/>
+                                        <rect x="78" y="1" width="2" height="22" fill="#0F172A"/>
+                                        <rect x="83" y="1" width="5" height="22" fill="#0F172A"/>
+                                        <rect x="92" y="1" width="3" height="22" fill="#0F172A"/>
+                                        <rect x="99" y="1" width="4" height="22" fill="#0F172A"/>
+                                        <rect x="107" y="1" width="2" height="22" fill="#0F172A"/>
+                                        <rect x="112" y="1" width="5" height="22" fill="#0F172A"/>
+                                    </svg>
+                                    <span data-live-card-barcode-label class="text-[9px] font-mono font-black text-slate-900">${escapeAttr(barcodeVal)}</span>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Back Face -->
-                        <div class="id-flip-face id-flip-back ${tier.cssClass} text-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[245px]">
-                            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                        <!-- Back Face: Standard Rectangular ID Card -->
+                        <div class="id-flip-face id-flip-back iris-id-rect ${tier.cssClass} text-white rounded-3xl p-4 sm:p-6 flex flex-col justify-between">
+                            <div class="flex items-center justify-between border-b border-white/15 pb-2.5">
                                 <span class="text-xs font-black" style="color: ${tier.accentHex};">الوجه الخلفي للهوية — ${escapeAttr(tier.name)}</span>
-                                <span data-live-card-back-code class="text-[11px] font-mono text-white/80">${escapeAttr(idCodeText)}</span>
+                                <span data-live-card-back-id class="text-[11px] font-mono text-white/85">الآيدي: ${escapeAttr(idVal)}</span>
                             </div>
 
-                            <p data-live-card-back-note class="text-xs text-white/90 leading-relaxed my-3">
+                            <p data-live-card-back-note class="text-xs text-white/90 leading-relaxed my-2">
                                 ${escapeAttr(backNoteText)}
                             </p>
 
-                            <div class="bg-white text-slate-950 rounded-2xl px-4 py-3 flex flex-col items-center justify-center space-y-1.5">
-                                <svg class="w-full max-w-xs h-12" viewBox="0 0 320 56" preserveAspectRatio="none" aria-label="Barcode">
+                            <div class="bg-white text-slate-950 rounded-2xl px-4 py-2.5 flex flex-col items-center justify-center space-y-1">
+                                <svg class="w-full max-w-xs h-10" viewBox="0 0 320 56" preserveAspectRatio="none" aria-label="Barcode">
                                     <rect x="8" y="3" width="4" height="50" fill="#0F172A"/>
                                     <rect x="16" y="3" width="2" height="50" fill="#0F172A"/>
                                     <rect x="24" y="3" width="6" height="50" fill="#0F172A"/>
@@ -2591,11 +1574,11 @@
                                     <rect x="294" y="3" width="6" height="50" fill="#0F172A"/>
                                     <rect x="306" y="3" width="4" height="50" fill="#0F172A"/>
                                 </svg>
-                                <span data-live-card-barcode-label class="text-xs font-mono font-black tracking-widest">${escapeAttr(idCodeText)}</span>
+                                <span data-live-card-barcode-label class="text-xs font-mono font-black tracking-widest">${escapeAttr(barcodeVal)}</span>
                             </div>
 
-                            <div class="flex items-center justify-between text-[11px] text-white/80 pt-2">
-                                <span>لِتَبْقَى الحُرِّيَّةُ إِرْثاً لَا حُلْماً لِلْأَجْيَالِ</span>
+                            <div class="flex items-center justify-between text-[10px] sm:text-xs text-white/85 pt-1.5">
+                                <span data-live-card-back-code class="font-mono">الكود: ${escapeAttr(codeVal)}</span>
                                 <span data-live-card-back-rank>${escapeAttr(displayRank)}</span>
                             </div>
                         </div>
@@ -2603,7 +1586,7 @@
                 </div>
 
                 <div class="flex items-center justify-between text-xs text-mut px-1">
-                    <span>اضغط على الهوية لقلبها بين الوجه الأمامي والخلفي</span>
+                    <span>هوية مستطيلة قياسية — اضغط لقلبها بين الوجه الأمامي والخلفي</span>
                     <button type="button" onclick="${toggleFnName}" class="font-extrabold text-purple-700 dark:text-purple-200 hover:underline">
                         ${flipped ? 'عرض الوجه الأمامي' : 'قلب إلى الوجه الخلفي'}
                     </button>
@@ -2622,22 +1605,27 @@
          */
         function syncLiveAdminCardPreview() {
             const nameVal = (document.getElementById('adm-edit-name')?.value || '').trim() || 'الاسم الكامل';
-            const govVal = document.getElementById('adm-edit-gov')?.value || 'بغداد';
-            const specVal = (document.getElementById('adm-edit-specialty')?.value || '').trim() || 'عام';
+            const enNameVal = (document.getElementById('adm-edit-en-name')?.value || '').trim() || transliterateNameToEnglish(nameVal);
             const rankVal = (document.getElementById('adm-custom-rank-input')?.value || '').trim()
                 || document.getElementById('adm-rank-select')?.value
                 || 'عضو معتمد';
-            const barcodeVal = (document.getElementById('adm-barcode-input')?.value || '').trim() || 'IRS-000000';
+            const titleVal = (document.getElementById('adm-custom-title-input')?.value || '').trim()
+                || (document.getElementById('adm-edit-specialty')?.value || '').trim()
+                || 'عضو في الحركة';
+            const codeVal = (document.getElementById('adm-code-input')?.value || '').trim() || 'IRS-000000';
+            const idVal = (document.getElementById('adm-id-input')?.value || '').trim() || 'ID-000000';
+            const barcodeVal = (document.getElementById('adm-barcode-input')?.value || '').trim() || idVal;
             const backNoteVal = (document.getElementById('adm-back-note')?.value || '').trim() || state.adminCustomIdBackNote;
-            const dirVal = inferDirectorateFromRank(rankVal, null);
 
             document.querySelectorAll('[data-live-card-name]').forEach(el => { el.textContent = nameVal; });
-            document.querySelectorAll('[data-live-card-rank]').forEach(el => { el.textContent = `الرتبة / الصفة: ${rankVal}`; });
+            document.querySelectorAll('[data-live-card-en-name]').forEach(el => { el.textContent = enNameVal; });
+            document.querySelectorAll('[data-live-card-rank]').forEach(el => { el.textContent = rankVal; });
             document.querySelectorAll('[data-live-card-back-rank]').forEach(el => { el.textContent = rankVal; });
-            document.querySelectorAll('[data-live-card-dir]').forEach(el => { el.textContent = `المديرية / التبعية: ${dirVal}`; });
-            document.querySelectorAll('[data-live-card-meta]').forEach(el => { el.textContent = `المحافظة: ${govVal} • الاختصاص: ${specVal}`; });
-            document.querySelectorAll('[data-live-card-code]').forEach(el => { el.textContent = `الرقم / الباركود: ${barcodeVal}`; });
-            document.querySelectorAll('[data-live-card-back-code]').forEach(el => { el.textContent = barcodeVal; });
+            document.querySelectorAll('[data-live-card-title]').forEach(el => { el.textContent = `الصفة: ${titleVal}`; });
+            document.querySelectorAll('[data-live-card-code]').forEach(el => { el.textContent = `الكود: ${codeVal}`; });
+            document.querySelectorAll('[data-live-card-back-code]').forEach(el => { el.textContent = `الكود: ${codeVal}`; });
+            document.querySelectorAll('[data-live-card-id]').forEach(el => { el.textContent = `الآيدي: ${idVal}`; });
+            document.querySelectorAll('[data-live-card-back-id]').forEach(el => { el.textContent = `الآيدي: ${idVal}`; });
             document.querySelectorAll('[data-live-card-barcode-label]').forEach(el => { el.textContent = barcodeVal; });
             document.querySelectorAll('[data-live-card-back-note]').forEach(el => { el.textContent = backNoteVal; });
         }
@@ -2660,7 +1648,7 @@
                 const isCancelled = status === 'cancelled' || status === 'rejected';
                 const idCodeText = app.barcodeValue || app.idNumber || app.memberCode;
                 const statusBadgeText = isApproved
-                    ? (app.assignedRank || 'مقبول — عضو معتمد')
+                    ? (app.memberStatusText || 'عضو معتمد')
                     : (isCancelled ? 'فشل طلبك / ملغى' : 'تم ارسال طلبك قيد المراجعة');
                 const dirLabel = inferDirectorateFromRank(app.assignedRank, app.directorate);
 
@@ -2683,7 +1671,7 @@
                                 مبارك الانضمام! تم قبول طلبك واعتماد عضويتك في حركة إيرس الوطنية.
                             </p>
                             <p class="text-xs text-sec">
-                                الصفة / الرتبة المعتمدة: <strong>${escapeAttr(app.assignedRank || 'عضو معتمد')}</strong> • المديرية: <strong>${escapeAttr(dirLabel)}</strong>
+                                الرتبة: <strong>${escapeAttr(app.assignedRank || 'عضو معتمد')}</strong> • الصفة: <strong>${escapeAttr(app.customTitle || app.specialty || 'عضو في الحركة')}</strong> • المديرية: <strong>${escapeAttr(dirLabel)}</strong>
                             </p>
                         </div>
                         ` : isCancelled ? `
@@ -2775,6 +1763,9 @@
                         ${renderOfficialIdCardFlippable(app, {
                             tierId: app.idTierId || 'members',
                             customRank: app.assignedRank || 'عضو معتمد',
+                            customTitle: app.customTitle || app.specialty || 'عضو في الحركة',
+                            customCode: app.privateCode || '',
+                            customId: app.idNumber || app.memberCode || '',
                             customBarcode: idCodeText,
                             customBackNote: app.idBackNote || state.adminCustomIdBackNote,
                             flipped: state.idFlipped,
@@ -3478,6 +2469,9 @@
             if (found) {
                 if (found.idTierId) state.adminIdTierId = found.idTierId;
                 state.adminCustomRankInput = found.assignedRank || '';
+                state.adminCustomTitleInput = found.customTitle || found.specialty || '';
+                state.adminCustomCodeInput = found.privateCode || '';
+                state.adminCustomIdInput = found.idNumber || found.memberCode || '';
                 state.adminCustomBarcodeInput = found.barcodeValue || found.idNumber || found.memberCode || '';
                 state.adminRejectReasonText = found.cancelReason || '';
             }
@@ -3489,9 +2483,21 @@
             const activeRankVal = state.adminCustomRankInput !== ''
                 ? state.adminCustomRankInput
                 : (selectedApp ? (selectedApp.assignedRank || COUNCIL_ROLES[COUNCIL_ROLES.length - 1]) : COUNCIL_ROLES[COUNCIL_ROLES.length - 1]);
+            const activeTitleVal = state.adminCustomTitleInput !== ''
+                ? state.adminCustomTitleInput
+                : (selectedApp ? (selectedApp.customTitle || selectedApp.specialty || 'عضو في الحركة') : 'عضو في الحركة');
+            const activeCodeVal = state.adminCustomCodeInput !== ''
+                ? state.adminCustomCodeInput
+                : (selectedApp ? (selectedApp.privateCode || 'IRS-000000') : 'IRS-000000');
+            const activeIdVal = state.adminCustomIdInput !== ''
+                ? state.adminCustomIdInput
+                : (selectedApp ? (selectedApp.idNumber || selectedApp.memberCode || 'ID-000000') : 'ID-000000');
             const activeBarcodeVal = state.adminCustomBarcodeInput !== ''
                 ? state.adminCustomBarcodeInput
-                : (selectedApp ? (selectedApp.barcodeValue || selectedApp.idNumber || selectedApp.memberCode) : 'IRS-000000');
+                : (selectedApp ? (selectedApp.barcodeValue || selectedApp.idNumber || selectedApp.memberCode) : activeIdVal);
+            const activeEnName = selectedApp
+                ? (selectedApp.englishName || transliterateNameToEnglish(selectedApp.fullName))
+                : 'Iris Member';
 
             return `
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -3544,7 +2550,7 @@
                     <div class="theme-surface rounded-3xl p-6 space-y-4">
                         <div class="flex items-center justify-between gap-2 border-b border-thm pb-3">
                             <h3 class="text-base font-black text-purple-700 dark:text-purple-200">تعديل معلومات المتقدم وصورته</h3>
-                            <span class="text-xs font-mono text-mut">${escapeAttr(selectedApp.privateCode)}</span>
+                            <span class="text-xs font-mono text-mut">${escapeAttr(activeCodeVal)}</span>
                         </div>
 
                         <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl theme-surface-alt">
@@ -3570,8 +2576,12 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-bold text-sec mb-1">الاسم الكامل</label>
+                                <label class="block text-xs font-bold text-sec mb-1">الاسم الكامل (بالعربية)</label>
                                 <input id="adm-edit-name" type="text" value="${escapeAttr(selectedApp.fullName)}" oninput="syncLiveAdminCardPreview()" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-sec mb-1">الاسم بالإنكليزي (شفاف باهت على الهوية)</label>
+                                <input id="adm-edit-en-name" type="text" value="${escapeAttr(activeEnName)}" oninput="syncLiveAdminCardPreview()" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-sec mb-1">المحافظة</label>
@@ -3591,8 +2601,8 @@
                                 <label class="block text-xs font-bold text-sec mb-1">رقم الهاتف</label>
                                 <input id="adm-edit-phone" type="text" value="${escapeAttr(selectedApp.phone)}" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
                             </div>
-                            <div>
-                                <label class="block text-xs font-bold text-sec mb-1">الاختصاص</label>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-sec mb-1">الاختصاص المسجل</label>
                                 <input id="adm-edit-specialty" type="text" value="${escapeAttr(selectedApp.specialty || '')}" oninput="syncLiveAdminCardPreview()" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
                             </div>
                         </div>
@@ -3609,31 +2619,37 @@
                         </div>
                     </div>
 
-                    <!-- 2. Live Flippable ID Card Preview (Updates Immediately as Barcode/Rank/Tier/Info Changes) -->
+                    <!-- 2. Live Flippable ID Card Preview -->
                     <div class="theme-surface rounded-3xl p-6 space-y-4">
                         <div class="flex items-center justify-between gap-2">
                             <div>
-                                <span class="text-xs font-extrabold text-purple-700 dark:text-purple-200">معاينة حية وشاملة للهوية</span>
-                                <h3 class="text-base font-black">شكل الهوية والباركود (يتحدث فوراً مع أي تعديل)</h3>
+                                <span class="text-xs font-extrabold text-purple-700 dark:text-purple-200">معاينة حية للهوية المستطيلة</span>
+                                <h3 class="text-base font-black">شكل الهوية الخاصة للحركة (معاينة فورية)</h3>
                             </div>
                             <span class="px-3 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold">
                                 ${escapeAttr((ID_CARD_TIERS.find(t => t.id === activeTierId) || ID_CARD_TIERS[1]).name)}
                             </span>
                         </div>
 
-                        ${renderOfficialIdCardFlippable(selectedApp, {
-                            tierId: activeTierId,
-                            customRank: activeRankVal,
-                            customBarcode: activeBarcodeVal,
-                            customBackNote: selectedApp.idBackNote || state.adminCustomIdBackNote,
-                            flipped: state.idFlipped,
-                            toggleFnName: 'toggleIdCardFlip()'
-                        })}
+                        ${renderOfficialIdCardFlippable(
+                            { ...selectedApp, englishName: activeEnName },
+                            {
+                                tierId: activeTierId,
+                                customRank: activeRankVal,
+                                customTitle: activeTitleVal,
+                                customCode: activeCodeVal,
+                                customId: activeIdVal,
+                                customBarcode: activeBarcodeVal,
+                                customBackNote: selectedApp.idBackNote || state.adminCustomIdBackNote,
+                                flipped: state.idFlipped,
+                                toggleFnName: 'toggleIdCardFlip()'
+                            }
+                        )}
                     </div>
 
-                    <!-- 3. ID Class/Tier, Rank, Barcode & Approve / Cancel With Failure Reason -->
+                    <!-- 3. Rank Above Photo, Custom Title (الصفة), Code, ID, Barcode & Approve / Cancel -->
                     <div class="theme-surface rounded-3xl p-6 space-y-5">
-                        <h3 class="text-base font-black text-purple-700 dark:text-purple-200 border-b border-thm pb-3">صنف الهوية، الرتبة، الباركود، وقبول أو إلغاء الطلب</h3>
+                        <h3 class="text-base font-black text-purple-700 dark:text-purple-200 border-b border-thm pb-3">الرتبة، الصفة، الكود، الآيدي، الباركود، وقبول أو إلغاء الطلب</h3>
 
                         <div>
                             <label class="block text-xs font-bold text-sec mb-1.5">1. اختر صنف / نوع الهوية</label>
@@ -3649,19 +2665,35 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-bold text-sec mb-1">2. اختر الرتبة / الصفة التنظيمية</label>
+                                <label class="block text-xs font-bold text-sec mb-1">2. الرتبة فوق الصورة (مثل: مؤسس - رئيس المجلس الوطني)</label>
                                 <select id="adm-rank-select" onchange="onAdminSelectRank(this.value)" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
                                     ${COUNCIL_ROLES.map(role => `<option value="${escapeAttr(role)}" ${activeRankVal === role ? 'selected' : ''}>${role}</option>`).join('')}
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-sec mb-1">أو اكتب الصفة / الرتبة يدوياً</label>
-                                <input id="adm-custom-rank-input" type="text" value="${escapeAttr(state.adminCustomRankInput)}" oninput="state.adminCustomRankInput = this.value; syncLiveAdminCardPreview();" placeholder="اكتب الصفة المخصصة هنا..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                                <label class="block text-xs font-bold text-sec mb-1">أو اكتب الرتبة فوق الصورة يدوياً</label>
+                                <input id="adm-custom-rank-input" type="text" value="${escapeAttr(state.adminCustomRankInput)}" oninput="state.adminCustomRankInput = this.value; syncLiveAdminCardPreview();" placeholder="مثال: مؤسس، رئيس المكتب السياسي..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-sec mb-1">3. الباركود / الرقم التعريفي للهوية (معاينة فورية)</label>
+                            <label class="block text-xs font-bold text-sec mb-1">3. الصفة (اكتب الصفة التي تظهر تحت الاسم والاسم الإنكليزي)</label>
+                            <input id="adm-custom-title-input" type="text" value="${escapeAttr(activeTitleVal)}" oninput="state.adminCustomTitleInput = this.value; syncLiveAdminCardPreview();" placeholder="اكتب الصفة هنا..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-sec mb-1">4. الكود الخاص بالهوية</label>
+                                <input id="adm-code-input" type="text" value="${escapeAttr(activeCodeVal)}" oninput="state.adminCustomCodeInput = this.value; syncLiveAdminCardPreview();" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-sec mb-1">5. الآيدي (ID) الخاص بالهوية</label>
+                                <input id="adm-id-input" type="text" value="${escapeAttr(activeIdVal)}" oninput="state.adminCustomIdInput = this.value; syncLiveAdminCardPreview();" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm font-mono">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-sec mb-1">6. الباركود / الرقم التعريفي للهوية (معاينة فورية)</label>
                             <div class="flex flex-col sm:flex-row gap-2">
                                 <input id="adm-barcode-input" type="text" value="${escapeAttr(activeBarcodeVal)}" oninput="state.adminCustomBarcodeInput = this.value; syncLiveAdminCardPreview();" class="flex-1 px-4 py-2.5 rounded-xl theme-input text-sm font-mono">
                                 <button type="button" onclick="pasteIntoBarcodeField()" class="px-4 py-2.5 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-extrabold text-purple-700 dark:text-purple-200 shrink-0">
@@ -3800,9 +2832,13 @@
             const rec = store[targetUserId];
             if (!rec || !rec.application) return;
 
+            const nameVal = (document.getElementById('adm-edit-name')?.value || rec.application.fullName).trim();
+            const enNameVal = (document.getElementById('adm-edit-en-name')?.value || '').trim() || transliterateNameToEnglish(nameVal);
+
             rec.application = {
                 ...rec.application,
-                fullName: (document.getElementById('adm-edit-name')?.value || rec.application.fullName).trim(),
+                fullName: nameVal,
+                englishName: enNameVal,
                 governorate: document.getElementById('adm-edit-gov')?.value || rec.application.governorate,
                 area: (document.getElementById('adm-edit-area')?.value || rec.application.area).trim(),
                 landmark: (document.getElementById('adm-edit-landmark')?.value || rec.application.landmark).trim(),
@@ -3821,8 +2857,8 @@
 
         /**
          * Approves a join request:
-         * - Saves edits, tier, rank, and barcode
-         * - Marks request as approved
+         * - Saves edits, rank, custom title, code, ID, tier, and barcode
+         * - Marks request as approved with status "عضو معتمد"
          * - Sends personal notification to user's "إشعاراتك": "مبارك الانضمام"
          */
         function approveJoinApplication(targetUserId, reqId) {
@@ -3833,14 +2869,24 @@
             const chosenRank = (document.getElementById('adm-custom-rank-input')?.value || '').trim()
                 || document.getElementById('adm-rank-select')?.value
                 || 'عضو معتمد';
-            const barcodeVal = (document.getElementById('adm-barcode-input')?.value || '').trim()
-                || rec.application.barcodeValue
+            const chosenTitle = (document.getElementById('adm-custom-title-input')?.value || '').trim()
+                || (document.getElementById('adm-edit-specialty')?.value || '').trim()
+                || rec.application.customTitle
+                || 'عضو في الحركة';
+            const codeVal = (document.getElementById('adm-code-input')?.value || '').trim()
+                || rec.application.privateCode
+                || 'IRS-000000';
+            const idVal = (document.getElementById('adm-id-input')?.value || '').trim()
                 || rec.application.idNumber
-                || rec.application.memberCode;
+                || rec.application.memberCode
+                || 'ID-000000';
+            const barcodeVal = (document.getElementById('adm-barcode-input')?.value || '').trim()
+                || idVal;
             const backNoteVal = (document.getElementById('adm-back-note')?.value || '').trim() || state.adminCustomIdBackNote;
             const inferredDir = inferDirectorateFromRank(chosenRank, rec.application.directorate);
 
             const updatedName = (document.getElementById('adm-edit-name')?.value || rec.application.fullName).trim();
+            const updatedEnName = (document.getElementById('adm-edit-en-name')?.value || '').trim() || transliterateNameToEnglish(updatedName);
             const updatedGov = document.getElementById('adm-edit-gov')?.value || rec.application.governorate;
             const updatedArea = (document.getElementById('adm-edit-area')?.value || rec.application.area).trim();
             const updatedLandmark = (document.getElementById('adm-edit-landmark')?.value || rec.application.landmark).trim();
@@ -3851,6 +2897,7 @@
             rec.application = {
                 ...rec.application,
                 fullName: updatedName,
+                englishName: updatedEnName,
                 governorate: updatedGov,
                 area: updatedArea,
                 landmark: updatedLandmark,
@@ -3858,14 +2905,17 @@
                 specialty: updatedSpecialty,
                 reason: updatedReason,
                 status: 'approved',
+                memberStatusText: 'عضو معتمد',
                 statusLabel: 'مقبول — مبارك الانضمام',
                 cancelReason: '',
                 idTierId: state.adminIdTierId,
                 assignedRank: chosenRank,
+                customTitle: chosenTitle,
                 directorate: inferredDir,
+                privateCode: codeVal,
+                idNumber: idVal,
+                memberCode: idVal,
                 barcodeValue: barcodeVal,
-                idNumber: barcodeVal,
-                memberCode: barcodeVal,
                 idBackNote: backNoteVal
             };
 
@@ -3876,7 +2926,7 @@
                 {
                     id: 'pn-appr-' + Date.now(),
                     title: 'مبارك الانضمام',
-                    message: `مبارك الانضمام إلى حركة إيرس الوطنية! تمت الموافقة على طلبك واعتماد هويتك (${tierObj.name}) بصفة (${chosenRank}) والباركود (${barcodeVal}).`,
+                    message: `مبارك الانضمام إلى حركة إيرس الوطنية! تمت الموافقة على طلبك واعتماد هويتك (${tierObj.name}) برتبة (${chosenRank}) وصفة (${chosenTitle}) والباركود (${barcodeVal}).`,
                     createdAt: dateStr,
                     read: false
                 },
