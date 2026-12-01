@@ -43,7 +43,7 @@
             --bg-main: #FAF8FF;
             --bg-surface: #FFFFFF;
             --bg-surface-alt: #F4EFFF;
-            --bg-header: rgba(255, 255, 255, 0.95);
+            --bg-header: rgba(255, 255, 255, 0.96);
             --text-primary: #1E1B2E;
             --text-secondary: #4C4466;
             --text-muted: #756B94;
@@ -61,7 +61,7 @@
             --bg-main: #0A0617;
             --bg-surface: #150E2C;
             --bg-surface-alt: #221647;
-            --bg-header: rgba(10, 6, 23, 0.95);
+            --bg-header: rgba(10, 6, 23, 0.96);
             --text-primary: #F8FAFC;
             --text-secondary: #DCD0F5;
             --text-muted: #A999D1;
@@ -79,7 +79,7 @@
             font-family: 'Cairo', 'Tajawal', 'Inter', sans-serif;
             background-color: var(--bg-main);
             color: var(--text-primary);
-            transition: background-color 0.2s ease, color 0.2s ease;
+            transition: background-color 0.18s ease, color 0.18s ease;
             overflow-x: hidden;
             scroll-behavior: smooth;
         }
@@ -87,15 +87,12 @@
         .theme-header {
             background-color: var(--bg-header);
             border-bottom: 1px solid var(--border-color);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
         }
 
         .theme-surface {
             background-color: var(--bg-surface);
             border: 1px solid var(--border-color);
             box-shadow: var(--shadow-card);
-            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
         .theme-surface-alt {
@@ -107,13 +104,13 @@
             background-color: var(--bg-main);
             border: 1px solid var(--border-color);
             color: var(--text-primary);
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            transition: border-color 0.12s ease;
         }
 
         .theme-input:focus {
             outline: none;
             border-color: var(--iris-light-tint);
-            box-shadow: 0 0 0 3px rgba(166, 123, 255, 0.20);
+            box-shadow: 0 0 0 3px rgba(166, 123, 255, 0.18);
         }
 
         .text-sec { color: var(--text-secondary); }
@@ -127,31 +124,29 @@
         .btn-iris-royal {
             background: linear-gradient(135deg, #6D28D9 0%, #8B5CF6 55%, #A67BFF 100%);
             color: #FFFFFF;
-            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.28);
-            transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.25);
+            transition: transform 0.12s ease, filter 0.12s ease;
         }
 
         .btn-iris-royal:hover {
             filter: brightness(1.06);
-            box-shadow: 0 10px 24px rgba(166, 123, 255, 0.38);
             transform: translateY(-1px);
         }
 
-        /* Lightweight GPU-only view fade */
-        @keyframes fadeUpOnce {
-            0% { opacity: 0; transform: translateY(5px); }
-            100% { opacity: 1; transform: translateY(0); }
+        @keyframes fadeUpFast {
+            from { opacity: 0.7; transform: translateY(3px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .animate-view {
-            animation: fadeUpOnce 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation: fadeUpFast 0.14s ease-out both;
         }
 
         /* Smooth grid accordion */
         .sandana-collapse {
             display: grid;
             grid-template-rows: 0fr;
-            transition: grid-template-rows 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: grid-template-rows 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .sandana-collapse.open {
@@ -180,7 +175,7 @@
         .sun-draw-once {
             stroke-dasharray: var(--sun-dash, 220);
             stroke-dashoffset: var(--sun-dash, 220);
-            animation: drawSunOnce var(--sun-dur, 0.9s) cubic-bezier(0.22, 1, 0.36, 1) var(--sun-delay, 0s) forwards;
+            animation: drawSunOnce var(--sun-dur, 0.85s) cubic-bezier(0.22, 1, 0.36, 1) var(--sun-delay, 0s) forwards;
             will-change: stroke-dashoffset, opacity;
         }
 
@@ -208,7 +203,7 @@
         .sig-draw-once {
             stroke-dasharray: var(--sig-dash, 1150);
             stroke-dashoffset: var(--sig-dash, 1150);
-            animation: drawSigOnce var(--sig-dur, 1.3s) cubic-bezier(0.22, 1, 0.36, 1) var(--sig-delay, 0s) forwards;
+            animation: drawSigOnce var(--sig-dur, 1.2s) cubic-bezier(0.22, 1, 0.36, 1) var(--sig-delay, 0s) forwards;
             will-change: stroke-dashoffset, opacity;
         }
 
@@ -221,7 +216,7 @@
         .id-flip-card {
             display: grid;
             transform-style: preserve-3d;
-            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
         }
 
@@ -233,10 +228,25 @@
             grid-area: 1 / 1;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
+            min-height: 215px;
+            max-height: 295px;
+            position: relative;
+            overflow: hidden;
         }
 
         .id-flip-back {
             transform: rotateY(180deg);
+        }
+
+        .id-card-watermark {
+            position: absolute;
+            left: -18px;
+            bottom: -24px;
+            width: 175px;
+            height: 175px;
+            opacity: 0.14;
+            pointer-events: none;
+            z-index: 0;
         }
 
         .id-tier-council {
@@ -315,7 +325,7 @@
 
     <!-- ==================== Slide-Out Sidebar Drawer ==================== -->
     <div id="sidebar-overlay" onclick="closeSidebar()" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm transition-opacity"></div>
-    <aside id="sidebar-panel" data-open="false" class="fixed top-0 bottom-0 right-0 z-50 w-80 max-w-[86vw] theme-surface border-l border-thm shadow-2xl translate-x-full transition-transform duration-250 flex flex-col justify-between p-5 overflow-y-auto">
+    <aside id="sidebar-panel" data-open="false" class="fixed top-0 bottom-0 right-0 z-50 w-80 max-w-[86vw] theme-surface border-l border-thm shadow-2xl translate-x-full transition-transform duration-200 flex flex-col justify-between p-5 overflow-y-auto">
         <div>
             <div class="flex items-center justify-between pb-4 mb-4 border-b border-thm">
                 <div class="flex items-center gap-2.5">
@@ -390,7 +400,7 @@
     </footer>
 
     <!-- ==================== Modals & Drawers ==================== -->
-    <!-- Square Leader Modal (Shows Photo If Uploaded or Placeholder if Removed) -->
+    <!-- Square Leader Modal -->
     <div id="leader-modal" onclick="if(event.target === this) closeLeaderModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
         <div class="theme-surface rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl animate-view relative">
             <button type="button" onclick="closeLeaderModal()" aria-label="إغلاق" class="absolute top-4 left-4 w-9 h-9 rounded-xl theme-surface-alt flex items-center justify-center text-sec">✕</button>
@@ -417,7 +427,7 @@
 
     <!-- Notifications Drawer -->
     <div id="notifications-overlay" onclick="closeNotificationsDrawer()" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm"></div>
-    <aside id="notifications-drawer" class="fixed top-0 bottom-0 left-0 z-50 w-full max-w-md theme-surface border-r border-thm shadow-2xl -translate-x-full transition-transform duration-250 flex flex-col p-5 overflow-hidden">
+    <aside id="notifications-drawer" class="fixed top-0 bottom-0 left-0 z-50 w-full max-w-md theme-surface border-r border-thm shadow-2xl -translate-x-full transition-transform duration-200 flex flex-col p-5 overflow-hidden">
         <div class="flex items-center justify-between pb-4 border-b border-thm shrink-0">
             <div>
                 <h2 id="notif-drawer-title" class="text-lg font-black text-purple-700 dark:text-purple-200">مركز الإشعارات</h2>
@@ -729,7 +739,7 @@
                 group: 'ثالثاً: العضوية والمشاركة المستقبلية',
                 items: [
                     { n: 11, q: 'كيف يمكنني الانضمام إلى حركة إيرس الوطنية؟', a: 'عبر الضغط على "انضم معنا" في القائمة الجانبية أو أسفل الصفحة الرئيسية وإكمال خطوات التسجيل.' },
-                    { n: 12, q: 'ماذا يحدث بعد إتمام خطوات الانضمام؟', a: 'يتغير الزر فوراً إلى "ملفك الشخصي" وتظهر حالة "طلبك قيد المراجعة" مع وصول الطلب مباشرة للإدارة.' },
+                    { n: 12, q: 'ماذا يحدث بعد إتمام خطوات الانضمام؟', a: 'يتم إرسال الطلب مباشرة إلى قسم طلبات الانضمام في الإدارة، ويتغير زر الانضمام إلى "ملفك الشخصي" وتصلك إشعارات حالة الطلب مباشرة.' },
                     { n: 13, q: 'متى تظهر هوية الحركة وشارة عضو معتمد؟', a: 'عند قبول الطلب واعتماده تظهر في الملف الشخصي هوية الحركة الرسمية ويمكن قلبها لرؤية الوجه الخلفي.' },
                     { n: 14, q: 'هل يوجد دليل قانوني يوضح إطار عمل الحركة؟', a: 'نعم، توجد صفحة "الدليل القانوني" التي تضم 7 محاور مستندة إلى الدستور والقانون العراقي.' },
                     { n: 15, q: 'كيف يمكن تثبيت الموقع كتطبيق على الآيفون أو الأندرويد باسم "إيرس"؟', a: 'من أسفل القائمة الجانبية اختر "تثبيت التطبيق للآيفون" أو "تثبيت التطبيق للأندرويد" واتبع الخطوات البسيطة لإضافته إلى الشاشة الرئيسية باسم "إيرس".' }
@@ -879,7 +889,7 @@
             toastTimer = setTimeout(() => {
                 box.classList.add('hidden');
                 box.classList.remove('flex');
-            }, 3000);
+            }, 3200);
         }
 
         /**
@@ -997,11 +1007,21 @@
 
         /**
          * =====================================================================
-         * 3. Storage, Structure State, Applications, & Live Preview Engine
+         * 3. Live Join Request Store + Cross-Device Cloud Sync Engine
          * =====================================================================
          */
         const ADMIN_NEWS_PASSCODE = '203917';
         const ADMIN_DASHBOARD_PASSCODE = '54667688';
+
+        const STORAGE_USERS_KEY = 'iris_live_v2_users';
+        const STORAGE_SESSION_UID_KEY = 'iris_live_v2_session_uid';
+        const STORAGE_LAST_UID_KEY = 'iris_live_v2_last_uid';
+        const STORAGE_STRUCTURE_KEY = 'iris_live_v2_structure';
+        const STORAGE_NOTIFS_KEY = 'iris_live_v2_movement_notifs';
+        const STORAGE_MESSAGES_KEY = 'iris_live_v2_contact_messages';
+        const STORAGE_MEDIA_KEY = 'iris_live_v2_media';
+        const STORAGE_MEDIA_CLEARED_KEY = 'iris_live_v2_media_cleared';
+        const STORAGE_FIREBASE_CFG_KEY = 'iris_live_v2_firebase_config';
 
         let autoSlideTimer = null;
         let padCanvas = null;
@@ -1009,6 +1029,18 @@
         let padDrawing = false;
         let padLastPt = null;
         let renderRafId = null;
+        let cloudSyncTimer = null;
+        let isApplyingRemotePayload = false;
+
+        const cloudState = {
+            enabled: false,
+            connected: false,
+            mode: 'local', // 'rtdb' | 'firestore' | 'local'
+            lastSyncAt: '',
+            errorMsg: '',
+            rtdbRef: null,
+            fsDocRef: null
+        };
 
         function safeReadJson(key, fallback) {
             try {
@@ -1030,13 +1062,13 @@
         function getOrCreateCurrentUserId() {
             let uid = null;
             try {
-                uid = sessionStorage.getItem('iris_v7_session_uid');
+                uid = sessionStorage.getItem(STORAGE_SESSION_UID_KEY);
                 if (!uid) {
-                    const lastActive = localStorage.getItem('iris_v7_last_uid');
+                    const lastActive = localStorage.getItem(STORAGE_LAST_UID_KEY);
                     uid = lastActive || ('usr-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7));
-                    sessionStorage.setItem('iris_v7_session_uid', uid);
+                    sessionStorage.setItem(STORAGE_SESSION_UID_KEY, uid);
                 }
-                localStorage.setItem('iris_v7_last_uid', uid);
+                localStorage.setItem(STORAGE_LAST_UID_KEY, uid);
             } catch (err) {
                 uid = 'usr-guest-session';
             }
@@ -1046,8 +1078,8 @@
         function switchToNewUserAccount() {
             const freshUid = 'usr-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
             try {
-                sessionStorage.setItem('iris_v7_session_uid', freshUid);
-                localStorage.setItem('iris_v7_last_uid', freshUid);
+                sessionStorage.setItem(STORAGE_SESSION_UID_KEY, freshUid);
+                localStorage.setItem(STORAGE_LAST_UID_KEY, freshUid);
             } catch (err) {}
             state.currentUserId = freshUid;
             const rec = getCurrentUserRecord();
@@ -1057,21 +1089,25 @@
             state.idFlipped = false;
             renderSidebarLinks();
             updateNotificationBadge();
+            syncAllSharedDataToCloud();
             showToast('تم فتح حساب مستخدم جديد ومستقل.');
             scheduleRender();
         }
 
         function loadUsersStore() {
-            const store = safeReadJson('iris_v7_users_by_id', {});
+            const store = safeReadJson(STORAGE_USERS_KEY, {});
             return store && typeof store === 'object' ? store : {};
         }
 
         function saveUsersStore(store) {
-            safeWriteJson('iris_v7_users_by_id', store);
+            safeWriteJson(STORAGE_USERS_KEY, store);
+            if (!isApplyingRemotePayload) {
+                syncAllSharedDataToCloud();
+            }
         }
 
         function loadStructureData() {
-            const saved = safeReadJson('iris_v7_structure_v1', null);
+            const saved = safeReadJson(STORAGE_STRUCTURE_KEY, null);
             if (saved && saved.founder && Array.isArray(saved.leaders) && Array.isArray(saved.council)) {
                 return {
                     founder: { ...DEFAULT_FOUNDER, ...saved.founder },
@@ -1087,7 +1123,10 @@
         }
 
         function saveStructureData() {
-            safeWriteJson('iris_v7_structure_v1', state.structure);
+            safeWriteJson(STORAGE_STRUCTURE_KEY, state.structure);
+            if (!isApplyingRemotePayload) {
+                syncAllSharedDataToCloud();
+            }
         }
 
         function getStructureMemberById(id) {
@@ -1108,7 +1147,7 @@
         }
 
         function loadMovementNotifications() {
-            const list = safeReadJson('iris_v7_movement_notifs', []);
+            const list = safeReadJson(STORAGE_NOTIFS_KEY, []);
             if (Array.isArray(list) && list.length > 0) return list;
             const initial = [
                 {
@@ -1119,21 +1158,21 @@
                     createdAt: '2026/10/03'
                 }
             ];
-            safeWriteJson('iris_v7_movement_notifs', initial);
+            safeWriteJson(STORAGE_NOTIFS_KEY, initial);
             return initial;
         }
 
         function loadContactMessages() {
-            const msgs = safeReadJson('iris_v7_contact_messages', []);
+            const msgs = safeReadJson(STORAGE_MESSAGES_KEY, []);
             return Array.isArray(msgs) ? msgs : [];
         }
 
         function loadSavedMedia() {
-            if (localStorage.getItem('iris_v7_media_cleared') === 'true') {
-                const rawCleared = safeReadJson('iris_v7_media', null);
+            if (localStorage.getItem(STORAGE_MEDIA_CLEARED_KEY) === 'true') {
+                const rawCleared = safeReadJson(STORAGE_MEDIA_KEY, null);
                 if (Array.isArray(rawCleared)) return rawCleared;
             }
-            const raw = safeReadJson('iris_v7_media', null);
+            const raw = safeReadJson(STORAGE_MEDIA_KEY, null);
             if (Array.isArray(raw) && raw.length > 0) return raw;
             return [...DEFAULT_MEDIA];
         }
@@ -1195,6 +1234,7 @@
             selectedAdminReqId: null,
             adminIdTierId: ID_CARD_TIERS[1].id,
             adminCustomRankInput: '',
+            adminFailureReasonInput: '',
             adminCustomIdBackNote: 'هوية عضوية رسمية صادرة عن حركة إيرس الوطنية — تُصان وتُبرز عند الطلب الرسمي.',
             adminBroadcastRole: COUNCIL_ROLES[0],
             idFlipped: false,
@@ -1204,7 +1244,7 @@
         };
 
         /**
-         * Batched, zero-lag UI render scheduling via requestAnimationFrame
+         * Batched zero-lag UI render scheduling via requestAnimationFrame
          */
         function scheduleRender() {
             if (renderRafId !== null) return;
@@ -1225,7 +1265,7 @@
                         {
                             id: 'pn-init-' + uid,
                             title: 'مرحباً بك في إشعاراتك الخاصة',
-                            message: 'هذا القسم خاص بحسابك فقط ولا يظهر لغيرك، وستصلك هنا رموز التحقق والردود الرسمية.',
+                            message: 'هذا القسم خاص بحسابك فقط ولا يظهر لغيرك، وستصلك هنا رموز التحقق وحالة طلب الانضمام والردود الرسمية.',
                             createdAt: new Date().toISOString().slice(0, 10).replace(/-/g, '/'),
                             read: false
                         }
@@ -1278,12 +1318,17 @@
 
         function getAllApplicationsList() {
             const store = loadUsersStore();
-            return Object.values(store)
-                .filter(rec => rec && rec.application)
-                .map(rec => ({
-                    ...rec.application,
-                    userId: rec.userId
-                }));
+            const list = [];
+            for (const uid of Object.keys(store)) {
+                const rec = store[uid];
+                if (rec && rec.application) {
+                    list.push({
+                        ...rec.application,
+                        userId: rec.userId || uid
+                    });
+                }
+            }
+            return list;
         }
 
         function getUnreadNotificationsCount() {
@@ -1489,7 +1534,7 @@
                     root.innerHTML = renderHomePage();
                     startMediaAutoSlide();
                     if (state.sigPanel === 'practice') {
-                        setTimeout(initSignaturePracticeCanvas, 30);
+                        setTimeout(initSignaturePracticeCanvas, 20);
                     }
                     break;
                 case 'about':
@@ -1539,7 +1584,7 @@
 
         /**
          * =====================================================================
-         * 6. Home Page (No "تحديث الخبر" Button — Moved to Admin Tab 5)
+         * 6. Home Page
          * =====================================================================
          */
         function renderHomePage() {
@@ -1581,32 +1626,32 @@
                         </button>
                     </div>
 
-                    <!-- Two Square Cards Right Below Sun Emblem -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
-                        <button id="home-icon-faq" type="button" onclick="toggleHomeDrawer('faq')" class="aspect-square sm:aspect-[4/3] w-full rounded-3xl theme-surface hover:border-purple-400 p-6 flex flex-col items-center justify-center text-center gap-3 transition-all ${isFaqOpen ? 'ring-2 ring-purple-400' : ''}">
-                            <div class="w-14 h-14 rounded-2xl theme-surface-alt flex items-center justify-center text-purple-700 dark:text-purple-200">
-                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <!-- Two Compact Cards Side-by-Side on Same Row on Mobile & Desktop -->
+                    <div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-2xl mx-auto">
+                        <button id="home-icon-faq" type="button" onclick="toggleHomeDrawer('faq')" class="w-full rounded-2xl sm:rounded-3xl theme-surface hover:border-purple-400 p-3.5 sm:p-6 flex flex-col items-center justify-center text-center gap-2 transition-all ${isFaqOpen ? 'ring-2 ring-purple-400' : ''}">
+                            <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl theme-surface-alt flex items-center justify-center text-purple-700 dark:text-purple-200">
+                                <svg class="w-5 h-5 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                 </svg>
                             </div>
                             <div>
-                                <span class="text-base sm:text-lg font-black block">${t('navFaq')}</span>
-                                <span class="text-xs text-mut mt-0.5 block">15 سؤالاً وجواباً</span>
+                                <span class="text-xs sm:text-lg font-black block leading-tight">${t('navFaq')}</span>
+                                <span class="text-[10px] sm:text-xs text-mut mt-0.5 block">15 سؤالاً وجواباً</span>
                             </div>
-                            <span data-drawer-indicator class="text-xs font-bold text-purple-700 dark:text-purple-200">${isFaqOpen ? '▲' : '▼'}</span>
+                            <span data-drawer-indicator class="text-[10px] sm:text-xs font-bold text-purple-700 dark:text-purple-200">${isFaqOpen ? '▲' : '▼'}</span>
                         </button>
 
-                        <button id="home-icon-directives" type="button" onclick="toggleHomeDrawer('directives')" class="aspect-square sm:aspect-[4/3] w-full rounded-3xl theme-surface hover:border-purple-400 p-6 flex flex-col items-center justify-center text-center gap-3 transition-all ${isDirOpen ? 'ring-2 ring-purple-400' : ''}">
-                            <div class="w-14 h-14 rounded-2xl theme-surface-alt flex items-center justify-center text-purple-700 dark:text-purple-200">
-                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <button id="home-icon-directives" type="button" onclick="toggleHomeDrawer('directives')" class="w-full rounded-2xl sm:rounded-3xl theme-surface hover:border-purple-400 p-3.5 sm:p-6 flex flex-col items-center justify-center text-center gap-2 transition-all ${isDirOpen ? 'ring-2 ring-purple-400' : ''}">
+                            <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl theme-surface-alt flex items-center justify-center text-purple-700 dark:text-purple-200">
+                                <svg class="w-5 h-5 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                                 </svg>
                             </div>
                             <div>
-                                <span class="text-base sm:text-lg font-black block">${t('navDirectives')}</span>
-                                <span class="text-xs text-mut mt-0.5 block">15 توجيهاً فكرياً</span>
+                                <span class="text-xs sm:text-lg font-black block leading-tight">${t('navDirectives')}</span>
+                                <span class="text-[10px] sm:text-xs text-mut mt-0.5 block">15 توجيهاً فكرياً</span>
                             </div>
-                            <span data-drawer-indicator class="text-xs font-bold text-purple-700 dark:text-purple-200">${isDirOpen ? '▲' : '▼'}</span>
+                            <span data-drawer-indicator class="text-[10px] sm:text-xs font-bold text-purple-700 dark:text-purple-200">${isDirOpen ? '▲' : '▼'}</span>
                         </button>
                     </div>
 
@@ -1873,7 +1918,7 @@
             state.sigPanel = state.sigPanel === panelName ? null : panelName;
             scheduleRender();
             if (state.sigPanel === 'practice') {
-                setTimeout(initSignaturePracticeCanvas, 45);
+                setTimeout(initSignaturePracticeCanvas, 35);
             }
         }
 
@@ -1883,7 +1928,7 @@
             setTimeout(() => {
                 replaySignatureAnimation();
                 showToast(t('founderSigBtn') + ': ' + (state.structure.founder.name || t('founderName')));
-            }, 40);
+            }, 30);
         }
 
         function initSignaturePracticeCanvas() {
@@ -1989,7 +2034,7 @@
         function setPadTool(tool) {
             state.padTool = tool;
             scheduleRender();
-            setTimeout(initSignaturePracticeCanvas, 35);
+            setTimeout(initSignaturePracticeCanvas, 25);
         }
 
         /**
@@ -1998,55 +2043,106 @@
          * =====================================================================
          */
         function renderAboutPage() {
-            return `
-            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 animate-view">
-                <div class="theme-surface rounded-3xl p-7 sm:p-10 text-center">
-                    <div class="flex justify-center mb-4">
-                        ${buildSunStarMarkup({ className: 'w-20 h-20 text-purple-700 dark:text-purple-200', strokeWidth: 3.3 })}
-                    </div>
-                    <h1 class="text-3xl sm:text-5xl font-black">من نحن</h1>
-                    <p class="text-sm sm:text-lg text-purple-700 dark:text-purple-300 font-bold mt-2">
-                        تأسست في 3 تشرين الأول 2026 • حركة شبابية وطنية مستقلة
-                    </p>
-                    <p class="text-sm sm:text-base text-sec max-w-3xl mx-auto mt-4 leading-relaxed">
-                        حركة إيرس الوطنية إطار وطني شبابي مستقل يجمع الطاقات الواعية للعمل من أجل عراق حر، مستقر، ومزدهر، تُصان فيه كرامة الإنسان وتترسخ فيه سيادة القانون.
-                    </p>
-                </div>
-
-                <div class="space-y-4">
-                    <h2 class="text-2xl font-black text-purple-700 dark:text-purple-300">من هي إيرس؟</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        ${WHO_IS_IRIS.map((item, idx) => `
-                            <div class="theme-surface rounded-3xl p-6 ${idx === WHO_IS_IRIS.length - 1 ? 'md:col-span-2 bg-gradient-to-br from-purple-900/15 to-transparent' : ''}">
-                                <h3 class="text-lg font-black text-purple-700 dark:text-purple-200 mb-2">${item.title}</h3>
-                                <p class="text-sm text-sec leading-relaxed">${item.body}</p>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            </section>
-            `;
+            return renderCombinedAboutDiscoverPage('about');
         }
 
         function renderDiscoverPage() {
+            return renderCombinedAboutDiscoverPage('discover');
+        }
+
+        function renderCombinedAboutDiscoverPage(defaultOpenSection = null) {
+            if (defaultOpenSection && !state._combinedSectionInitialized) {
+                state.openAccordions['comb-discover'] = defaultOpenSection === 'discover';
+                state.openAccordions['comb-about'] = defaultOpenSection === 'about';
+                state._combinedSectionInitialized = true;
+            }
+            const isDiscoverOpen = Boolean(state.openAccordions['comb-discover']);
+            const isAboutOpen = Boolean(state.openAccordions['comb-about']);
+
             return `
-            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
-                <div class="text-center max-w-2xl mx-auto">
-                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">الركائز الأربع</span>
-                    <h1 class="text-3xl sm:text-4xl font-black mt-1">تعرف على الحركة</h1>
-                    <p class="text-xs sm:text-sm text-sec mt-2">الميثاق، الوطن، العقيدة، والنسب — الركائز الفكرية والوطنية لحركة إيرس الوطنية</p>
+            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6 animate-view">
+                <div class="theme-surface rounded-3xl p-6 sm:p-8 text-center">
+                    <div class="flex justify-center mb-3">
+                        ${buildSunStarMarkup({ className: 'w-16 h-16 text-purple-700 dark:text-purple-200', strokeWidth: 3.3 })}
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-black">تعرف على الحركة ومن نحن</h1>
+                    <p class="text-xs sm:text-sm text-sec mt-2 max-w-2xl mx-auto leading-relaxed">
+                        اضغط على أي من القسمين أو البنود التالية لفتح السويل المنسدل واستعراض التفاصيل مباشرة في صفحة واحدة.
+                    </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    ${IRIS_PILLARS.map(p => `
-                        <div class="theme-surface rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
-                            <div>
-                                <h2 class="text-xl font-black text-purple-700 dark:text-purple-200">${p.title}</h2>
-                                <p class="text-xs font-bold text-mut mt-1 mb-4">${p.hint}</p>
-                                <p class="text-sm text-sec leading-relaxed">${p.body}</p>
+                <!-- Swell Drawer 1: تعرف على الحركة -->
+                <div class="theme-surface rounded-3xl overflow-hidden">
+                    <button type="button" onclick="toggleAccordion('comb-discover', this)" class="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-start hover:bg-purple-600/5 transition-colors">
+                        <div>
+                            <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300 block">الركائز الأربع</span>
+                            <h2 class="text-xl sm:text-2xl font-black mt-0.5">تعرف على الحركة</h2>
+                        </div>
+                        <span data-accordion-arrow class="px-3.5 py-1.5 rounded-xl theme-surface-alt text-xs font-extrabold text-purple-700 dark:text-purple-200 shrink-0">${isDiscoverOpen ? 'إغلاق ▲' : 'فتح ▼'}</span>
+                    </button>
+                    <div id="collapse-comb-discover" class="sandana-collapse ${isDiscoverOpen ? 'open' : ''}">
+                        <div class="sandana-collapse-inner">
+                            <div class="px-5 sm:px-6 pb-6 pt-3 border-t border-thm space-y-3">
+                                ${IRIS_PILLARS.map(p => {
+                                    const pKey = 'pillar-' + p.id;
+                                    const pOpen = Boolean(state.openAccordions[pKey]);
+                                    return `
+                                    <div class="rounded-2xl theme-surface-alt overflow-hidden">
+                                        <button type="button" onclick="toggleAccordion('${pKey}', this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start">
+                                            <div>
+                                                <h3 class="text-base sm:text-lg font-black text-purple-700 dark:text-purple-200">${p.title}</h3>
+                                                <p class="text-xs font-bold text-mut mt-0.5">${p.hint}</p>
+                                            </div>
+                                            <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs font-bold shrink-0">${pOpen ? '▲' : '▼'}</span>
+                                        </button>
+                                        <div id="collapse-${pKey}" class="sandana-collapse ${pOpen ? 'open' : ''}">
+                                            <div class="sandana-collapse-inner">
+                                                <p class="px-4 pb-4 pt-2.5 text-xs sm:text-sm text-sec leading-relaxed border-t border-thm">${p.body}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    `;
+                                }).join('')}
                             </div>
                         </div>
-                    `).join('')}
+                    </div>
+                </div>
+
+                <!-- Swell Drawer 2: من نحن -->
+                <div class="theme-surface rounded-3xl overflow-hidden">
+                    <button type="button" onclick="toggleAccordion('comb-about', this)" class="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-start hover:bg-purple-600/5 transition-colors">
+                        <div>
+                            <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300 block">تأسست في 3 تشرين الأول 2026 • حركة شبابية وطنية مستقلة</span>
+                            <h2 class="text-xl sm:text-2xl font-black mt-0.5">من نحن</h2>
+                        </div>
+                        <span data-accordion-arrow class="px-3.5 py-1.5 rounded-xl theme-surface-alt text-xs font-extrabold text-purple-700 dark:text-purple-200 shrink-0">${isAboutOpen ? 'إغلاق ▲' : 'فتح ▼'}</span>
+                    </button>
+                    <div id="collapse-comb-about" class="sandana-collapse ${isAboutOpen ? 'open' : ''}">
+                        <div class="sandana-collapse-inner">
+                            <div class="px-5 sm:px-6 pb-6 pt-3 border-t border-thm space-y-3">
+                                <p class="text-sm text-sec leading-relaxed">
+                                    حركة إيرس الوطنية إطار وطني شبابي مستقل يجمع الطاقات الواعية للعمل من أجل عراق حر، مستقر، ومزدهر، تُصان فيه كرامة الإنسان وتترسخ فيه سيادة القانون.
+                                </p>
+                                ${WHO_IS_IRIS.map(item => {
+                                    const aKey = 'about-' + item.id;
+                                    const aOpen = Boolean(state.openAccordions[aKey]);
+                                    return `
+                                    <div class="rounded-2xl theme-surface-alt overflow-hidden">
+                                        <button type="button" onclick="toggleAccordion('${aKey}', this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start">
+                                            <h3 class="text-sm sm:text-base font-black text-purple-700 dark:text-purple-200">${item.title}</h3>
+                                            <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs font-bold shrink-0">${aOpen ? '▲' : '▼'}</span>
+                                        </button>
+                                        <div id="collapse-${aKey}" class="sandana-collapse ${aOpen ? 'open' : ''}">
+                                            <div class="sandana-collapse-inner">
+                                                <p class="px-4 pb-4 pt-2.5 text-xs sm:text-sm text-sec leading-relaxed border-t border-thm">${item.body}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
             `;
@@ -2163,29 +2259,29 @@
                     </button>
                 </div>
 
-                <!-- 4 Executive Leaders -->
+                <!-- 4 Executive Leaders directly beneath founder side-by-side -->
                 <div>
                     <h3 class="text-lg font-black text-purple-700 dark:text-purple-300 mb-4 text-center">القيادة التنفيذية</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="grid grid-cols-4 gap-2 sm:gap-4">
                         ${state.structure.leaders.map(l => `
-                            <button type="button" onclick="openLeaderModal('${escapeAttr(l.id)}')" class="rounded-3xl theme-surface hover:border-purple-400 p-5 text-center transition-all hover:-translate-y-1">
-                                ${renderMemberAvatarSquare(l, 'w-20 h-20', 'w-10 h-10')}
-                                <h4 class="text-base font-black">${escapeAttr(l.name)}</h4>
-                                <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-[11px] font-extrabold">${escapeAttr(l.role)}</span>
+                            <button type="button" onclick="openLeaderModal('${escapeAttr(l.id)}')" class="rounded-2xl sm:rounded-3xl theme-surface hover:border-purple-400 p-2.5 sm:p-5 text-center transition-all hover:-translate-y-1">
+                                ${renderMemberAvatarSquare(l, 'w-12 h-12 sm:w-20 sm:h-20', 'w-6 h-6 sm:w-10 sm:h-10')}
+                                <h4 class="text-xs sm:text-base font-black leading-tight line-clamp-2">${escapeAttr(l.name)}</h4>
+                                <span class="inline-block mt-1 px-2 sm:px-3 py-0.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-[9px] sm:text-[11px] font-extrabold leading-tight">${escapeAttr(l.role)}</span>
                             </button>
                         `).join('')}
                     </div>
                 </div>
 
-                <!-- 8 Council & Directorate Leads -->
+                <!-- 8 Council & Directorate Members arranged 2 side-by-side -->
                 <div>
                     <h3 class="text-lg font-black text-purple-700 dark:text-purple-300 mb-4 text-center">المديريات الثمانية والمجلس</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="grid grid-cols-2 gap-3 sm:gap-4">
                         ${state.structure.council.map(c => `
-                            <button type="button" onclick="openLeaderModal('${escapeAttr(c.id)}')" class="rounded-3xl theme-surface hover:border-purple-400 p-5 text-center transition-all hover:-translate-y-1">
-                                ${renderMemberAvatarSquare(c, 'w-20 h-20', 'w-10 h-10')}
-                                <h4 class="text-base font-black">${escapeAttr(c.name)}</h4>
-                                <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-[11px] font-extrabold">${escapeAttr(c.role)}</span>
+                            <button type="button" onclick="openLeaderModal('${escapeAttr(c.id)}')" class="rounded-2xl sm:rounded-3xl theme-surface hover:border-purple-400 p-4 sm:p-5 text-center transition-all hover:-translate-y-1">
+                                ${renderMemberAvatarSquare(c, 'w-16 h-16 sm:w-20 sm:h-20', 'w-8 h-8 sm:w-10 sm:h-10')}
+                                <h4 class="text-sm sm:text-base font-black">${escapeAttr(c.name)}</h4>
+                                <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-[10px] sm:text-[11px] font-extrabold">${escapeAttr(c.role)}</span>
                             </button>
                         `).join('')}
                     </div>
@@ -2463,65 +2559,83 @@
             } = options;
 
             const tier = ID_CARD_TIERS.find(tItem => tItem.id === tierId) || ID_CARD_TIERS[1];
-            const isApproved = memberObj.status === 'approved';
+            const isApproved = memberObj.status === 'approved' || Boolean(customRank);
             const displayRank = customRank
                 ? customRank
                 : (memberObj.assignedRank || (isApproved ? 'عضو معتمد' : 'طلبك قيد المراجعة'));
+            const statusBadgeLabel = 'عضو معتمد';
             const displayDirectorate = inferDirectorateFromRank(displayRank, memberObj.directorate);
             const idCodeText = customBarcode || memberObj.barcodeValue || memberObj.idNumber || memberObj.memberCode || 'IRS-000000';
             const backNoteText = customBackNote || memberObj.idBackNote || state.adminCustomIdBackNote;
+            const watermarkSvg = buildSunStarMarkup({ className: 'id-card-watermark text-white', strokeWidth: 2.6 });
+            const miniSunSvg = buildSunStarMarkup({ className: 'w-4 h-4 text-white/75 shrink-0', strokeWidth: 3.2 });
 
             return `
-            <div class="space-y-3">
-                <div onclick="${toggleFnName}" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${toggleFnName};}" class="id-flip-scene select-none">
-                    <div class="id-flip-card ${flipped ? 'is-flipped' : ''}">
-                        <!-- Front Face -->
-                        <div class="id-flip-face ${tier.cssClass} text-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[245px]">
-                            <div class="flex items-start justify-between gap-3 border-b border-white/15 pb-3.5">
-                                <div>
-                                    <span class="text-sm sm:text-base font-black block tracking-wide">حركة إيرس الوطنية</span>
-                                    <span class="text-[11px] text-white/75 block mt-0.5">${escapeAttr(tier.subtitle)}</span>
+            <div class="space-y-2.5 w-full">
+                <div onclick="${toggleFnName}" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${toggleFnName};}" class="id-flip-scene w-full select-none">
+                    <div class="id-flip-card w-full ${flipped ? 'is-flipped' : ''}">
+                        <!-- Front Face (Landscape Phone-Friendly Proportions) -->
+                        <div class="id-flip-face ${tier.cssClass} text-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col justify-between w-full">
+                            ${watermarkSvg}
+
+                            <div class="relative z-10 flex items-center justify-between gap-2 border-b border-white/15 pb-2.5">
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    ${miniSunSvg}
+                                    <div class="min-w-0">
+                                        <span class="text-xs sm:text-base font-black block leading-none truncate">حركة إيرس الوطنية</span>
+                                        <span class="text-[9px] sm:text-[11px] text-white/70 block mt-0.5 truncate">${escapeAttr(tier.subtitle)}</span>
+                                    </div>
                                 </div>
-                                <span class="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-black shrink-0" style="color: ${tier.accentHex};">
-                                    ${escapeAttr(tier.name)}
-                                </span>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-200/35 text-emerald-100 text-[9px] sm:text-[10px] font-black">
+                                        ${escapeAttr(statusBadgeLabel)}
+                                    </span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-[9px] sm:text-[11px] font-black" style="color: ${tier.accentHex};">
+                                        ${escapeAttr(tier.name)}
+                                    </span>
+                                </div>
                             </div>
 
-                            <div class="flex items-center gap-4 my-4">
-                                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border border-white/35 bg-black/25 shrink-0 flex items-center justify-center">
+                            <div class="relative z-10 flex items-center gap-3 sm:gap-4 my-2.5">
+                                <div class="w-14 h-16 sm:w-20 sm:h-24 rounded-xl sm:rounded-2xl overflow-hidden border border-white/35 bg-black/25 shrink-0 flex items-center justify-center">
                                     ${memberObj.avatarDataUrl
                                         ? `<img src="${memberObj.avatarDataUrl}" alt="${escapeAttr(memberObj.fullName)}" class="w-full h-full object-cover">`
-                                        : `<span class="text-xs font-extrabold text-white/70 px-2 text-center">${escapeAttr(memberObj.fullName || 'صورة')}</span>`
+                                        : `<span class="text-[10px] font-extrabold text-white/75 px-1 text-center">${escapeAttr(memberObj.fullName || 'عضو معتمد')}</span>`
                                     }
                                 </div>
 
-                                <div class="space-y-1 flex-1 min-w-0">
-                                    <h3 class="text-lg sm:text-xl font-black truncate">${escapeAttr(memberObj.fullName || 'الاسم الكامل')}</h3>
-                                    <p class="text-xs font-extrabold" style="color: ${tier.accentHex};">الرتبة / الصفة: ${escapeAttr(displayRank)}</p>
-                                    <p class="text-xs text-white/85">المديرية / التبعية: ${escapeAttr(displayDirectorate)}</p>
-                                    <p class="text-[11px] text-white/75">المحافظة: ${escapeAttr(memberObj.governorate || 'بغداد')} • الاختصاص: ${escapeAttr(memberObj.specialty || 'عام')}</p>
+                                <div class="space-y-0.5 sm:space-y-1 flex-1 min-w-0">
+                                    <h3 class="text-sm sm:text-xl font-black truncate leading-tight">${escapeAttr(memberObj.fullName || 'الاسم الكامل')}</h3>
+                                    <p class="text-[11px] sm:text-xs font-extrabold truncate" style="color: ${tier.accentHex};">الصفة: ${escapeAttr(displayRank)}</p>
+                                    <p class="text-[10px] sm:text-xs text-white/85 truncate">المديرية: ${escapeAttr(displayDirectorate)}</p>
+                                    <p class="text-[9px] sm:text-[11px] text-white/75 truncate">المحافظة: ${escapeAttr(memberObj.governorate || 'بغداد')} • الاختصاص: ${escapeAttr(memberObj.specialty || 'عام')}</p>
                                 </div>
                             </div>
 
-                            <div class="pt-3 border-t border-white/15 flex items-center justify-between gap-2 text-[11px] font-mono text-white/85">
-                                <span>الرقم: ${escapeAttr(idCodeText)}</span>
-                                <span>الكود: ${escapeAttr(memberObj.privateCode || 'قيد الإصدار')}</span>
+                            <div class="relative z-10 pt-2 border-t border-white/15 flex items-center justify-between gap-2 text-[9px] sm:text-[11px] font-mono text-white/85">
+                                <span class="truncate">الرقم: ${escapeAttr(idCodeText)}</span>
+                                <span class="truncate">الكود: ${escapeAttr(memberObj.privateCode || 'قيد الإصدار')}</span>
                             </div>
                         </div>
 
                         <!-- Back Face -->
-                        <div class="id-flip-face id-flip-back ${tier.cssClass} text-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[245px]">
-                            <div class="flex items-center justify-between border-b border-white/15 pb-3">
-                                <span class="text-xs font-black" style="color: ${tier.accentHex};">الوجه الخلفي للهوية — ${escapeAttr(tier.name)}</span>
-                                <span class="text-[11px] font-mono text-white/80">${escapeAttr(idCodeText)}</span>
+                        <div class="id-flip-face id-flip-back ${tier.cssClass} text-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col justify-between w-full">
+                            ${watermarkSvg}
+
+                            <div class="relative z-10 flex items-center justify-between border-b border-white/15 pb-2">
+                                <div class="flex items-center gap-1.5">
+                                    ${miniSunSvg}
+                                    <span class="text-[10px] sm:text-xs font-black" style="color: ${tier.accentHex};">الوجه الخلفي — حركة إيرس الوطنية</span>
+                                </div>
+                                <span class="text-[9px] sm:text-[11px] font-mono text-white/80">${escapeAttr(idCodeText)}</span>
                             </div>
 
-                            <p class="text-xs text-white/90 leading-relaxed my-3">
+                            <p class="relative z-10 text-[10px] sm:text-xs text-white/90 leading-relaxed my-1.5 line-clamp-2">
                                 ${escapeAttr(backNoteText)}
                             </p>
 
-                            <div class="bg-white text-slate-950 rounded-2xl px-4 py-3 flex flex-col items-center justify-center space-y-1.5">
-                                <svg class="w-full max-w-xs h-12" viewBox="0 0 320 56" preserveAspectRatio="none" aria-label="Barcode">
+                            <div class="relative z-10 bg-white text-slate-950 rounded-xl sm:rounded-2xl px-3 py-2 flex flex-col items-center justify-center space-y-1">
+                                <svg class="w-full max-w-xs h-8 sm:h-11" viewBox="0 0 320 56" preserveAspectRatio="none" aria-label="Barcode">
                                     <rect x="8" y="3" width="4" height="50" fill="#0F172A"/>
                                     <rect x="16" y="3" width="2" height="50" fill="#0F172A"/>
                                     <rect x="24" y="3" width="6" height="50" fill="#0F172A"/>
@@ -2553,18 +2667,18 @@
                                     <rect x="294" y="3" width="6" height="50" fill="#0F172A"/>
                                     <rect x="306" y="3" width="4" height="50" fill="#0F172A"/>
                                 </svg>
-                                <span class="text-xs font-mono font-black tracking-widest">${escapeAttr(idCodeText)}</span>
+                                <span class="text-[10px] sm:text-xs font-mono font-black tracking-widest">${escapeAttr(idCodeText)}</span>
                             </div>
 
-                            <div class="flex items-center justify-between text-[11px] text-white/80 pt-2">
-                                <span>لِتَبْقَى الحُرِّيَّةُ إِرْثاً لَا حُلْماً لِلْأَجْيَالِ</span>
-                                <span>${escapeAttr(displayRank)}</span>
+                            <div class="relative z-10 flex items-center justify-between text-[9px] sm:text-[11px] text-white/80 pt-1.5">
+                                <span class="truncate">لِتَبْقَى الحُرِّيَّةُ إِرْثاً لَا حُلْماً لِلْأَجْيَالِ</span>
+                                <span class="shrink-0 font-bold">${escapeAttr(statusBadgeLabel)}</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="flex items-center justify-between text-xs text-mut px-1">
+                <div class="flex items-center justify-between text-[11px] sm:text-xs text-mut px-1">
                     <span>اضغط على الهوية لقلبها بين الوجه الأمامي والخلفي</span>
                     <button type="button" onclick="${toggleFnName}" class="font-extrabold text-purple-700 dark:text-purple-200 hover:underline">
                         ${flipped ? 'عرض الوجه الأمامي' : 'قلب إلى الوجه الخلفي'}
@@ -2581,7 +2695,7 @@
 
         /**
          * =====================================================================
-         * 10. Join Us -> Immediate Switch to "ملفك الشخصي" & Direct Admin Delivery
+         * 10. New Join Request System ("ملفك الشخصي" + Status Tracking)
          * =====================================================================
          */
         function renderJoinPage() {
@@ -2589,14 +2703,14 @@
             const userApp = currentUserRec.application || null;
             state.application = userApp;
 
-            // Once submitted, always render "ملفك الشخصي" (never showing the join form again)
             if (userApp) {
                 const app = userApp;
                 const approved = app.status === 'approved';
+                const rejected = app.status === 'rejected';
                 const idCodeText = app.idNumber || app.memberCode;
                 const statusBadgeText = approved
-                    ? (app.assignedRank || 'عضو معتمد')
-                    : 'طلبك قيد المراجعة';
+                    ? (app.assignedRank || 'مبارك الانضمام')
+                    : (rejected ? 'فشل طلبك' : 'طلبك قيد المراجعة');
                 const dirLabel = inferDirectorateFromRank(app.assignedRank, app.directorate);
 
                 return `
@@ -2604,21 +2718,26 @@
                     <div class="theme-surface rounded-3xl p-6 sm:p-8">
                         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-thm pb-4 mb-5">
                             <div>
-                                <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">حسابك الشخصي في حركة إيرس الوطنية</span>
+                                <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">متابعة طلب الانضمام والهوية</span>
                                 <h1 class="text-2xl sm:text-3xl font-black mt-0.5">${t('navProfile')}</h1>
                             </div>
-                            <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold ${approved ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'}">
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold ${approved ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : rejected ? 'bg-rose-500/20 text-rose-700 dark:text-rose-300' : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'}">
                                 ${escapeAttr(statusBadgeText)}
                             </span>
                         </div>
 
                         ${approved ? `
                         <p class="text-sm font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 mb-6">
-                            تم اعتماد عضويتك رسمياً في حركة إيرس الوطنية — الصفة المعتمدة: ${escapeAttr(statusBadgeText)} (${escapeAttr(dirLabel)}).
+                            مبارك الانضمام — تم اعتماد طلبك رسمياً في حركة إيرس الوطنية بصفة: ${escapeAttr(app.assignedRank || 'عضو معتمد')} (${escapeAttr(dirLabel)}).
                         </p>
+                        ` : rejected ? `
+                        <div class="text-sm font-bold text-rose-700 dark:text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-2xl p-4 mb-6 space-y-1">
+                            <p>فشل طلبك</p>
+                            <p class="text-xs font-semibold">سبب الفشل: ${escapeAttr(app.failureReason || 'لم يتم تحديد سبب')}</p>
+                        </div>
                         ` : `
                         <p class="text-sm font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 mb-6">
-                            طلبك قيد المراجعة — تم إرسال طلبك مباشرة إلى الإدارة لمراجعته واعتماده وإصدار هويتك الرسمية.
+                            تم إرسال طلبك وهو قيد المراجعة لدى الإدارة الآن. يمكنك متابعة حالة طلبك هنا أو عبر إشعاراتك.
                         </p>
                         `}
 
@@ -2628,7 +2747,7 @@
                                 <span class="text-base sm:text-lg font-black font-mono text-purple-700 dark:text-purple-200 mt-1 block">${escapeAttr(app.privateCode)}</span>
                             </div>
                             <div class="p-4 rounded-2xl theme-surface-alt border border-purple-400/35">
-                                <span class="text-[11px] font-bold text-mut block">الرقم التعريفي الخاص بك</span>
+                                <span class="text-[11px] font-bold text-mut block">الرقم التعريفي / الباركود</span>
                                 <span class="text-base sm:text-lg font-black font-mono text-purple-700 dark:text-purple-200 mt-1 block">${escapeAttr(idCodeText)}</span>
                             </div>
                         </div>
@@ -2661,7 +2780,7 @@
                                     حساب مستخدم جديد
                                 </button>
                             </div>
-                            <button type="button" onclick="resetJoinApplication()" class="text-xs text-rose-600 dark:text-rose-400 hover:underline">إعادة تعبئة طلب جديد لهذا الحساب</button>
+                            <button type="button" onclick="resetJoinApplication()" class="text-xs text-rose-600 dark:text-rose-400 hover:underline">إعادة تقديم طلب جديد لهذا الحساب</button>
                         </div>
                     </div>
 
@@ -2674,7 +2793,7 @@
 
                         ${renderOfficialIdCardFlippable(app, {
                             tierId: app.idTierId || 'members',
-                            customRank: statusBadgeText,
+                            customRank: app.assignedRank || 'عضو معتمد',
                             customBarcode: idCodeText,
                             customBackNote: app.idBackNote || state.adminCustomIdBackNote,
                             flipped: state.idFlipped,
@@ -2696,8 +2815,8 @@
                 <section class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-view">
                     <div class="theme-surface rounded-3xl p-6 sm:p-9">
                         <div class="flex items-center justify-between gap-2 mb-1">
-                            <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">استمارة الانتماء الرسمية • الخطوة 1 من 3</span>
-                            <span class="text-[11px] font-bold text-mut">انضباط والتزام مؤسسي</span>
+                            <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">طلب الانضمام • الخطوة 1 من 3</span>
+                            <span class="text-[11px] font-bold text-mut">إرسال مباشر للإدارة</span>
                         </div>
                         <h1 class="text-2xl sm:text-3xl font-black mt-0.5 mb-6">${t('navJoin')}</h1>
 
@@ -2834,7 +2953,7 @@
                 <div class="theme-surface rounded-3xl p-6 sm:p-8 text-center">
                     <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">الخطوة 3 من 3</span>
                     <h2 class="text-2xl font-black mt-0.5 mb-2">إضافة صورة شخصية</h2>
-                    <p class="text-xs text-sec mb-6">اضغط على أيقونة إضافة صورة لاختيار صورتك الشخصية المعتمدة للهوية ثم أرسل الطلب</p>
+                    <p class="text-xs text-sec mb-6">اضغط على أيقونة إضافة صورة لاختيار صورتك الشخصية المعتمدة للهوية ثم اضغط "إرسال طلب الانضمام"</p>
 
                     <label class="cursor-pointer group flex flex-col items-center justify-center p-6 rounded-3xl border-2 border-dashed border-purple-400/60 theme-surface-alt hover:border-purple-500 transition-all mb-6">
                         <div class="w-24 h-24 rounded-2xl overflow-hidden theme-surface border border-purple-400/40 flex items-center justify-center mb-3">
@@ -2925,13 +3044,6 @@
             reader.readAsDataURL(file);
         }
 
-        /**
-         * Completes join request:
-         * - Status set immediately to "طلبك قيد المراجعة" (status: 'pending')
-         * - Stored directly in user record so it immediately reaches Administration
-         * - Switch navigation labels immediately from "انضم معنا" to "ملفك الشخصي"
-         * - Shows the user's review status in "ملفك الشخصي" without re-showing join form
-         */
         function completeJoinRequest() {
             const uniqueCode = 'IRS-' + Math.floor(100000 + Math.random() * 900000);
             const uniqueIdNumber = 'ID-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
@@ -2944,23 +3056,26 @@
                 status: 'pending',
                 statusLabel: 'طلبك قيد المراجعة',
                 assignedRank: '',
+                failureReason: '',
                 idTierId: 'members',
                 privateCode: uniqueCode,
                 memberCode: uniqueIdNumber,
                 idNumber: uniqueIdNumber,
                 barcodeValue: uniqueIdNumber,
                 idBackNote: state.adminCustomIdBackNote,
-                submittedAt
+                submittedAt,
+                updatedAt: Date.now()
             };
 
             mutateCurrentUserRecord(curr => ({
                 ...curr,
+                userId: state.currentUserId,
                 application: saved,
                 personalNotifications: [
                     {
                         id: 'pn-sub-' + Date.now(),
-                        title: 'تم استلام طلب انضمامك — طلبك قيد المراجعة',
-                        message: `وصل طلبك مباشرة إلى الإدارة وحالته الآن (طلبك قيد المراجعة). الكود الخاص بك: ${uniqueCode} والرقم التعريفي: ${uniqueIdNumber}.`,
+                        title: 'تم إرسال طلبك وهو قيد المراجعة',
+                        message: `تم إرسال طلبك وهو قيد المراجعة لدى الإدارة الآن. الكود الخاص بك: ${uniqueCode} • الرقم التعريفي: ${uniqueIdNumber}.`,
                         createdAt: submittedAt,
                         read: false
                     },
@@ -2970,12 +3085,15 @@
 
             state.application = saved;
             state.selectedAdminReqId = saved.id;
+            state.adminFailureReasonInput = '';
             state.joinDraft = createFreshJoinDraft();
             state.joinStep = 1;
             state.route = 'join';
 
             renderSidebarLinks();
-            showToast('تم إرسال طلبك للإدارة وحالته الآن: طلبك قيد المراجعة.');
+            updateNotificationBadge();
+            syncAllSharedDataToCloud();
+            showToast('تم إرسال طلبك وهو قيد المراجعة وتم تحويلك إلى ملفك الشخصي.');
             renderPage();
         }
 
@@ -2988,6 +3106,7 @@
             state.joinStep = 1;
             state.joinDraft = createFreshJoinDraft();
             renderSidebarLinks();
+            syncAllSharedDataToCloud();
             scheduleRender();
         }
 
@@ -3079,8 +3198,9 @@
             };
 
             state.contactMessages.unshift(entry);
-            safeWriteJson('iris_v7_contact_messages', state.contactMessages);
+            safeWriteJson(STORAGE_MESSAGES_KEY, state.contactMessages);
             document.getElementById('c-body').value = '';
+            syncAllSharedDataToCloud();
             showToast('تم إرسال طلبك باسمك المعتمد بنجاح.');
         }
 
@@ -3107,7 +3227,7 @@
             }
             if (inputEl) {
                 inputEl.value = '';
-                setTimeout(() => inputEl.focus(), 40);
+                setTimeout(() => inputEl.focus(), 30);
             }
 
             modal.classList.remove('hidden');
@@ -3188,9 +3308,10 @@
 
             state.mediaList.unshift(entry);
             state.slideIndex = 0;
-            localStorage.removeItem('iris_v7_media_cleared');
-            safeWriteJson('iris_v7_media', state.mediaList);
+            localStorage.removeItem(STORAGE_MEDIA_CLEARED_KEY);
+            safeWriteJson(STORAGE_MEDIA_KEY, state.mediaList);
             e.target.reset();
+            syncAllSharedDataToCloud();
             showToast('تمت إضافة الخبر بنجاح.');
             scheduleRender();
         }
@@ -3199,12 +3320,13 @@
             if (!newsId) return;
             state.mediaList = state.mediaList.filter(item => item.id !== newsId);
             if (state.mediaList.length === 0) {
-                safeWriteJson('iris_v7_media', []);
-                localStorage.setItem('iris_v7_media_cleared', 'true');
+                safeWriteJson(STORAGE_MEDIA_KEY, []);
+                localStorage.setItem(STORAGE_MEDIA_CLEARED_KEY, 'true');
             } else {
-                safeWriteJson('iris_v7_media', state.mediaList);
+                safeWriteJson(STORAGE_MEDIA_KEY, state.mediaList);
             }
             state.slideIndex = 0;
+            syncAllSharedDataToCloud();
             showToast('تم حذف الخبر بنجاح.');
             scheduleRender();
         }
@@ -3212,8 +3334,9 @@
         function restoreDefaultMedia() {
             state.mediaList = [...DEFAULT_MEDIA];
             state.slideIndex = 0;
-            localStorage.removeItem('iris_v7_media');
-            localStorage.removeItem('iris_v7_media_cleared');
+            localStorage.removeItem(STORAGE_MEDIA_KEY);
+            localStorage.removeItem(STORAGE_MEDIA_CLEARED_KEY);
+            syncAllSharedDataToCloud();
             showToast('تمت استعادة الأخبار الافتراضية.');
             scheduleRender();
         }
@@ -3298,7 +3421,7 @@
 
         /**
          * =====================================================================
-         * 11. Admin Dashboard (5 Tabs: Requests, Replies, Notifications, Edit Structure, Update News)
+         * 11. Admin Dashboard (Requests, Replies, Notifications, Structure, News, Cloud Sync)
          * =====================================================================
          */
         function renderAdminDashboardPage() {
@@ -3314,7 +3437,7 @@
                     <div>
                         <span class="px-3.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold">لوحة التحكم الإدارية</span>
                         <h1 class="text-3xl sm:text-4xl font-black mt-2">${t('navAdmin')}</h1>
-                        <p class="text-xs sm:text-sm text-sec mt-1">إدارة الطلبات، الردود، الإشعارات، تعديل الهيكلة، وتحديث الأخبار</p>
+                        <p class="text-xs sm:text-sm text-sec mt-1">إدارة طلبات الانضمام، القبول أو الإلغاء مع سبب الفشل، الهويات والباركود، والمزامنة السحابية</p>
                     </div>
                     <button type="button" onclick="lockAdminSession()" class="px-4 py-2 rounded-xl theme-surface text-xs font-extrabold text-rose-600 dark:text-rose-300 hover:border-rose-500">خروج من الإدارة</button>
                 </div>
@@ -3348,6 +3471,9 @@
                 ${state.adminTab === 'notifications' ? renderAdminNotificationsTab() : ''}
                 ${state.adminTab === 'structure' ? renderAdminStructureTab() : ''}
                 ${state.adminTab === 'news' ? renderAdminNewsTab() : ''}
+
+                <!-- Cross-Device Firebase Sync Panel -->
+                ${renderAdminCloudSyncPanel()}
             </section>
             `;
         }
@@ -3366,11 +3492,13 @@
         function selectAdminRequest(reqId) {
             state.selectedAdminReqId = reqId;
             state.idFlipped = false;
+            state.adminFailureReasonInput = '';
             const apps = getAllApplicationsList();
             const found = apps.find(a => a.id === reqId);
             if (found) {
                 if (found.idTierId) state.adminIdTierId = found.idTierId;
                 state.adminCustomRankInput = found.assignedRank || '';
+                state.adminFailureReasonInput = found.failureReason || '';
             }
             scheduleRender();
         }
@@ -3387,17 +3515,29 @@
                     <h2 class="text-base font-black text-purple-700 dark:text-purple-200">قائمة طلبات الانضمام</h2>
                     ${apps.length === 0 ? `
                         <div class="theme-surface rounded-3xl p-6 text-center text-xs sm:text-sm text-mut">
-                            لا توجد طلبات انضمام مقدمة حالياً. عند إتمام أي مستخدم لخطوات الانضمام سيظهر طلبه هنا مباشرة.
+                            لا توجد طلبات انضمام مقدمة حالياً. عند إتمام أي مستخدم لخطوات الانضمام والضغط على "إرسال طلب الانضمام" سيظهر طلبه هنا مباشرة.
                         </div>
                     ` : apps.map(req => {
                         const isSelected = selectedApp && selectedApp.id === req.id;
                         const isApproved = req.status === 'approved';
+                        const isRejected = req.status === 'rejected';
+                        const badgeCls = isApproved
+                            ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+                            : isRejected
+                                ? 'bg-rose-500/20 text-rose-700 dark:text-rose-300'
+                                : 'bg-amber-500/20 text-amber-700 dark:text-amber-300';
+                        const badgeTxt = isApproved
+                            ? (req.assignedRank || 'مبارك الانضمام')
+                            : isRejected
+                                ? 'فشل طلبك'
+                                : 'طلبك قيد المراجعة';
+
                         return `
                         <button type="button" onclick="selectAdminRequest('${escapeAttr(req.id)}')" class="w-full text-start theme-surface hover:border-purple-400 ${isSelected ? 'ring-2 ring-purple-400' : ''} rounded-2xl p-4 space-y-2.5 transition-all">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="text-[11px] font-mono text-mut">${escapeAttr(req.idNumber || req.memberCode)}</span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${isApproved ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'}">
-                                    ${isApproved ? escapeAttr(req.assignedRank || 'عضو معتمد') : 'طلبك قيد المراجعة'}
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeCls}">
+                                    ${escapeAttr(badgeTxt)}
                                 </span>
                             </div>
                             <div class="flex items-center justify-between gap-3 pt-1">
@@ -3421,7 +3561,7 @@
                     ${selectedApp ? `
                     <div class="theme-surface rounded-3xl p-6 space-y-4">
                         <div class="flex items-center justify-between gap-2 border-b border-thm pb-3">
-                            <h3 class="text-base font-black text-purple-700 dark:text-purple-200">إصلاح وتعديل معلومات وصورة المتقدم</h3>
+                            <h3 class="text-base font-black text-purple-700 dark:text-purple-200">تعديل معلومات وصورة المتقدم</h3>
                             <span class="text-xs font-mono text-mut">${escapeAttr(selectedApp.privateCode)}</span>
                         </div>
 
@@ -3490,7 +3630,7 @@
                     <div class="theme-surface rounded-3xl p-6 space-y-4">
                         <div class="flex items-center justify-between gap-2">
                             <div>
-                                <span class="text-xs font-extrabold text-purple-700 dark:text-purple-200">معاينة شكل الهوية قبل الاعتماد</span>
+                                <span class="text-xs font-extrabold text-purple-700 dark:text-purple-200">معاينة شكل الهوية والباركود</span>
                                 <h3 class="text-base font-black">شكل الهوية وتفاصيلها</h3>
                             </div>
                             <span class="text-xs font-bold text-mut">${escapeAttr((ID_CARD_TIERS.find(t => t.id === activeTierId) || ID_CARD_TIERS[1]).name)}</span>
@@ -3507,10 +3647,10 @@
                     </div>
 
                     <div class="theme-surface rounded-3xl p-6 space-y-4">
-                        <h3 class="text-base font-black text-purple-700 dark:text-purple-200 border-b border-thm pb-3">نوع الهوية، الرتبة التنظيمية، خيار اللصق، والاعتماد</h3>
+                        <h3 class="text-base font-black text-purple-700 dark:text-purple-200 border-b border-thm pb-3">الصنف، الصفة، الباركود، والقبول أو الإلغاء</h3>
 
                         <div>
-                            <label class="block text-xs font-bold text-sec mb-1.5">1. اختر نوع الهوية (ثلاثة أنواع رسمية)</label>
+                            <label class="block text-xs font-bold text-sec mb-1.5">1. اختر الصنف / نوع الهوية</label>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                                 ${ID_CARD_TIERS.map(tier => `
                                     <button type="button" onclick="setAdminIdTier('${escapeAttr(selectedApp.userId)}', '${tier.id}')" class="p-3 rounded-2xl text-start transition-all ${activeTierId === tier.id ? 'btn-iris-royal shadow-sm' : 'theme-surface-alt hover:border-purple-400'}">
@@ -3535,11 +3675,11 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-sec mb-1">3. الكود أو الرقم التعريفي (مع خيار اللصق المباشر)</label>
+                            <label class="block text-xs font-bold text-sec mb-1">3. الباركود / الرقم التعريفي (مع خيار اللصق المباشر)</label>
                             <div class="flex flex-col sm:flex-row gap-2">
                                 <input id="adm-barcode-input" type="text" value="${escapeAttr(selectedApp.barcodeValue || selectedApp.idNumber || selectedApp.memberCode)}" class="flex-1 px-4 py-2.5 rounded-xl theme-input text-sm font-mono">
                                 <button type="button" onclick="pasteIntoBarcodeField()" class="px-4 py-2.5 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-extrabold text-purple-700 dark:text-purple-200 shrink-0">
-                                    لصق الكود
+                                    لصق الباركود
                                 </button>
                             </div>
                         </div>
@@ -3549,9 +3689,23 @@
                             <input id="adm-back-note" type="text" value="${escapeAttr(selectedApp.idBackNote || state.adminCustomIdBackNote)}" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
                         </div>
 
-                        <button type="button" onclick="approveJoinApplication('${escapeAttr(selectedApp.userId)}', '${escapeAttr(selectedApp.id)}')" class="w-full btn-iris-royal py-3.5 rounded-2xl text-sm font-extrabold shadow-md">
-                            اعتماد وإصدار الهوية وإرسال الإشعار الخاص
-                        </button>
+                        <!-- Approve Action -->
+                        <div class="pt-2">
+                            <button type="button" onclick="approveJoinApplication('${escapeAttr(selectedApp.userId)}', '${escapeAttr(selectedApp.id)}')" class="w-full btn-iris-royal py-3.5 rounded-2xl text-sm font-extrabold shadow-md">
+                                قبول الطلب وإرسال "مبارك الانضمام" إلى إشعارات المتقدم
+                            </button>
+                        </div>
+
+                        <!-- Reject / Cancel Action with Failure Reason -->
+                        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 space-y-3 mt-3">
+                            <label class="block text-xs font-extrabold text-rose-700 dark:text-rose-300">
+                                إلغاء الطلب — اكتب سبب الفشل (يُرسل إلى إشعارات المتقدم باسم "فشل طلبك" مع السبب)
+                            </label>
+                            <textarea id="adm-failure-reason-input" rows="2" oninput="state.adminFailureReasonInput = this.value;" placeholder="اكتب سبب فشل أو إلغاء الطلب هنا..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">${escapeAttr(state.adminFailureReasonInput || selectedApp.failureReason || '')}</textarea>
+                            <button type="button" onclick="rejectJoinApplication('${escapeAttr(selectedApp.userId)}', '${escapeAttr(selectedApp.id)}')" class="w-full py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold transition-all">
+                                إلغاء الطلب وإرسال "فشل طلبك" مع السبب
+                            </button>
+                        </div>
                     </div>
                     ` : `
                     <div class="theme-surface rounded-3xl p-8 text-center text-sm text-mut">
@@ -3569,6 +3723,7 @@
             const rec = store[targetUserId];
             if (rec && rec.application) {
                 rec.application.idTierId = tierId;
+                rec.application.updatedAt = Date.now();
                 saveUsersStore(store);
                 if (targetUserId === state.currentUserId) {
                     state.application = rec.application;
@@ -3592,13 +3747,13 @@
                     const clipText = await navigator.clipboard.readText();
                     if (clipText && clipText.trim()) {
                         input.value = clipText.trim();
-                        showToast('تم لصق الكود من الحافظة.');
+                        showToast('تم لصق الباركود من الحافظة.');
                         return;
                     }
                 }
             } catch (err) {}
             input.focus();
-            showToast('حدد الحقل واضغط لصق (Ctrl+V / Paste) لإدراج الكود.');
+            showToast('حدد الحقل واضغط لصق (Ctrl+V / Paste) لإدراج الباركود.');
         }
 
         function adminReplaceApplicantAvatar(e, targetUserId) {
@@ -3610,6 +3765,7 @@
                 const rec = store[targetUserId];
                 if (rec && rec.application) {
                     rec.application.avatarDataUrl = ev.target.result;
+                    rec.application.updatedAt = Date.now();
                     saveUsersStore(store);
                     if (targetUserId === state.currentUserId) state.application = rec.application;
                     showToast('تم تحديث صورة المتقدم بنجاح.');
@@ -3624,6 +3780,7 @@
             const rec = store[targetUserId];
             if (rec && rec.application) {
                 rec.application.avatarDataUrl = '';
+                rec.application.updatedAt = Date.now();
                 saveUsersStore(store);
                 if (targetUserId === state.currentUserId) state.application = rec.application;
                 showToast('تمت إزالة الصورة الشخصية للمتقدم.');
@@ -3644,7 +3801,8 @@
                 landmark: (document.getElementById('adm-edit-landmark')?.value || rec.application.landmark).trim(),
                 phone: (document.getElementById('adm-edit-phone')?.value || rec.application.phone).trim(),
                 specialty: (document.getElementById('adm-edit-specialty')?.value || rec.application.specialty || '').trim(),
-                reason: (document.getElementById('adm-edit-reason')?.value || rec.application.reason || '').trim()
+                reason: (document.getElementById('adm-edit-reason')?.value || rec.application.reason || '').trim(),
+                updatedAt: Date.now()
             };
 
             saveUsersStore(store);
@@ -3685,8 +3843,9 @@
             rec.application = {
                 ...rec.application,
                 status: 'approved',
-                statusLabel: chosenRank,
+                statusLabel: 'مبارك الانضمام',
                 assignedRank: chosenRank,
+                failureReason: '',
                 directorate: inferredDir || rec.application.directorate,
                 idTierId: state.adminIdTierId || rec.application.idTierId || 'members',
                 privateCode,
@@ -3694,14 +3853,15 @@
                 memberCode: customBarcode,
                 barcodeValue: customBarcode,
                 idBackNote: backNote,
-                approvedAt
+                approvedAt,
+                updatedAt: Date.now()
             };
 
             rec.personalNotifications = Array.isArray(rec.personalNotifications) ? rec.personalNotifications : [];
             rec.personalNotifications.unshift({
                 id: 'pn-app-' + Date.now(),
-                title: 'تم اعتماد عضويتك وإصدار هويتك الرسمية',
-                message: `مبارك! تم اعتمادك بصفة (${chosenRank}) ضمن (${rec.application.directorate}) — الرقم التعريفي: ${customBarcode}.`,
+                title: 'مبارك الانضمام',
+                message: `مبارك الانضمام — تم قبول طلبك واعتماد هويتك بصفة (${chosenRank}) ضمن (${rec.application.directorate}) • الباركود: ${customBarcode}.`,
                 createdAt: approvedAt,
                 read: false
             });
@@ -3714,8 +3874,61 @@
             }
 
             state.adminCustomRankInput = '';
+            state.adminFailureReasonInput = '';
             updateNotificationBadge();
-            showToast(`تم اعتماد ${rec.application.fullName} بصفة (${chosenRank}) وإرسال الإشعار لحسابه فقط.`);
+            syncAllSharedDataToCloud();
+            showToast(`تم قبول الطلب وإرسال "مبارك الانضمام" إلى إشعارات ${rec.application.fullName}.`);
+            scheduleRender();
+        }
+
+        function rejectJoinApplication(targetUserId, reqId) {
+            const reasonField = document.getElementById('adm-failure-reason-input');
+            const failureReason = (reasonField ? reasonField.value.trim() : '') || state.adminFailureReasonInput.trim();
+
+            if (!failureReason) {
+                showToast('يرجى كتابة سبب الفشل أولاً قبل إلغاء الطلب.');
+                if (reasonField) reasonField.focus();
+                return;
+            }
+
+            const store = loadUsersStore();
+            const rec = store[targetUserId];
+            if (!rec || !rec.application || rec.application.id !== reqId) {
+                showToast('تعذر العثور على الطلب المحدد.');
+                return;
+            }
+
+            const rejectedAt = new Date().toISOString().slice(0, 10).replace(/-/g, '/');
+
+            rec.application = {
+                ...rec.application,
+                status: 'rejected',
+                statusLabel: 'فشل طلبك',
+                failureReason,
+                rejectedAt,
+                updatedAt: Date.now()
+            };
+
+            rec.personalNotifications = Array.isArray(rec.personalNotifications) ? rec.personalNotifications : [];
+            rec.personalNotifications.unshift({
+                id: 'pn-rej-' + Date.now(),
+                title: 'فشل طلبك',
+                message: `فشل طلبك — سبب الفشل: ${failureReason}`,
+                createdAt: rejectedAt,
+                read: false
+            });
+
+            store[targetUserId] = rec;
+            saveUsersStore(store);
+
+            if (targetUserId === state.currentUserId) {
+                state.application = rec.application;
+            }
+
+            state.adminFailureReasonInput = '';
+            updateNotificationBadge();
+            syncAllSharedDataToCloud();
+            showToast(`تم إلغاء الطلب وإرسال "فشل طلبك" مع السبب إلى إشعارات ${rec.application.fullName}.`);
             scheduleRender();
         }
 
@@ -3772,7 +3985,7 @@
             const targetMsg = state.contactMessages[idx];
             targetMsg.reply = replyText;
             targetMsg.repliedAt = repliedAt;
-            safeWriteJson('iris_v7_contact_messages', state.contactMessages);
+            safeWriteJson(STORAGE_MESSAGES_KEY, state.contactMessages);
 
             pushPersonalNotification(
                 targetMsg.senderUserId,
@@ -3780,6 +3993,7 @@
                 replyText
             );
 
+            syncAllSharedDataToCloud();
             showToast('تم إرسال الرد ووصل إلى قسم إشعارات المرسل فقط.');
             scheduleRender();
         }
@@ -3788,40 +4002,38 @@
             return `
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <div class="lg:col-span-6 theme-surface rounded-3xl p-6 space-y-4">
-                    <div>
-                        <span class="text-xs font-extrabold text-purple-700 dark:text-purple-200">بث عام لجميع المستخدمين</span>
-                        <h2 class="text-lg font-black mt-0.5">إرسال إشعار الحركة</h2>
-                        <p class="text-xs text-sec mt-1">يظهر هذا الإشعار للجميع ضمن قسم "إشعار الحركة".</p>
-                    </div>
+                    <h2 class="text-base font-black text-purple-700 dark:text-purple-200">نشر إشعار عام في "إشعار الحركة"</h2>
+                    <p class="text-xs text-sec">اختر الصفة أو الرتبة التي سيظهر الإشعار باسمها لجميع المستخدمين في تبويب "إشعار الحركة".</p>
 
                     <form onsubmit="publishMovementNotification(event)" class="space-y-4">
                         <div>
-                            <label class="block text-xs font-bold text-sec mb-1">الرتبة / الصفة المرسِلة للإشعار</label>
-                            <select id="adm-notif-role" onchange="state.adminBroadcastRole = this.value" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                            <label class="block text-xs font-bold text-sec mb-1">صفة أو رتبة الناشر</label>
+                            <select id="adm-notif-role" onchange="state.adminBroadcastRole = this.value;" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
                                 ${COUNCIL_ROLES.map(role => `<option value="${escapeAttr(role)}" ${state.adminBroadcastRole === role ? 'selected' : ''}>${role}</option>`).join('')}
                             </select>
                         </div>
+
                         <div>
                             <label class="block text-xs font-bold text-sec mb-1">عنوان الإشعار</label>
-                            <input id="adm-notif-title" type="text" required placeholder="اكتب عنوان الإشعار العام" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                            <input id="adm-notif-title" type="text" required placeholder="مثال: توجيه تنظيمي هام" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
                         </div>
+
                         <div>
                             <label class="block text-xs font-bold text-sec mb-1">نص الإشعار</label>
-                            <textarea id="adm-notif-body" rows="4" required placeholder="اكتب تفاصيل الإشعار الموجه لجميع الأعضاء والمستخدمين..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm"></textarea>
+                            <textarea id="adm-notif-body" rows="4" required placeholder="اكتب تفاصيل الإشعار العام للحركة..." class="w-full px-4 py-2.5 rounded-xl theme-input text-sm"></textarea>
                         </div>
-                        <button type="submit" class="w-full btn-iris-royal py-3.5 rounded-2xl text-sm font-extrabold">نشر إشعار الحركة للجميع</button>
+
+                        <button type="submit" class="w-full btn-iris-royal py-3 rounded-2xl text-xs sm:text-sm font-extrabold">نشر في إشعار الحركة</button>
                     </form>
                 </div>
 
-                <div class="lg:col-span-6 theme-surface rounded-3xl p-6 space-y-3">
-                    <h3 class="text-base font-black text-purple-700 dark:text-purple-200 border-b border-thm pb-3">سجل إشعارات الحركة المنشورة</h3>
-                    ${state.movementNotifications.length === 0 ? `
-                        <p class="text-xs text-mut py-6 text-center">لا توجد إشعارات عامة منشورة بعد.</p>
-                    ` : state.movementNotifications.map(n => `
-                        <div class="p-4 rounded-2xl theme-surface-alt space-y-1.5">
+                <div class="lg:col-span-6 space-y-3">
+                    <h3 class="text-base font-black text-purple-700 dark:text-purple-200">الإشعارات العامة المنشورة (${state.movementNotifications.length})</h3>
+                    ${state.movementNotifications.map(n => `
+                        <div class="theme-surface rounded-2xl p-4 space-y-1.5">
                             <div class="flex items-center justify-between gap-2">
-                                <span class="px-2.5 py-0.5 rounded-lg bg-purple-600/20 text-purple-700 dark:text-purple-200 text-[10px] font-extrabold">${escapeAttr(n.role)}</span>
-                                <span class="text-[11px] text-mut font-mono">${escapeAttr(n.createdAt)}</span>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-purple-700 text-white text-[10px] font-extrabold">${escapeAttr(n.role)}</span>
+                                <span class="text-[11px] text-mut font-mono">${escapeAttr(n.createdAt || '')}</span>
                             </div>
                             <h4 class="text-sm font-black">${escapeAttr(n.title)}</h4>
                             <p class="text-xs text-sec leading-relaxed">${escapeAttr(n.message)}</p>
@@ -3838,7 +4050,6 @@
             const title = document.getElementById('adm-notif-title').value.trim();
             const message = document.getElementById('adm-notif-body').value.trim();
 
-            state.adminBroadcastRole = role;
             const entry = {
                 id: 'mn-' + Date.now(),
                 role,
@@ -3848,106 +4059,90 @@
             };
 
             state.movementNotifications.unshift(entry);
-            safeWriteJson('iris_v7_movement_notifs', state.movementNotifications);
+            safeWriteJson(STORAGE_NOTIFS_KEY, state.movementNotifications);
+            document.getElementById('adm-notif-title').value = '';
+            document.getElementById('adm-notif-body').value = '';
             updateNotificationBadge();
-            e.target.reset();
-            showToast('تم نشر إشعار الحركة للجميع.');
+            syncAllSharedDataToCloud();
+            showToast('تم نشر الإشعار العام في قسم "إشعار الحركة".');
             scheduleRender();
         }
 
-        /* -------------------- Admin Tab 4: تعديل الهيكلة (Photos, Names, Bio, Tasks & Remove) -------------------- */
         function renderAdminStructureTab() {
             const allMembers = getAllStructureMembersFlat();
-            const activeMember = getStructureMemberById(state.selectedStructureEditId) || state.structure.founder;
+            const editingMember = getStructureMemberById(state.selectedStructureEditId) || state.structure.founder;
 
             return `
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Member Selector List -->
-                <div class="lg:col-span-4 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <h2 class="text-base font-black text-purple-700 dark:text-purple-200">أعضاء الهيكلة (13 شخصية)</h2>
-                        <button type="button" onclick="resetAllStructureToDefault()" class="text-[11px] font-bold text-rose-600 dark:text-rose-300 hover:underline">استعادة الافتراضي</button>
-                    </div>
-                    <div class="space-y-2 max-h-[620px] overflow-y-auto pr-0.5">
-                        ${allMembers.map(m => {
-                            const selected = m.id === activeMember.id;
-                            return `
-                            <button type="button" onclick="selectStructureMemberToEdit('${escapeAttr(m.id)}')" class="w-full text-start p-3.5 rounded-2xl theme-surface hover:border-purple-400 ${selected ? 'ring-2 ring-purple-400' : ''} flex items-center gap-3 transition-all">
-                                <div class="w-12 h-12 rounded-xl overflow-hidden theme-surface-alt border border-purple-400/40 shrink-0 flex items-center justify-center">
-                                    ${m.photoDataUrl
-                                        ? `<img src="${m.photoDataUrl}" alt="${escapeAttr(m.name)}" class="w-full h-full object-cover">`
-                                        : `<svg class="w-6 h-6 text-purple-500/80" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 3.134-7 7v1h14v-1c0-3.866-3.134-7-7-7z"/></svg>`
-                                    }
-                                </div>
-                                <div class="min-w-0 flex-1">
-                                    <span class="text-sm font-black block truncate">${escapeAttr(m.name || 'بدون اسم')}</span>
-                                    <span class="text-[11px] text-purple-700 dark:text-purple-200 font-bold block truncate">${escapeAttr(m.role)}</span>
-                                </div>
-                            </button>
-                            `;
-                        }).join('')}
-                    </div>
+                <div class="lg:col-span-5 space-y-2.5">
+                    <h2 class="text-base font-black text-purple-700 dark:text-purple-200">اختر شخصية من الهيكلة لتعديلها</h2>
+                    ${allMembers.map(m => {
+                        const isSel = m.id === editingMember.id;
+                        return `
+                        <button type="button" onclick="selectStructureMemberToEdit('${escapeAttr(m.id)}')" class="w-full p-3.5 rounded-2xl theme-surface hover:border-purple-400 ${isSel ? 'ring-2 ring-purple-400' : ''} flex items-center gap-3 text-start transition-all">
+                            <div class="w-12 h-12 rounded-xl overflow-hidden theme-surface-alt border border-purple-400/40 shrink-0 flex items-center justify-center">
+                                ${m.photoDataUrl
+                                    ? `<img src="${m.photoDataUrl}" alt="${escapeAttr(m.name)}" class="w-full h-full object-cover">`
+                                    : `<span class="text-[9px] text-mut text-center px-1">${t('unknownPhoto')}</span>`
+                                }
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <span class="text-sm font-black block truncate">${escapeAttr(m.name)}</span>
+                                <span class="text-[11px] text-purple-700 dark:text-purple-200 font-bold block truncate">${escapeAttr(m.role)}</span>
+                            </div>
+                        </button>
+                        `;
+                    }).join('')}
                 </div>
 
-                <!-- Member Full Editor -->
-                <div class="lg:col-span-8 theme-surface rounded-3xl p-6 sm:p-7 space-y-5">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-thm pb-4">
-                        <div>
-                            <span class="text-xs font-extrabold text-purple-700 dark:text-purple-200">تحرير بيانات العضو في الهيكلة</span>
-                            <h3 class="text-xl font-black mt-0.5">${escapeAttr(activeMember.role)}</h3>
-                        </div>
-                        <button type="button" onclick="clearStructureMemberData('${escapeAttr(activeMember.id)}')" class="px-3.5 py-2 rounded-xl theme-surface-alt text-xs font-extrabold text-rose-600 dark:text-rose-300 hover:border-rose-400">
-                            إزالة بيانات العضو بالكامل
-                        </button>
+                <div class="lg:col-span-7 theme-surface rounded-3xl p-6 space-y-4">
+                    <div class="flex items-center justify-between gap-2 border-b border-thm pb-3">
+                        <h3 class="text-base font-black text-purple-700 dark:text-purple-200">تعديل: ${escapeAttr(editingMember.role)}</h3>
+                        <button type="button" onclick="resetStructureToDefault()" class="text-xs text-rose-600 dark:text-rose-300 hover:underline">استعادة الافتراضي</button>
                     </div>
 
-                    <!-- Photo Upload & Remove -->
-                    <div class="p-4 rounded-2xl theme-surface-alt flex flex-col sm:flex-row items-center gap-4">
-                        <div class="w-24 h-24 rounded-2xl overflow-hidden theme-surface border-2 border-purple-400/50 shrink-0 flex flex-col items-center justify-center">
-                            ${activeMember.photoDataUrl
-                                ? `<img src="${activeMember.photoDataUrl}" alt="${escapeAttr(activeMember.name)}" class="w-full h-full object-cover">`
-                                : `<svg class="w-10 h-10 text-purple-500/80" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 3.134-7 7v1h14v-1c0-3.866-3.134-7-7-7z"/></svg>`
+                    <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl theme-surface-alt">
+                        <div class="w-24 h-24 rounded-2xl overflow-hidden border border-purple-400/40 theme-surface shrink-0 flex items-center justify-center">
+                            ${editingMember.photoDataUrl
+                                ? `<img src="${editingMember.photoDataUrl}" alt="${escapeAttr(editingMember.name)}" class="w-full h-full object-cover">`
+                                : `<span class="text-[11px] text-mut text-center px-2">${t('unknownPhoto')}</span>`
                             }
                         </div>
-                        <div class="flex-1 space-y-2 text-center sm:text-start">
-                            <span class="text-xs font-extrabold text-sec block">صورة العضو في الهيكلة</span>
-                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                        <div class="space-y-2 text-center sm:text-start">
+                            <p class="text-xs font-extrabold text-sec">صورة الشخصية المربعة</p>
+                            <div class="flex flex-wrap justify-center sm:justify-start gap-2">
                                 <label class="cursor-pointer px-4 py-2 rounded-xl btn-iris-royal text-xs font-extrabold">
-                                    وضع / تغيير صورة
-                                    <input type="file" accept="image/*" onchange="uploadStructureMemberPhoto(event, '${escapeAttr(activeMember.id)}')" class="hidden">
+                                    رفع صورة
+                                    <input type="file" accept="image/*" onchange="onStructurePhotoPicked(event, '${escapeAttr(editingMember.id)}')" class="hidden">
                                 </label>
-                                <button type="button" onclick="removeStructureMemberPhoto('${escapeAttr(activeMember.id)}')" class="px-4 py-2 rounded-xl theme-surface text-xs font-extrabold text-rose-600 dark:text-rose-300">
-                                    إزالة الصورة
-                                </button>
+                                <button type="button" onclick="clearStructurePhoto('${escapeAttr(editingMember.id)}')" class="px-3.5 py-2 rounded-xl theme-surface text-xs font-bold text-rose-600 dark:text-rose-300">حذف الصورة</button>
                             </div>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <form onsubmit="saveStructureMemberEdit(event, '${escapeAttr(editingMember.id)}')" class="space-y-4">
                         <div>
-                            <label class="block text-xs font-bold text-sec mb-1">الاسم الكامل للعضو</label>
-                            <input id="struct-edit-name" type="text" value="${escapeAttr(activeMember.name)}" placeholder="أدخل اسم العضو" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
+                            <label class="block text-xs font-bold text-sec mb-1">الاسم</label>
+                            <input id="st-edit-name" type="text" required value="${escapeAttr(editingMember.name)}" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
                         </div>
+
                         <div>
-                            <label class="block text-xs font-bold text-sec mb-1">الصفة / المنصب في الهيكلة</label>
-                            <input id="struct-edit-role" type="text" value="${escapeAttr(activeMember.role)}" placeholder="الصفة أو المنصب" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
+                            <label class="block text-xs font-bold text-sec mb-1">المنصب / الصفة</label>
+                            <input id="st-edit-role" type="text" required value="${escapeAttr(editingMember.role)}" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
                         </div>
-                    </div>
 
-                    <div>
-                        <label class="block text-xs font-bold text-sec mb-1">نبذة عن العضو (النبذة)</label>
-                        <textarea id="struct-edit-bio" rows="3" placeholder="اكتب نبذة تعريفية عن العضو..." class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">${escapeAttr(activeMember.bio === 'لم تُنشر نبذة' ? '' : (activeMember.bio || ''))}</textarea>
-                    </div>
+                        <div>
+                            <label class="block text-xs font-bold text-sec mb-1">النبذة</label>
+                            <textarea id="st-edit-bio" rows="3" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">${escapeAttr(editingMember.bio || '')}</textarea>
+                        </div>
 
-                    <div>
-                        <label class="block text-xs font-bold text-sec mb-1">المهام والمسؤوليات (المهام)</label>
-                        <textarea id="struct-edit-tasks" rows="3" placeholder="اكتب المهام المناطة بهذا العضو..." class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">${escapeAttr(activeMember.tasks === 'لم تُنشر نبذة' ? '' : (activeMember.tasks || ''))}</textarea>
-                    </div>
+                        <div>
+                            <label class="block text-xs font-bold text-sec mb-1">المهام</label>
+                            <textarea id="st-edit-tasks" rows="3" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">${escapeAttr(editingMember.tasks || '')}</textarea>
+                        </div>
 
-                    <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
-                        <button type="button" onclick="navigateTo('structure')" class="px-4 py-2.5 rounded-xl theme-surface-alt text-xs font-bold text-sec">معاينة صفحة الهيكلة</button>
-                        <button type="button" onclick="saveStructureMemberEdit('${escapeAttr(activeMember.id)}')" class="btn-iris-royal px-6 py-3 rounded-2xl text-xs sm:text-sm font-extrabold">حفظ التعديلات في الهيكلة</button>
-                    </div>
+                        <button type="submit" class="w-full btn-iris-royal py-3 rounded-2xl text-xs sm:text-sm font-extrabold">حفظ تغييرات الهيكلة</button>
+                    </form>
                 </div>
             </div>
             `;
@@ -3958,86 +4153,71 @@
             scheduleRender();
         }
 
-        function uploadStructureMemberPhoto(e, memberId) {
+        function onStructurePhotoPicked(e, memberId) {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = function(ev) {
-                const member = getStructureMemberById(memberId);
-                if (!member) return;
-                member.photoDataUrl = ev.target.result;
-                saveStructureData();
-                showToast('تم تحديث صورة العضو في الهيكلة.');
+                updateStructureMemberField(memberId, 'photoDataUrl', ev.target.result);
+                showToast('تم تحديث صورة الشخصية.');
                 scheduleRender();
             };
             reader.readAsDataURL(file);
         }
 
-        function removeStructureMemberPhoto(memberId) {
-            const member = getStructureMemberById(memberId);
-            if (!member) return;
-            member.photoDataUrl = '';
-            saveStructureData();
-            showToast('تمت إزالة صورة العضو من الهيكلة.');
+        function clearStructurePhoto(memberId) {
+            updateStructureMemberField(memberId, 'photoDataUrl', '');
+            showToast('تمت إزالة الصورة وأصبحت صورة مجهولة.');
             scheduleRender();
         }
 
-        function saveStructureMemberEdit(memberId) {
-            const member = getStructureMemberById(memberId);
-            if (!member) return;
-
-            const nameVal = (document.getElementById('struct-edit-name')?.value || '').trim();
-            const roleVal = (document.getElementById('struct-edit-role')?.value || member.role).trim();
-            const bioVal = (document.getElementById('struct-edit-bio')?.value || '').trim();
-            const tasksVal = (document.getElementById('struct-edit-tasks')?.value || '').trim();
-
-            member.name = nameVal || '-';
-            member.role = roleVal || member.role;
-            member.bio = bioVal || 'لم تُنشر نبذة';
-            member.tasks = tasksVal || 'لم تُنشر نبذة';
-
+        function updateStructureMemberField(memberId, field, value) {
+            if (state.structure.founder.id === memberId) {
+                state.structure.founder[field] = value;
+            } else {
+                const l = state.structure.leaders.find(item => item.id === memberId);
+                if (l) l[field] = value;
+                const c = state.structure.council.find(item => item.id === memberId);
+                if (c) c[field] = value;
+            }
             saveStructureData();
-            showToast('تم حفظ بيانات العضو وتحديث الهيكلة مباشرة.');
+        }
+
+        function saveStructureMemberEdit(e, memberId) {
+            e.preventDefault();
+            const nameVal = document.getElementById('st-edit-name').value.trim();
+            const roleVal = document.getElementById('st-edit-role').value.trim();
+            const bioVal = document.getElementById('st-edit-bio').value.trim() || 'لم تُنشر نبذة';
+            const tasksVal = document.getElementById('st-edit-tasks').value.trim() || 'لم تُنشر نبذة';
+
+            updateStructureMemberField(memberId, 'name', nameVal);
+            updateStructureMemberField(memberId, 'role', roleVal);
+            updateStructureMemberField(memberId, 'bio', bioVal);
+            updateStructureMemberField(memberId, 'tasks', tasksVal);
+
+            showToast('تم حفظ تعديلات الهيكلة بنجاح.');
             scheduleRender();
         }
 
-        function clearStructureMemberData(memberId) {
-            const member = getStructureMemberById(memberId);
-            if (!member) return;
-            member.name = '-';
-            member.bio = 'لم تُنشر نبذة';
-            member.tasks = 'لم تُنشر نبذة';
-            member.photoDataUrl = '';
-            saveStructureData();
-            showToast('تمت إزالة اسم وصورة ونبذة ومهام العضو.');
-            scheduleRender();
-        }
-
-        function resetAllStructureToDefault() {
+        function resetStructureToDefault() {
             state.structure = {
                 founder: { ...DEFAULT_FOUNDER },
                 leaders: DEFAULT_LEADERS_4.map(x => ({ ...x })),
                 council: DEFAULT_COUNCIL_8.map(x => ({ ...x }))
             };
             saveStructureData();
-            showToast('تمت استعادة الهيكلة الافتراضية.');
+            showToast('تمت استعادة بيانات الهيكلة الافتراضية.');
             scheduleRender();
         }
 
-        /* -------------------- Admin Tab 5: تحديث الخبر (Moved from Home & Media Center) -------------------- */
         function renderAdminNewsTab() {
             if (!state.adminNewsUnlocked) {
                 return `
-                <div class="theme-surface rounded-3xl p-7 sm:p-9 max-w-xl mx-auto text-center space-y-4">
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold">
-                        الخيار الخامس في الإدارة • تحديث الخبر
-                    </span>
-                    <h2 class="text-xl sm:text-2xl font-black">تحقق رمز تحديث الأخبار</h2>
-                    <p class="text-xs sm:text-sm text-sec leading-relaxed">
-                        أدخل رمز الدخول الخاص بتحديث الأخبار لإضافة وحذف وإدارة أخبار المركز الإعلامي.
-                    </p>
-                    <button type="button" onclick="openNewsUnlockPasscodeModal()" class="btn-iris-royal px-7 py-3 rounded-2xl text-sm font-extrabold">
-                        إدخال رمز تحديث الخبر
+                <div class="theme-surface rounded-3xl p-7 sm:p-8 text-center space-y-4 max-w-xl mx-auto">
+                    <h2 class="text-xl font-black text-purple-700 dark:text-purple-200">${t('passcodeModalTitle')}</h2>
+                    <p class="text-xs sm:text-sm text-sec">${t('passcodeModalDesc')}</p>
+                    <button type="button" onclick="openNewsUnlockPasscodeModal()" class="btn-iris-royal px-6 py-3 rounded-2xl text-xs sm:text-sm font-extrabold">
+                        إدخال رمز تحديث الأخبار
                     </button>
                 </div>
                 `;
@@ -4045,67 +4225,58 @@
 
             return `
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-6 theme-surface rounded-3xl p-6 space-y-4">
-                    <div class="flex items-center justify-between border-b border-thm pb-3">
-                        <div>
-                            <span class="text-xs font-extrabold text-purple-700 dark:text-purple-200">الخيار الخامس • تحديث الخبر</span>
-                            <h2 class="text-lg font-black">إضافة خبر أو بيان جديد</h2>
-                        </div>
-                        <button type="button" onclick="restoreDefaultMedia()" class="text-xs font-bold text-purple-700 dark:text-purple-200 hover:underline">استعادة الافتراضي</button>
-                    </div>
-
+                <div class="lg:col-span-5 theme-surface rounded-3xl p-6 space-y-4">
+                    <h2 class="text-base font-black text-purple-700 dark:text-purple-200">إضافة خبر / بيان جديد</h2>
                     <form onsubmit="addMediaEntry(event)" class="space-y-3.5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-bold text-sec mb-1">التصنيف</label>
-                                <select id="in-m-cat" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
-                                    <option value="news">الأخبار</option>
-                                    <option value="statements">البيانات</option>
-                                    <option value="field">الميدان</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-sec mb-1">التاريخ</label>
-                                <input id="in-m-date" type="text" value="2026/12/01" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
-                            </div>
-                        </div>
-
                         <div>
-                            <label class="block text-xs font-bold text-sec mb-1">عنوان الخبر</label>
-                            <input id="in-m-title" type="text" required placeholder="اكتب عنوان الخبر الجديد" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                            <label class="block text-xs font-bold text-sec mb-1">التصنيف</label>
+                            <select id="in-m-cat" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                                <option value="news">الأخبار</option>
+                                <option value="statements">البيانات</option>
+                                <option value="field">الميدان</option>
+                            </select>
                         </div>
-
                         <div>
-                            <label class="block text-xs font-bold text-sec mb-1">رابط صورة الخبر (اختياري)</label>
+                            <label class="block text-xs font-bold text-sec mb-1">العنوان</label>
+                            <input id="in-m-title" type="text" required placeholder="عنوان الخبر أو البيان" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-sec mb-1">التاريخ</label>
+                            <input id="in-m-date" type="text" value="2026/12/01" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-sec mb-1">رابط الصورة (اختياري)</label>
                             <input id="in-m-img" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
                         </div>
-
                         <div>
-                            <label class="block text-xs font-bold text-sec mb-1">تفاصيل الخبر</label>
-                            <textarea id="in-m-body" rows="4" required placeholder="اكتب تفاصيل الخبر الكاملة..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm"></textarea>
+                            <label class="block text-xs font-bold text-sec mb-1">النص الكامل</label>
+                            <textarea id="in-m-body" rows="4" required placeholder="نص الخبر..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm"></textarea>
                         </div>
-
-                        <button type="submit" class="w-full btn-iris-royal py-3.5 rounded-2xl text-sm font-extrabold">نشر الخبر الآن</button>
+                        <button type="submit" class="w-full btn-iris-royal py-3 rounded-2xl text-xs sm:text-sm font-extrabold">نشر الخبر الآن</button>
                     </form>
                 </div>
 
-                <div class="lg:col-span-6 theme-surface rounded-3xl p-6 space-y-3">
-                    <h3 class="text-base font-black text-purple-700 dark:text-purple-200 border-b border-thm pb-3">الأخبار المنشورة حالياً (${state.mediaList.length})</h3>
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-base font-black text-purple-700 dark:text-purple-200">الأخبار المنشورة (${state.mediaList.length})</h3>
+                        <button type="button" onclick="restoreDefaultMedia()" class="text-xs font-bold text-purple-700 dark:text-purple-300 hover:underline">استعادة الافتراضي</button>
+                    </div>
+
                     ${state.mediaList.length === 0 ? `
-                        <div class="p-6 rounded-2xl theme-surface-alt text-center text-xs text-mut">
-                            لا توجد أخبار منشورة حالياً. يمكنك إضافة خبر جديد أو استعادة الافتراضي.
+                        <div class="theme-surface rounded-3xl p-6 text-center text-xs sm:text-sm text-mut">
+                            تم حذف جميع الأخبار حالياً. يمكنك إضافة خبر جديد من النموذج المجاور أو استعادة الافتراضي.
                         </div>
                     ` : state.mediaList.map(item => `
-                        <div class="p-4 rounded-2xl theme-surface-alt flex items-start justify-between gap-3">
-                            <div class="min-w-0 flex-1">
+                        <div class="theme-surface rounded-2xl p-4 flex items-start justify-between gap-4">
+                            <div class="space-y-1 min-w-0">
                                 <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="px-2.5 py-0.5 rounded-full bg-purple-600/20 text-purple-700 dark:text-purple-200 text-[10px] font-extrabold">${escapeAttr(item.categoryName)}</span>
-                                    <span class="text-[11px] text-mut font-mono">${escapeAttr(item.date)}</span>
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-purple-600/15 text-purple-700 dark:text-purple-200 text-[10px] font-extrabold">${escapeAttr(item.categoryName)}</span>
+                                    <span class="text-[11px] font-mono text-mut">${escapeAttr(item.date)}</span>
                                 </div>
-                                <h4 class="text-sm font-black mt-1">${escapeAttr(item.title)}</h4>
-                                <p class="text-xs text-sec mt-1 line-clamp-2">${escapeAttr(item.summary)}</p>
+                                <h4 class="text-sm font-black truncate">${escapeAttr(item.title)}</h4>
+                                <p class="text-xs text-sec line-clamp-2">${escapeAttr(item.body)}</p>
                             </div>
-                            <button type="button" onclick="deleteMediaEntry('${escapeAttr(item.id)}')" class="px-3 py-1.5 rounded-xl bg-rose-600/15 text-rose-600 dark:text-rose-300 text-xs font-extrabold hover:bg-rose-600 hover:text-white transition-colors shrink-0">
+                            <button type="button" onclick="deleteMediaEntry('${escapeAttr(item.id)}')" class="px-3 py-1.5 rounded-xl bg-rose-600/15 hover:bg-rose-600 text-rose-700 dark:text-rose-200 hover:text-white text-xs font-extrabold shrink-0 transition-all">
                                 حذف
                             </button>
                         </div>
@@ -4117,21 +4288,354 @@
 
         /**
          * =====================================================================
-         * 12. Boot Sequence
+         * 12. Cross-Device Firebase Sync Engine (Realtime DB + Firestore) & Boot
          * =====================================================================
          */
-        window.addEventListener('DOMContentLoaded', () => {
+        function loadSavedFirebaseConfig() {
+            const cfg = safeReadJson(STORAGE_FIREBASE_CFG_KEY, null);
+            if (cfg && typeof cfg === 'object' && cfg.apiKey && cfg.projectId) {
+                return {
+                    apiKey: String(cfg.apiKey || '').trim(),
+                    authDomain: String(cfg.authDomain || '').trim(),
+                    databaseURL: String(cfg.databaseURL || '').trim(),
+                    projectId: String(cfg.projectId || '').trim(),
+                    appId: String(cfg.appId || '').trim()
+                };
+            }
+            return {
+                apiKey: '',
+                authDomain: '',
+                databaseURL: '',
+                projectId: '',
+                appId: ''
+            };
+        }
+
+        function saveAndConnectFirebaseConfig(e) {
+            e.preventDefault();
+            const cfg = {
+                apiKey: (document.getElementById('fb-cfg-apikey')?.value || '').trim(),
+                authDomain: (document.getElementById('fb-cfg-authdomain')?.value || '').trim(),
+                databaseURL: (document.getElementById('fb-cfg-dburl')?.value || '').trim(),
+                projectId: (document.getElementById('fb-cfg-projectid')?.value || '').trim(),
+                appId: (document.getElementById('fb-cfg-appid')?.value || '').trim()
+            };
+
+            if (!cfg.apiKey || !cfg.projectId) {
+                showToast('يرجى إدخال apiKey و projectId على الأقل لتفعيل المزامنة السحابية.');
+                return;
+            }
+
+            safeWriteJson(STORAGE_FIREBASE_CFG_KEY, cfg);
+            initFirebaseCrossDeviceSync(cfg, true);
+        }
+
+        function clearFirebaseConfig() {
+            localStorage.removeItem(STORAGE_FIREBASE_CFG_KEY);
+            cloudState.enabled = false;
+            cloudState.connected = false;
+            cloudState.mode = 'local';
+            cloudState.errorMsg = '';
+            cloudState.rtdbRef = null;
+            cloudState.fsDocRef = null;
+            showToast('تم فصل الربط السحابي والعودة إلى الوضع المحلي.');
+            scheduleRender();
+        }
+
+        function buildSharedSnapshotPayload() {
+            return {
+                users: loadUsersStore(),
+                structure: state.structure,
+                movementNotifications: state.movementNotifications,
+                contactMessages: state.contactMessages,
+                mediaList: state.mediaList,
+                updatedAt: Date.now()
+            };
+        }
+
+        function applyRemoteSnapshotPayload(remote) {
+            if (!remote || typeof remote !== 'object') return;
+            isApplyingRemotePayload = true;
+            let changed = false;
+
+            try {
+                if (remote.users && typeof remote.users === 'object') {
+                    const localUsers = loadUsersStore();
+                    const mergedUsers = { ...localUsers };
+                    for (const uid of Object.keys(remote.users)) {
+                        const rUser = remote.users[uid];
+                        if (!rUser || typeof rUser !== 'object') continue;
+                        const lUser = localUsers[uid];
+                        if (!lUser) {
+                            mergedUsers[uid] = rUser;
+                            changed = true;
+                        } else {
+                            const rApp = rUser.application || null;
+                            const lApp = lUser.application || null;
+                            const rTime = Number((rApp && (rApp.updatedAt || rApp.submittedAt)) || 0);
+                            const lTime = Number((lApp && (lApp.updatedAt || lApp.submittedAt)) || 0);
+
+                            const chosenApp = rApp && (!lApp || rTime >= lTime || rApp.status !== lApp.status)
+                                ? rApp
+                                : (lApp || rApp);
+
+                            const rNotifs = Array.isArray(rUser.personalNotifications) ? rUser.personalNotifications : [];
+                            const lNotifs = Array.isArray(lUser.personalNotifications) ? lUser.personalNotifications : [];
+                            const notifMap = new Map();
+                            [...rNotifs, ...lNotifs].forEach(n => {
+                                if (n && n.id) notifMap.set(n.id, n);
+                            });
+                            const mergedNotifs = Array.from(notifMap.values());
+
+                            mergedUsers[uid] = {
+                                ...lUser,
+                                ...rUser,
+                                userId: uid,
+                                application: chosenApp,
+                                personalNotifications: mergedNotifs
+                            };
+
+                            if (JSON.stringify(chosenApp) !== JSON.stringify(lApp) || mergedNotifs.length !== lNotifs.length) {
+                                changed = true;
+                            }
+                        }
+                    }
+
+                    if (changed) {
+                        saveUsersStore(mergedUsers);
+                        const curRec = mergedUsers[state.currentUserId];
+                        if (curRec) {
+                            state.application = curRec.application || null;
+                        }
+                    }
+                }
+
+                if (Array.isArray(remote.movementNotifications)) {
+                    if (JSON.stringify(remote.movementNotifications) !== JSON.stringify(state.movementNotifications)) {
+                        state.movementNotifications = remote.movementNotifications;
+                        safeWriteJson(STORAGE_NOTIFS_KEY, state.movementNotifications);
+                        changed = true;
+                    }
+                }
+
+                if (Array.isArray(remote.contactMessages)) {
+                    if (JSON.stringify(remote.contactMessages) !== JSON.stringify(state.contactMessages)) {
+                        state.contactMessages = remote.contactMessages;
+                        safeWriteJson(STORAGE_MESSAGES_KEY, state.contactMessages);
+                        changed = true;
+                    }
+                }
+
+                if (Array.isArray(remote.mediaList)) {
+                    if (JSON.stringify(remote.mediaList) !== JSON.stringify(state.mediaList)) {
+                        state.mediaList = remote.mediaList;
+                        safeWriteJson(STORAGE_MEDIA_KEY, state.mediaList);
+                        changed = true;
+                    }
+                }
+
+                if (remote.structure && remote.structure.founder) {
+                    const normalizedStruct = {
+                        founder: { ...DEFAULT_FOUNDER, ...remote.structure.founder },
+                        leaders: Array.isArray(remote.structure.leaders)
+                            ? remote.structure.leaders.map((item, idx) => ({ ...(DEFAULT_LEADERS_4[idx] || {}), ...item }))
+                            : state.structure.leaders,
+                        council: Array.isArray(remote.structure.council)
+                            ? remote.structure.council.map((item, idx) => ({ ...(DEFAULT_COUNCIL_8[idx] || {}), ...item }))
+                            : state.structure.council
+                    };
+                    if (JSON.stringify(normalizedStruct) !== JSON.stringify(state.structure)) {
+                        state.structure = normalizedStruct;
+                        saveStructureData();
+                        changed = true;
+                    }
+                }
+            } finally {
+                isApplyingRemotePayload = false;
+            }
+
+            if (changed) {
+                cloudState.lastSyncAt = new Date().toLocaleTimeString();
+                renderSidebarLinks();
+                updateNotificationBadge();
+                scheduleRender();
+            }
+        }
+
+        function syncAllSharedDataToCloud() {
+            if (!cloudState.enabled || !cloudState.connected || isApplyingRemotePayload) return;
+            if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+            cloudSyncTimer = setTimeout(() => {
+                const payload = buildSharedSnapshotPayload();
+                try {
+                    if (cloudState.mode === 'rtdb' && cloudState.rtdbRef) {
+                        cloudState.rtdbRef.set(payload).then(() => {
+                            cloudState.lastSyncAt = new Date().toLocaleTimeString();
+                        }).catch(() => {});
+                    } else if (cloudState.mode === 'firestore' && cloudState.fsDocRef) {
+                        cloudState.fsDocRef.set(payload, { merge: true }).then(() => {
+                            cloudState.lastSyncAt = new Date().toLocaleTimeString();
+                        }).catch(() => {});
+                    }
+                } catch (err) {}
+            }, 90);
+        }
+
+        function loadScriptOnce(src) {
+            return new Promise((resolve, reject) => {
+                if (document.querySelector(`script[src="${src}"]`)) {
+                    resolve();
+                    return;
+                }
+                const s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                s.onload = () => resolve();
+                s.onerror = () => reject(new Error('Failed to load ' + src));
+                document.head.appendChild(s);
+            });
+        }
+
+        async function initFirebaseCrossDeviceSync(explicitCfg = null, notifyUser = false) {
+            const cfg = explicitCfg || loadSavedFirebaseConfig();
+            if (!cfg || !cfg.apiKey || !cfg.projectId) {
+                cloudState.enabled = false;
+                cloudState.connected = false;
+                cloudState.mode = 'local';
+                return;
+            }
+
+            cloudState.enabled = true;
+            cloudState.errorMsg = '';
+
+            try {
+                await loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+                const useRtdb = Boolean(cfg.databaseURL);
+                if (useRtdb) {
+                    await loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js');
+                } else {
+                    await loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js');
+                }
+
+                if (!window.firebase) throw new Error('Firebase SDK unavailable');
+                const appName = 'iris-national-movement-sync';
+                let appInstance = null;
+                try {
+                    appInstance = window.firebase.app(appName);
+                } catch (e) {
+                    appInstance = window.firebase.initializeApp(cfg, appName);
+                }
+
+                if (useRtdb && typeof appInstance.database === 'function') {
+                    const ref = appInstance.database().ref('iris_national_movement_live_sync');
+                    cloudState.rtdbRef = ref;
+                    cloudState.mode = 'rtdb';
+                    cloudState.connected = true;
+
+                    ref.on('value', (snap) => {
+                        const val = snap.val();
+                        if (val && typeof val === 'object') {
+                            applyRemoteSnapshotPayload(val);
+                        } else {
+                            syncAllSharedDataToCloud();
+                        }
+                    });
+
+                    if (notifyUser) {
+                        cloudState.lastSyncAt = new Date().toLocaleTimeString();
+                        showToast('تم تفعيل الربط السحابي (Realtime Database) — كل الأجهزة متزامنة الآن.');
+                        scheduleRender();
+                    }
+                } else if (typeof appInstance.firestore === 'function') {
+                    const docRef = appInstance.firestore().collection('iris_national_movement').doc('shared_state');
+                    cloudState.fsDocRef = docRef;
+                    cloudState.mode = 'firestore';
+                    cloudState.connected = true;
+
+                    docRef.onSnapshot((docSnap) => {
+                        if (docSnap && docSnap.exists) {
+                            applyRemoteSnapshotPayload(docSnap.data());
+                        } else {
+                            syncAllSharedDataToCloud();
+                        }
+                    });
+
+                    if (notifyUser) {
+                        cloudState.lastSyncAt = new Date().toLocaleTimeString();
+                        showToast('تم تفعيل الربط السحابي (Firestore) — كل الأجهزة متزامنة الآن.');
+                        scheduleRender();
+                    }
+                }
+            } catch (err) {
+                cloudState.connected = false;
+                cloudState.errorMsg = 'تعذر الاتصال السحابي؛ تأكد من صحة إعدادات Firebase وقواعد الوصول.';
+                if (notifyUser) {
+                    showToast('تعذر الاتصال السحابي؛ تأكد من بيانات Firebase.');
+                    scheduleRender();
+                }
+            }
+        }
+
+        function renderAdminCloudSyncPanel() {
+            const cfg = loadSavedFirebaseConfig();
+            const statusBadge = cloudState.connected
+                ? `<span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">متصل ومزامن فوراً بين كل الأجهزة (${escapeAttr(cloudState.mode)})</span>`
+                : `<span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-extrabold">وضع محلي — فعّل الربط السحابي للظهور في الآيباد وجميع الأجهزة</span>`;
+
+            return `
+            <div class="theme-surface rounded-3xl p-6 sm:p-7 space-y-4 border-t-4 border-purple-500">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-thm pb-4">
+                    <div>
+                        <span class="text-xs font-extrabold text-purple-700 dark:text-purple-200">الربط السحابي المشترك (الآيباد، الآيفون، الأندرويد، والكمبيوتر)</span>
+                        <h2 class="text-lg font-black mt-0.5">إعدادات الربط السحابي — Firebase</h2>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        ${statusBadge}
+                        ${cloudState.lastSyncAt ? `<span class="text-[11px] font-mono text-mut">آخر مزامنة: ${escapeAttr(cloudState.lastSyncAt)}</span>` : ''}
+                    </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-sec leading-relaxed">
+                    أدخل بيانات مشروع <strong>Firebase</strong> مرة واحدة لكي تصل طلبات الانضمام، وتعديلات الهوية والباركود، وقرارات القبول (<strong>مبارك الانضمام</strong>) أو الإلغاء (<strong>فشل طلبك</strong> مع السبب)، والإشعارات، والأخبار إلى الإدارة في <strong>الآيباد وأي جهاز آخر</strong> مباشرة وفي نفس اللحظة.
+                </p>
+
+                <form onsubmit="saveAndConnectFirebaseConfig(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-sec mb-1">apiKey</label>
+                        <input id="fb-cfg-apikey" type="text" value="${escapeAttr(cfg.apiKey)}" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-xs font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-sec mb-1">authDomain</label>
+                        <input id="fb-cfg-authdomain" type="text" value="${escapeAttr(cfg.authDomain)}" placeholder="your-app.firebaseapp.com" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-xs font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-sec mb-1">databaseURL (اختياري لـ Realtime DB)</label>
+                        <input id="fb-cfg-dburl" type="text" value="${escapeAttr(cfg.databaseURL)}" placeholder="https://your-app-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-xs font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-sec mb-1">projectId</label>
+                        <input id="fb-cfg-projectid" type="text" value="${escapeAttr(cfg.projectId)}" placeholder="your-project-id" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-xs font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-sec mb-1">appId</label>
+                        <input id="fb-cfg-appid" type="text" value="${escapeAttr(cfg.appId)}" placeholder="1:123456:web:abcdef" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-xs font-mono">
+                    </div>
+                    <div class="flex items-end gap-2">
+                        <button type="submit" class="flex-1 btn-iris-royal py-2.5 px-4 rounded-xl text-xs font-extrabold">حفظ وتفعيل الربط السحابي</button>
+                        <button type="button" onclick="clearFirebaseConfig()" class="py-2.5 px-3 rounded-xl theme-surface-alt text-xs font-bold text-rose-600 dark:text-rose-300">فصل</button>
+                    </div>
+                </form>
+            </div>
+            `;
+        }
+
+        (function bootIrisApp() {
             applyTheme();
             renderStaticSunEmblems();
             applyLanguageDirection();
             renderPage();
-        });
-
-        window.addEventListener('resize', () => {
-            if (state.route === 'home' && state.sigPanel === 'practice') {
-                initSignaturePracticeCanvas();
-            }
-        });
+            initFirebaseCrossDeviceSync(null, false);
+        })();
     </script>
 </body>
 </html>
