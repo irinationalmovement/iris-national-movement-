@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>حركة إيرس الوطنية | Iris National Movement</title>
+    <title>حركة إيرس الوطنية | IRIS National Movement</title>
+    <meta name="description" content="الموقع التعريفي لحركة إيرس الوطنية: الرؤية، المبادئ، البرنامج، الهيكل، الأخبار والوثائق." />
     <meta name="description" content="حركة إيرس الوطنية - حركة شبابية وطنية مستقلة، نهضة فكرية رافدية نحو عراق حر ومزدهر.">
 
     <!-- PWA & Home Screen App Name ("إيرس" / "Iris") -->
@@ -12,7 +13,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="إيرس">
     <meta name="theme-color" content="#7C3AED">
-    <link id="dynamic-pwa-manifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D8%A5%D9%8A%D8%B1%D8%B3%22%2C%22short_name%22%3A%22%D8%A5%D9%8A%D8%B1%D8%B3%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230A0617%22%2C%22theme_color%22%3A%22%237C3AED%22%7D">
+    <link id="dynamic-pwa-manifest" rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="512x512" href="./iris-icon-512.png">
+    <link rel="apple-touch-icon" href="./iris-icon-512.png">
 
     <!-- Google Fonts: Cairo, Tajawal & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -155,6 +158,27 @@
 
         .sandana-collapse-inner {
             overflow: hidden;
+        }
+
+        .iris-hero-sun-stage{position:relative;isolation:isolate;display:grid;place-items:center;width:clamp(13rem,24vw,17rem);aspect-ratio:1}
+        .iris-hero-orbit{position:absolute;inset:2%;border:1px solid rgba(192,132,252,.3);border-radius:50%;box-shadow:0 0 24px rgba(168,85,247,.18),inset 0 0 18px rgba(168,85,247,.1);z-index:0;animation:irisSunOrbit 30s linear infinite}
+        .iris-celestial{position:absolute;display:block;border-radius:50%;pointer-events:none}
+        .iris-celestial-sun{width:25px;height:25px;top:-12px;left:calc(50% - 12px);background:radial-gradient(circle at 35% 35%,#fff8bd 0 12%,#ffe66d 35%,#f5a900 78%);box-shadow:0 0 9px 4px rgba(255,210,55,.7),0 0 25px 9px rgba(255,184,0,.38)}
+        .iris-celestial-moon{width:23px;height:23px;bottom:4px;right:12%;background:radial-gradient(circle at 35% 35%,#fff 0 10%,#e7dcff 45%,#a78bfa 100%);box-shadow:0 0 9px 4px rgba(221,206,255,.72),0 0 24px 8px rgba(167,139,250,.35);overflow:hidden}
+        .iris-celestial-moon:after{content:"";position:absolute;width:20px;height:20px;top:-4px;left:8px;border-radius:50%;background:#170a2c;box-shadow:-2px 0 5px rgba(221,206,255,.3)}
+        .iris-hero-halo{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(126,34,206,.28),rgba(88,28,135,.1) 58%,transparent 72%);filter:blur(7px);z-index:0}
+        .iris-hero-emblem{position:relative;z-index:2;filter:drop-shadow(0 0 12px rgba(168,85,247,.34))}
+        @media(prefers-reduced-motion:reduce){.iris-hero-orbit{animation:none}}
+
+        /* Slowly rotating sun rays behind the fixed IRIS sun emblem */
+        @keyframes irisSunOrbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .iris-sun-rays {
+            transform-box: view-box;
+            transform-origin: 100px 100px;
+            animation: none !important;
         }
 
         /* Sun Emblem Draw-Once Animation */
@@ -311,13 +335,6 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
                         </svg>
                     </button>
-
-                    <button id="header-notif-btn" type="button" onclick="openNotificationsDrawer()" aria-label="الإشعارات" title="الإشعارات" class="relative w-11 h-11 rounded-2xl theme-surface hover:border-purple-400 flex items-center justify-center text-purple-700 dark:text-purple-200 transition-all active:scale-95">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
-                        </svg>
-                        <span id="header-notif-badge" class="hidden -top-1 -left-1 min-w-[20px] h-5 px-1 rounded-full bg-rose-600 text-white text-[10px] font-black items-center justify-center shadow">0</span>
-                    </button>
                 </div>
             </div>
         </div>
@@ -339,7 +356,7 @@
         </div>
 
         <div class="pt-4 mt-4 border-t border-thm space-y-2.5">
-            <!-- iPhone Install ("إيرس") -->
+            <!-- Optional app installation instructions -->
             <button type="button" onclick="sidebarNavigate('iphone-install')" class="w-full p-3.5 rounded-2xl bg-gradient-to-l from-purple-700 via-purple-600 to-indigo-800 hover:brightness-110 text-white flex items-center justify-between shadow-md transition-all">
                 <div class="flex items-center gap-2.5">
                     <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
@@ -376,26 +393,13 @@
                 </span>
             </div>
 
-            <!-- Social Links -->
-            <div class="flex items-center justify-center gap-3.5 mb-7">
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-11 h-11 rounded-2xl theme-surface hover:border-purple-400 flex items-center justify-center text-sec hover:text-purple-600 transition-all hover:-translate-y-0.5">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                </a>
-                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-11 h-11 rounded-2xl theme-surface hover:border-purple-400 flex items-center justify-center text-sec hover:text-purple-600 transition-all hover:-translate-y-0.5">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
-                </a>
-                <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X Twitter" class="w-11 h-11 rounded-2xl theme-surface hover:border-purple-400 flex items-center justify-center text-sec hover:text-purple-600 transition-all hover:-translate-y-0.5">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                </a>
-                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-11 h-11 rounded-2xl theme-surface hover:border-purple-400 flex items-center justify-center text-sec hover:text-purple-600 transition-all hover:-translate-y-0.5">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-                </a>
-            </div>
+            <p class="text-xs text-mut mb-7">قنوات التواصل الرسمية ستُضاف هنا بعد اعتماد روابطها والتحقق منها.</p>
 
             <div class="w-full border-t border-thm pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mut">
                 <span class="font-bold text-purple-700 dark:text-purple-300">حركة إيرس الوطنية — Iris National Movement</span>
                 <span>© 2026</span>
             </div>
+            <div class="max-w-3xl text-center text-[11px] text-mut leading-relaxed mt-5">هذا الموقع واجهة تعريفية؛ لا تُعد النماذج أو البيانات المحلية طلبات مستلمة أو عضويات معتمدة. لا تُدخل معلومات شخصية حساسة.</div>
         </div>
     </footer>
 
@@ -425,47 +429,14 @@
         </div>
     </div>
 
-    <!-- Notifications Drawer -->
-    <div id="notifications-overlay" onclick="closeNotificationsDrawer()" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm"></div>
-    <aside id="notifications-drawer" class="fixed top-0 bottom-0 left-0 z-50 w-full max-w-md theme-surface border-r border-thm shadow-2xl -translate-x-full transition-transform duration-200 flex flex-col p-5 overflow-hidden">
-        <div class="flex items-center justify-between pb-4 border-b border-thm shrink-0">
-            <div>
-                <h2 id="notif-drawer-title" class="text-lg font-black text-purple-700 dark:text-purple-200">مركز الإشعارات</h2>
-                <p id="notif-drawer-sub" class="text-[11px] text-mut">إشعاراتك الخاصة معزولة لحسابك، وإشعار الحركة عام للجميع</p>
+    <!-- Members Directory Modal -->
+    <div id="members-directory-modal" onclick="if(event.target === this) closeMembersDirectory()" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/75 backdrop-blur-md p-2 sm:p-5">
+        <div class="w-full max-w-6xl max-h-[94vh] overflow-y-auto rounded-[2rem] border border-purple-400/30 shadow-2xl" style="background:radial-gradient(ellipse at 50% 0%,rgba(124,58,237,.24),transparent 55%),var(--bg-main)">
+            <div class="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 py-4 sm:px-8 border-b border-thm" style="background:var(--bg-header);backdrop-filter:blur(16px)">
+                <div><span class="text-[10px] font-black tracking-widest text-purple-500">IRIS • OUR PEOPLE</span><h2 class="text-xl sm:text-2xl font-black">تعرّف على أعضاء الحركة</h2><p class="text-xs text-sec mt-1">القيادة والمجلس الوطني والمديريات</p></div>
+                <button type="button" onclick="closeMembersDirectory()" aria-label="إغلاق" class="w-10 h-10 shrink-0 rounded-xl theme-surface-alt text-sec text-xl">×</button>
             </div>
-            <button type="button" onclick="closeNotificationsDrawer()" aria-label="إغلاق" class="w-9 h-9 rounded-xl theme-surface-alt flex items-center justify-center text-sec">✕</button>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl theme-surface-alt my-4 shrink-0">
-            <button id="notif-tab-personal" type="button" onclick="switchNotifTab('personal')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all btn-iris-royal">
-                إشعاراتك
-            </button>
-            <button id="notif-tab-movement" type="button" onclick="switchNotifTab('movement')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all text-sec">
-                إشعار الحركة
-            </button>
-        </div>
-
-        <div id="notifications-list-host" class="flex-1 overflow-y-auto space-y-3 pr-0.5"></div>
-    </aside>
-
-    <!-- Passcode Modal (News '203917' & Admin '54667688') -->
-    <div id="security-passcode-modal" onclick="if(event.target === this) closeSecurityPasscodeModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
-        <div class="theme-surface rounded-3xl max-w-md w-full p-6 shadow-2xl animate-view">
-            <div class="flex items-center justify-between border-b border-thm pb-3 mb-4">
-                <h3 id="sec-modal-title" class="text-lg font-extrabold text-purple-700 dark:text-purple-200">رمز الدخول</h3>
-                <button type="button" onclick="closeSecurityPasscodeModal()" class="text-sec">✕</button>
-            </div>
-            <p id="sec-modal-desc" class="text-xs sm:text-sm text-sec mb-4"></p>
-            <form onsubmit="verifySecurityPasscode(event)" class="space-y-4">
-                <div>
-                    <input id="sec-passcode-input" type="password" inputmode="numeric" required placeholder="أدخل رمز الدخول" class="w-full px-4 py-3 rounded-xl theme-input text-sm text-center tracking-widest font-mono">
-                    <p id="sec-passcode-error" class="hidden text-xs font-bold text-rose-600 dark:text-rose-400 mt-2"></p>
-                </div>
-                <div class="flex justify-end gap-2 pt-1">
-                    <button type="button" onclick="closeSecurityPasscodeModal()" class="px-4 py-2 rounded-xl theme-surface-alt text-xs font-bold">إلغاء</button>
-                    <button type="submit" id="sec-passcode-submit" class="btn-iris-royal px-5 py-2 rounded-xl text-xs font-bold">تحقق ومتابعة</button>
-                </div>
-            </form>
+            <div id="members-directory-content" class="p-4 sm:p-8"></div>
         </div>
     </div>
 
@@ -521,38 +492,10 @@
             { rank: 'منتسب التنمية المجتمعية', category: 'التبعية', directorate: 'مديرية التنمية المجتمعية' },
             { rank: 'مدير المتابعة والتنسيق', category: 'التبعية', directorate: 'مديرية المتابعة والتنسيق' },
             { rank: 'منتسب المتابعة والتنسيق', category: 'التبعية', directorate: 'مديرية المتابعة والتنسيق' },
-            { rank: 'عضو إدارة', category: 'التبعية', directorate: 'الإدارة العامة' },
             { rank: 'عضو معتمد', category: 'الأعضاء', directorate: 'العضوية العامة' }
         ];
 
         const COUNCIL_ROLES = STRUCTURE_RANKS_CATALOG.map(r => r.rank);
-
-        const ID_CARD_TIERS = [
-            {
-                id: 'national-council',
-                name: 'المجلس الوطني',
-                subtitle: 'بطاقة عضوية المجلس الوطني الرسمية',
-                cssClass: 'id-tier-council',
-                badgeText: 'المجلس الوطني',
-                accentHex: '#F3E8FF'
-            },
-            {
-                id: 'members',
-                name: 'الأعضاء',
-                subtitle: 'بطاقة العضو المعتمد في الحركة',
-                cssClass: 'id-tier-member',
-                badgeText: 'عضو معتمد',
-                accentHex: '#E9D5FF'
-            },
-            {
-                id: 'affiliation',
-                name: 'التبعية',
-                subtitle: 'بطاقة التبعية والمديريات التنظيمية',
-                cssClass: 'id-tier-affiliation',
-                badgeText: 'تبعية تنظيمية',
-                accentHex: '#DDD6FE'
-            }
-        ];
 
         const MESSAGE_TYPES = ['استفسار', 'مقترح', 'شكوى', 'انضمام', 'إعلامي'];
 
@@ -739,7 +682,7 @@
                 group: 'ثالثاً: العضوية والمشاركة المستقبلية',
                 items: [
                     { n: 11, q: 'كيف يمكنني الانضمام إلى حركة إيرس الوطنية؟', a: 'عبر الضغط على "انضم معنا" في القائمة الجانبية أو أسفل الصفحة الرئيسية وإكمال خطوات التسجيل.' },
-                    { n: 12, q: 'ماذا يحدث بعد إتمام خطوات الانضمام؟', a: 'يتم إرسال الطلب مباشرة إلى قسم طلبات الانضمام في الإدارة، ويتغير زر الانضمام إلى "ملفك الشخصي" وتصلك إشعارات حالة الطلب مباشرة.' },
+                    { n: 12, q: 'ماذا يحدث بعد إتمام خطوات الانضمام؟', a: 'يُحفظ الطلب في ملفك الشخصي على هذا الجهاز، ويمكنك متابعة حالته من صفحة ملفك الشخصي.' },
                     { n: 13, q: 'متى تظهر هوية الحركة وشارة عضو معتمد؟', a: 'عند قبول الطلب واعتماده تظهر في الملف الشخصي هوية الحركة الرسمية ويمكن قلبها لرؤية الوجه الخلفي.' },
                     { n: 14, q: 'هل يوجد دليل قانوني يوضح إطار عمل الحركة؟', a: 'نعم، توجد صفحة "الدليل القانوني" التي تضم 7 محاور مستندة إلى الدستور والقانون العراقي.' },
                     { n: 15, q: 'كيف يمكن تثبيت الموقع كتطبيق على الآيفون أو الأندرويد باسم "إيرس"؟', a: 'من أسفل القائمة الجانبية اختر "تثبيت التطبيق للآيفون" أو "تثبيت التطبيق للأندرويد" واتبع الخطوات البسيطة لإضافته إلى الشاشة الرئيسية باسم "إيرس".' }
@@ -787,22 +730,20 @@
                 navStructure: 'هيكلة الحركة',
                 navLegal: 'الدليل القانوني',
                 navProgram: 'البرنامج الوطني',
+                navHistory: 'تاريخ الحركة',
+                navArchive: 'الأرشيف والوثائق',
+                navPrivacy: 'الخصوصية والشفافية',
                 navFaq: 'الأسئلة الشائعة',
                 navDirectives: 'التوجيهات الفكرية',
                 navContact: 'تواصل معنا',
                 navJoin: 'انضم معنا',
                 navProfile: 'ملفك الشخصي',
-                navAdmin: 'الإدارة',
                 navIphone: 'تثبيت التطبيق للآيفون',
                 navAndroid: 'تثبيت التطبيق للأندرويد',
                 langToggle: 'EN',
                 mediaTitle: 'المركز الإعلامي والأخبار',
                 mediaSub: 'عرض بصري متغير ينقلك مباشرة إلى صفحة المركز الإعلامي المستقلة',
                 openMediaBtn: 'فتح المركز الإعلامي',
-                passcodeModalTitle: 'رمز الدخول لتحديث الأخبار',
-                passcodeModalDesc: 'أدخل رمز الدخول الخاص بالمسؤول لفتح إدارة وتحديث وحذف الأخبار.',
-                adminPasscodeTitle: 'رمز دخول الإدارة',
-                adminPasscodeDesc: 'أدخل رمز الدخول الخاص بالإدارة للوصول إلى لوحة الإدارة.',
                 prevBtn: 'السابق',
                 nextBtn: 'التالي',
                 footerMotto: 'لِتَبْقَى الحُرِّيَّةُ إِرْثاً لَا حُلْماً لِلْأَجْيَالِ',
@@ -814,12 +755,6 @@
                 sigStepsBtn: 'خطوات التوقيع',
                 founderSigBtn: 'توقيع المؤسس',
                 founderName: 'أمجد كريم محمود',
-                practiceTitle: 'لوحة التدريب على التوقيع اليدوي',
-                practiceSub: 'جرّب رسم الشروق والتوقيع الانسيابي بيدك مباشرة على اللوحة',
-                penTool: 'قلم أبيض',
-                eraserTool: 'ممحاة',
-                ghostGuideToggle: 'دليل خفيف',
-                clearPadBtn: 'مسح اللوحة',
                 notifPersonalTab: 'إشعاراتك',
                 notifMovementTab: 'إشعار الحركة'
             },
@@ -834,22 +769,20 @@
                 navStructure: 'Movement Structure',
                 navLegal: 'Legal Guide',
                 navProgram: 'National Program',
+                navHistory: 'Our History',
+                navArchive: 'Archive & Documents',
+                navPrivacy: 'Privacy & Transparency',
                 navFaq: 'FAQ',
                 navDirectives: 'Intellectual Directives',
                 navContact: 'Contact Us',
                 navJoin: 'Join Us',
                 navProfile: 'Your Profile',
-                navAdmin: 'Administration',
                 navIphone: 'Install App for iPhone',
                 navAndroid: 'Install App for Android',
                 langToggle: 'عربي',
                 mediaTitle: 'Media Center & News',
                 mediaSub: 'Dynamic visual feed linking directly to the dedicated Media Center page',
                 openMediaBtn: 'Open Media Center',
-                passcodeModalTitle: 'Update News Passcode',
-                passcodeModalDesc: 'Enter the admin passcode to unlock Update & Delete News.',
-                adminPasscodeTitle: 'Administration Passcode',
-                adminPasscodeDesc: 'Enter the administration passcode to open the Admin Dashboard.',
                 prevBtn: 'Previous',
                 nextBtn: 'Next',
                 footerMotto: 'May Freedom Remain a Legacy, Not Merely a Dream for Generations',
@@ -861,12 +794,6 @@
                 sigStepsBtn: 'Signature Steps',
                 founderSigBtn: "Founder's Signature",
                 founderName: 'Amjad Kareem Mahmood',
-                practiceTitle: 'Live Hand-Signature Practice Pad',
-                practiceSub: 'Practice drawing the rising sun and sweeping signature directly on the canvas',
-                penTool: 'White Pen',
-                eraserTool: 'Eraser',
-                ghostGuideToggle: 'Faint Guide',
-                clearPadBtn: 'Clear Pad',
                 notifPersonalTab: 'Your Notifications',
                 notifMovementTab: 'Movement Notifications'
             }
@@ -939,7 +866,9 @@
 
             return `
             <svg data-sun-seed="${seed}" class="${className} select-none" viewBox="0 0 200 200" fill="none" aria-label="Sun Emblem">
-                ${rays.join('')}
+                <g class="iris-sun-rays">
+                    ${rays.join('')}
+                </g>
                 <circle class="${outerRingCls}" ${outerRingStyle} cx="100" cy="100" r="32" stroke="currentColor" stroke-width="${strokeWidth + 0.8}" stroke-linecap="round"/>
                 <circle class="${innerRingCls}" ${innerRingStyle} cx="100" cy="100" r="22" stroke="currentColor" stroke-width="${strokeWidth * 0.85}" stroke-linecap="round"/>
             </svg>
@@ -1007,41 +936,15 @@
 
         /**
          * =====================================================================
-         * 3. Live Join Request Store + Cross-Device Cloud Sync Engine
+         * 3. Local Join Request Store
          * =====================================================================
          */
-        const ADMIN_NEWS_PASSCODE = '203917';
-        const ADMIN_DASHBOARD_PASSCODE = '54667688';
-
-        const STORAGE_USERS_KEY = 'iris_live_v2_users';
-        const STORAGE_SESSION_UID_KEY = 'iris_live_v2_session_uid';
-        const STORAGE_LAST_UID_KEY = 'iris_live_v2_last_uid';
         const STORAGE_STRUCTURE_KEY = 'iris_live_v2_structure';
-        const STORAGE_NOTIFS_KEY = 'iris_live_v2_movement_notifs';
-        const STORAGE_MESSAGES_KEY = 'iris_live_v2_contact_messages';
         const STORAGE_MEDIA_KEY = 'iris_live_v2_media';
         const STORAGE_MEDIA_CLEARED_KEY = 'iris_live_v2_media_cleared';
-        const STORAGE_FIREBASE_CFG_KEY = 'iris_live_v2_firebase_config';
 
         let autoSlideTimer = null;
-        let padCanvas = null;
-        let padCtx = null;
-        let padDrawing = false;
-        let padLastPt = null;
         let renderRafId = null;
-        let cloudSyncTimer = null;
-        let isApplyingRemotePayload = false;
-
-        const cloudState = {
-            enabled: false,
-            connected: false,
-            mode: 'local', // 'rtdb' | 'firestore' | 'local'
-            lastSyncAt: '',
-            errorMsg: '',
-            rtdbRef: null,
-            fsDocRef: null
-        };
-
         function safeReadJson(key, fallback) {
             try {
                 const raw = localStorage.getItem(key);
@@ -1056,53 +959,6 @@
                 localStorage.setItem(key, JSON.stringify(value));
             } catch (err) {
                 // Graceful fallback for restricted storage contexts
-            }
-        }
-
-        function getOrCreateCurrentUserId() {
-            let uid = null;
-            try {
-                uid = sessionStorage.getItem(STORAGE_SESSION_UID_KEY);
-                if (!uid) {
-                    const lastActive = localStorage.getItem(STORAGE_LAST_UID_KEY);
-                    uid = lastActive || ('usr-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7));
-                    sessionStorage.setItem(STORAGE_SESSION_UID_KEY, uid);
-                }
-                localStorage.setItem(STORAGE_LAST_UID_KEY, uid);
-            } catch (err) {
-                uid = 'usr-guest-session';
-            }
-            return uid;
-        }
-
-        function switchToNewUserAccount() {
-            const freshUid = 'usr-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
-            try {
-                sessionStorage.setItem(STORAGE_SESSION_UID_KEY, freshUid);
-                localStorage.setItem(STORAGE_LAST_UID_KEY, freshUid);
-            } catch (err) {}
-            state.currentUserId = freshUid;
-            const rec = getCurrentUserRecord();
-            state.application = rec.application || null;
-            state.joinDraft = createFreshJoinDraft();
-            state.joinStep = 1;
-            state.idFlipped = false;
-            renderSidebarLinks();
-            updateNotificationBadge();
-            syncAllSharedDataToCloud();
-            showToast('تم فتح حساب مستخدم جديد ومستقل.');
-            scheduleRender();
-        }
-
-        function loadUsersStore() {
-            const store = safeReadJson(STORAGE_USERS_KEY, {});
-            return store && typeof store === 'object' ? store : {};
-        }
-
-        function saveUsersStore(store) {
-            safeWriteJson(STORAGE_USERS_KEY, store);
-            if (!isApplyingRemotePayload) {
-                syncAllSharedDataToCloud();
             }
         }
 
@@ -1124,9 +980,6 @@
 
         function saveStructureData() {
             safeWriteJson(STORAGE_STRUCTURE_KEY, state.structure);
-            if (!isApplyingRemotePayload) {
-                syncAllSharedDataToCloud();
-            }
         }
 
         function getStructureMemberById(id) {
@@ -1146,27 +999,6 @@
             ];
         }
 
-        function loadMovementNotifications() {
-            const list = safeReadJson(STORAGE_NOTIFS_KEY, []);
-            if (Array.isArray(list) && list.length > 0) return list;
-            const initial = [
-                {
-                    id: 'mn-welcome-1',
-                    role: 'المؤسس - رئيس المجلس الوطني',
-                    title: 'مرحباً بكم في حركة إيرس الوطنية',
-                    message: 'نهضة فكرية رافدية نحو عراق حر ومزدهر؛ لِتَبْقَى الحُرِّيَّةُ إِرْثاً لَا حُلْماً لِلْأَجْيَالِ.',
-                    createdAt: '2026/10/03'
-                }
-            ];
-            safeWriteJson(STORAGE_NOTIFS_KEY, initial);
-            return initial;
-        }
-
-        function loadContactMessages() {
-            const msgs = safeReadJson(STORAGE_MESSAGES_KEY, []);
-            return Array.isArray(msgs) ? msgs : [];
-        }
-
         function loadSavedMedia() {
             if (localStorage.getItem(STORAGE_MEDIA_CLEARED_KEY) === 'true') {
                 const rawCleared = safeReadJson(STORAGE_MEDIA_KEY, null);
@@ -1177,38 +1009,9 @@
             return [...DEFAULT_MEDIA];
         }
 
-        function createFreshJoinDraft() {
-            return {
-                fullName: '',
-                birthYear: '2000',
-                birthMonth: '01',
-                birthDay: '01',
-                governorate: 'بغداد',
-                area: '',
-                landmark: '',
-                phone: '',
-                directorate: EIGHT_DIRECTORATES[0],
-                specialty: '',
-                reason: '',
-                email: '',
-                password: '',
-                verifyCode: '',
-                generatedCode: '',
-                verificationSentToNotif: false,
-                avatarDataUrl: ''
-            };
-        }
-
-        const initialUid = getOrCreateCurrentUserId();
-        const initialUserRec = (function() {
-            const store = loadUsersStore();
-            return store[initialUid] || null;
-        })();
-
         const state = {
             lang: localStorage.getItem('iris_v7_lang') === 'en' ? 'en' : 'ar',
             theme: localStorage.getItem('iris_v7_theme') === 'light' ? 'light' : 'dark',
-            currentUserId: initialUid,
             route: 'home',
             homeSunSeed: 1,
             homeSigSeed: 1,
@@ -1218,29 +1021,10 @@
             homeDrawer: null,
             sigPanel: null,
             sigAnimSeed: 1,
-            padTool: 'pen',
-            padGhostGuide: true,
             openAccordions: { 'ios-1': true, 'and-1': true },
             structure: loadStructureData(),
             selectedStructureEditId: 'founder',
-            mediaList: loadSavedMedia(),
-            movementNotifications: loadMovementNotifications(),
-            contactMessages: loadContactMessages(),
-            notifTab: 'personal',
-            pendingPasscodeAction: null,
-            adminUnlocked: false,
-            adminNewsUnlocked: false,
-            adminTab: 'requests',
-            selectedAdminReqId: null,
-            adminIdTierId: ID_CARD_TIERS[1].id,
-            adminCustomRankInput: '',
-            adminFailureReasonInput: '',
-            adminCustomIdBackNote: 'هوية عضوية رسمية صادرة عن حركة إيرس الوطنية — تُصان وتُبرز عند الطلب الرسمي.',
-            adminBroadcastRole: COUNCIL_ROLES[0],
-            idFlipped: false,
-            joinStep: 1,
-            joinDraft: createFreshJoinDraft(),
-            application: initialUserRec ? initialUserRec.application : null
+            mediaList: loadSavedMedia()
         };
 
         /**
@@ -1252,105 +1036,6 @@
                 renderRafId = null;
                 renderPage();
             });
-        }
-
-        function getCurrentUserRecord() {
-            const store = loadUsersStore();
-            const uid = state.currentUserId;
-            if (!store[uid]) {
-                store[uid] = {
-                    userId: uid,
-                    application: null,
-                    personalNotifications: [
-                        {
-                            id: 'pn-init-' + uid,
-                            title: 'مرحباً بك في إشعاراتك الخاصة',
-                            message: 'هذا القسم خاص بحسابك فقط ولا يظهر لغيرك، وستصلك هنا رموز التحقق وحالة طلب الانضمام والردود الرسمية.',
-                            createdAt: new Date().toISOString().slice(0, 10).replace(/-/g, '/'),
-                            read: false
-                        }
-                    ],
-                    readMovementIds: []
-                };
-                saveUsersStore(store);
-            }
-            return store[uid];
-        }
-
-        function mutateCurrentUserRecord(updaterFn) {
-            const store = loadUsersStore();
-            const uid = state.currentUserId;
-            const current = store[uid] || {
-                userId: uid,
-                application: null,
-                personalNotifications: [],
-                readMovementIds: []
-            };
-            const updated = updaterFn(current) || current;
-            store[uid] = updated;
-            saveUsersStore(store);
-            return updated;
-        }
-
-        function pushPersonalNotification(targetUserId, title, message) {
-            if (!targetUserId) return;
-            const store = loadUsersStore();
-            const rec = store[targetUserId] || {
-                userId: targetUserId,
-                application: null,
-                personalNotifications: [],
-                readMovementIds: []
-            };
-            rec.personalNotifications = Array.isArray(rec.personalNotifications) ? rec.personalNotifications : [];
-            rec.personalNotifications.unshift({
-                id: 'pn-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-                title,
-                message,
-                createdAt: new Date().toISOString().slice(0, 10).replace(/-/g, '/'),
-                read: false
-            });
-            store[targetUserId] = rec;
-            saveUsersStore(store);
-            if (targetUserId === state.currentUserId) {
-                updateNotificationBadge();
-            }
-        }
-
-        function getAllApplicationsList() {
-            const store = loadUsersStore();
-            const list = [];
-            for (const uid of Object.keys(store)) {
-                const rec = store[uid];
-                if (rec && rec.application) {
-                    list.push({
-                        ...rec.application,
-                        userId: rec.userId || uid
-                    });
-                }
-            }
-            return list;
-        }
-
-        function getUnreadNotificationsCount() {
-            const rec = getCurrentUserRecord();
-            const personalUnread = (rec.personalNotifications || []).filter(n => !n.read).length;
-            const readIds = new Set(rec.readMovementIds || []);
-            const movementUnread = (state.movementNotifications || []).filter(n => !readIds.has(n.id)).length;
-            return personalUnread + movementUnread;
-        }
-
-        function updateNotificationBadge() {
-            const badge = document.getElementById('header-notif-badge');
-            if (!badge) return;
-            const count = getUnreadNotificationsCount();
-            if (count > 0) {
-                badge.textContent = count > 99 ? '99+' : String(count);
-                badge.classList.remove('hidden');
-                badge.classList.add('flex');
-            } else {
-                badge.classList.add('hidden');
-                badge.classList.remove('flex');
-            }
         }
 
         /**
@@ -1371,7 +1056,8 @@
                     start_url: '.',
                     display: 'standalone',
                     background_color: state.theme === 'dark' ? '#0A0617' : '#FAF8FF',
-                    theme_color: '#8B5CF6'
+                    theme_color: '#8B5CF6',
+                    icons: [{ src: './iris-icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
                 };
                 manifestLink.setAttribute('href', 'data:application/manifest+json;charset=UTF-8,' + encodeURIComponent(JSON.stringify(manifestObj)));
             }
@@ -1457,51 +1143,31 @@
             navigateTo(route);
         }
 
-        function sidebarOpenAdminAuth() {
-            closeSidebar();
-            if (state.adminUnlocked) {
-                navigateTo('admin');
-                return;
-            }
-            openAdminPasscodeModal();
-        }
-
-        function hasSubmittedJoinApplication() {
-            const rec = getCurrentUserRecord();
-            if (rec && rec.application) {
-                state.application = rec.application;
-                return true;
-            }
-            return Boolean(state.application);
-        }
-
         function renderSidebarLinks() {
             const nav = document.getElementById('sidebar-nav-links');
             if (!nav) return;
-            const isJoined = hasSubmittedJoinApplication();
-            const joinLabel = isJoined ? t('navProfile') : t('navJoin');
+            const joinLabel = t('navJoin');
 
             const links = [
                 { id: 'home', label: t('navHome') },
                 { id: 'about', label: t('navAbout') },
-                { id: 'discover', label: t('navDiscover') },
-                { id: 'media', label: t('navMedia') },
-                { id: 'structure', label: t('navStructure') },
-                { id: 'legal', label: t('navLegal') },
+                { id: 'history', label: t('navHistory') },
                 { id: 'program', label: t('navProgram') },
+                { id: 'structure', label: t('navStructure') },
+                { id: 'media', label: t('navMedia') },
+                { id: 'archive', label: t('navArchive') },
+                { id: 'legal', label: t('navLegal') },
+                { id: 'privacy', label: t('navPrivacy') },
                 { id: 'contact', label: t('navContact') },
-                { id: 'join', label: joinLabel, highlight: true },
-                { id: 'admin', label: t('navAdmin'), isAdmin: true }
+                { id: 'join', label: joinLabel, highlight: true }
             ];
 
             nav.innerHTML = links.map(item => {
                 const isActive = state.route === item.id;
-                const clickHandler = item.isAdmin
-                    ? 'sidebarOpenAdminAuth()'
-                    : `sidebarNavigate('${item.id}')`;
+                const clickHandler = `sidebarNavigate('${item.id}')`;
 
                 return `
-                <button type="button" onclick="${clickHandler}" class="w-full text-start px-4 py-3 rounded-2xl text-sm font-extrabold flex items-center justify-between transition-all ${isActive ? 'btn-iris-royal shadow-sm' : item.isAdmin ? 'bg-purple-900/20 dark:bg-purple-500/20 text-purple-800 dark:text-purple-200 border border-purple-500/40 hover:border-purple-400' : item.highlight ? 'theme-surface-alt text-purple-700 dark:text-purple-200 hover:border-purple-400' : 'hover:bg-purple-600/10'}">
+                <button type="button" onclick="${clickHandler}" class="w-full text-start px-4 py-3 rounded-2xl text-sm font-extrabold flex items-center justify-between transition-all ${isActive ? 'btn-iris-royal shadow-sm' : item.highlight ? 'theme-surface-alt text-purple-700 dark:text-purple-200 hover:border-purple-400' : 'hover:bg-purple-600/10'}">
                     <span>${item.label}</span>
                     <span class="text-xs opacity-75">${state.lang === 'ar' ? '←' : '→'}</span>
                 </button>
@@ -1511,7 +1177,6 @@
 
         function navigateTo(route) {
             state.route = route;
-            state.idFlipped = false;
             if (route === 'home') {
                 state.homeSunSeed += 1;
                 state.homeSigSeed += 1;
@@ -1533,15 +1198,12 @@
                 case 'home':
                     root.innerHTML = renderHomePage();
                     startMediaAutoSlide();
-                    if (state.sigPanel === 'practice') {
-                        setTimeout(initSignaturePracticeCanvas, 20);
-                    }
                     break;
                 case 'about':
                     root.innerHTML = renderAboutPage();
                     break;
                 case 'discover':
-                    root.innerHTML = renderDiscoverPage();
+                    root.innerHTML = renderAboutPage();
                     break;
                 case 'media':
                     root.innerHTML = renderMediaCenterPage();
@@ -1555,6 +1217,15 @@
                 case 'program':
                     root.innerHTML = renderNationalProgramPage();
                     break;
+                case 'history':
+                    root.innerHTML = renderHistoryPage();
+                    break;
+                case 'archive':
+                    root.innerHTML = renderArchivePage();
+                    break;
+                case 'privacy':
+                    root.innerHTML = renderPrivacyPage();
+                    break;
                 case 'iphone-install':
                     root.innerHTML = renderIphoneInstallPage();
                     break;
@@ -1565,21 +1236,11 @@
                     root.innerHTML = renderContactPage();
                     break;
                 case 'join':
-                    root.innerHTML = renderJoinPage();
-                    break;
-                case 'admin':
-                    if (!state.adminUnlocked) {
-                        state.route = 'home';
-                        root.innerHTML = renderHomePage();
-                        openAdminPasscodeModal();
-                    } else {
-                        root.innerHTML = renderAdminDashboardPage();
-                    }
+                    root.innerHTML = renderJoinInfoPage();
                     break;
                 default:
                     root.innerHTML = renderHomePage();
             }
-            updateNotificationBadge();
         }
 
         /**
@@ -1588,8 +1249,7 @@
          * =====================================================================
          */
         function renderHomePage() {
-            const isJoined = hasSubmittedJoinApplication();
-            const joinBtnText = isJoined ? t('navProfile') : t('navJoin');
+            const joinBtnText = t('navJoin');
             const slides = state.mediaList;
             const currentSlide = slides.length > 0 ? slides[state.slideIndex % slides.length] : null;
             const isDirOpen = state.homeDrawer === 'directives';
@@ -1599,12 +1259,19 @@
             <section class="hero-backdrop pt-8 pb-10">
                 <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-view">
                     <div class="flex flex-col items-center justify-center mb-6">
-                        ${buildSunStarMarkup({
-                            className: 'w-48 h-48 sm:w-60 sm:h-60 text-purple-800 dark:text-white',
-                            animateOnce: true,
-                            seed: state.homeSunSeed,
-                            strokeWidth: 3.1
-                        })}
+                        <div class="iris-hero-sun-stage">
+                            <span class="iris-hero-orbit" aria-hidden="true">
+                                <span class="iris-celestial iris-celestial-sun"></span>
+                                <span class="iris-celestial iris-celestial-moon"></span>
+                            </span>
+                            <span class="iris-hero-halo" aria-hidden="true"></span>
+                            ${buildSunStarMarkup({
+                                className: 'iris-hero-emblem w-48 h-48 sm:w-60 sm:h-60 text-purple-800 dark:text-white',
+                                animateOnce: true,
+                                seed: state.homeSunSeed,
+                                strokeWidth: 3.1
+                            })}
+                        </div>
                         <span class="mt-3 px-4 py-1.5 rounded-full theme-surface-alt text-xs sm:text-sm font-extrabold text-purple-700 dark:text-purple-200">
                             ${t('heroMotto')}
                         </span>
@@ -1621,7 +1288,7 @@
                         <button type="button" onclick="navigateTo('join')" class="btn-iris-royal px-7 py-3 rounded-2xl text-sm font-extrabold">
                             ${joinBtnText}
                         </button>
-                        <button type="button" onclick="navigateTo('discover')" class="px-6 py-3 rounded-2xl theme-surface hover:border-purple-400 text-sm font-bold text-sec">
+                        <button type="button" onclick="navigateTo('about')" class="px-6 py-3 rounded-2xl theme-surface hover:border-purple-400 text-sm font-bold text-sec">
                             ${t('navDiscover')}
                         </button>
                     </div>
@@ -1783,9 +1450,6 @@
                             <button type="button" onclick="triggerFounderSignature()" class="px-4 py-2.5 rounded-2xl ${state.sigPanel === 'founder' ? 'bg-white text-purple-950' : 'bg-white/15 hover:bg-white/25 text-white border border-white/30'} text-xs sm:text-sm font-extrabold transition-all">
                                 ${t('founderSigBtn')}
                             </button>
-                            <button type="button" onclick="toggleSignaturePanel('practice')" class="px-4 py-2.5 rounded-2xl ${state.sigPanel === 'practice' ? 'bg-white text-purple-950' : 'bg-white/15 hover:bg-white/25 text-white border border-white/30'} text-xs sm:text-sm font-extrabold transition-all">
-                                ${t('practiceTitle')}
-                            </button>
                         </div>
                     </div>
 
@@ -1815,27 +1479,6 @@
                             <button type="button" onclick="replaySignatureAnimation()" class="btn-iris-royal px-5 py-2.5 rounded-2xl text-xs font-extrabold">
                                 ${t('replaySigBtn')}
                             </button>
-                        </div>
-                    </div>
-                    ` : ''}
-
-                    ${state.sigPanel === 'practice' ? `
-                    <div class="p-6 sm:p-7 border-t border-thm space-y-4 animate-view">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div>
-                                <h3 class="text-base sm:text-lg font-black text-purple-700 dark:text-purple-200">${t('practiceTitle')}</h3>
-                                <p class="text-xs text-sec mt-0.5">${t('practiceSub')}</p>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <button type="button" onclick="setPadTool('pen')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${state.padTool === 'pen' ? 'btn-iris-royal' : 'theme-surface-alt text-sec'}">${t('penTool')}</button>
-                                <button type="button" onclick="setPadTool('eraser')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${state.padTool === 'eraser' ? 'btn-iris-royal' : 'theme-surface-alt text-sec'}">${t('eraserTool')}</button>
-                                <button id="ghost-toggle-btn" type="button" onclick="togglePracticeGhost()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${state.padGhostGuide ? 'bg-purple-600/20 text-purple-700 dark:text-purple-200 border border-purple-400/50' : 'theme-surface-alt text-mut'}">${t('ghostGuideToggle')}</button>
-                                <button type="button" onclick="clearPracticePad()" class="px-3.5 py-1.5 rounded-xl theme-surface-alt text-xs font-extrabold text-rose-600 dark:text-rose-300">${t('clearPadBtn')}</button>
-                            </div>
-                        </div>
-
-                        <div class="rounded-2xl overflow-hidden border border-purple-400/40 bg-[#1B0D3E]">
-                            <canvas id="sig-practice-canvas" class="w-full block touch-none"></canvas>
                         </div>
                     </div>
                     ` : ''}
@@ -1917,9 +1560,6 @@
         function toggleSignaturePanel(panelName) {
             state.sigPanel = state.sigPanel === panelName ? null : panelName;
             scheduleRender();
-            if (state.sigPanel === 'practice') {
-                setTimeout(initSignaturePracticeCanvas, 35);
-            }
         }
 
         function triggerFounderSignature() {
@@ -1929,112 +1569,6 @@
                 replaySignatureAnimation();
                 showToast(t('founderSigBtn') + ': ' + (state.structure.founder.name || t('founderName')));
             }, 30);
-        }
-
-        function initSignaturePracticeCanvas() {
-            padCanvas = document.getElementById('sig-practice-canvas');
-            if (!padCanvas) return;
-            const rect = padCanvas.getBoundingClientRect();
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            const width = Math.max(260, Math.floor(rect.width || 600));
-            const height = 210;
-
-            padCanvas.width = width * dpr;
-            padCanvas.height = height * dpr;
-            padCanvas.style.height = height + 'px';
-
-            padCtx = padCanvas.getContext('2d');
-            padCtx.scale(dpr, dpr);
-            padCtx.lineCap = 'round';
-            padCtx.lineJoin = 'round';
-
-            drawPracticeGhostGuide();
-
-            padCanvas.onpointerdown = function(e) {
-                padDrawing = true;
-                padLastPt = getCanvasPoint(e);
-            };
-            padCanvas.onpointermove = function(e) {
-                if (!padDrawing || !padLastPt) return;
-                const pt = getCanvasPoint(e);
-                padCtx.save();
-                if (state.padTool === 'eraser') {
-                    padCtx.globalCompositeOperation = 'destination-out';
-                    padCtx.lineWidth = 22;
-                    padCtx.strokeStyle = 'rgba(0,0,0,1)';
-                } else {
-                    padCtx.globalCompositeOperation = 'source-over';
-                    padCtx.lineWidth = 3.6;
-                    padCtx.strokeStyle = '#FFFFFF';
-                }
-                padCtx.beginPath();
-                padCtx.moveTo(padLastPt.x, padLastPt.y);
-                padCtx.lineTo(pt.x, pt.y);
-                padCtx.stroke();
-                padCtx.restore();
-                padLastPt = pt;
-            };
-            window.onpointerup = stopPadDrawing;
-            window.onpointercancel = stopPadDrawing;
-        }
-
-        function stopPadDrawing() {
-            padDrawing = false;
-            padLastPt = null;
-        }
-
-        function getCanvasPoint(e) {
-            const rect = padCanvas.getBoundingClientRect();
-            return {
-                x: e.clientX - rect.left,
-                y: e.clientY - rect.top
-            };
-        }
-
-        function drawPracticeGhostGuide() {
-            if (!padCanvas || !padCtx) return;
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            const w = padCanvas.width / dpr;
-            const h = padCanvas.height / dpr;
-            padCtx.clearRect(0, 0, w, h);
-
-            if (!state.padGhostGuide) return;
-
-            padCtx.save();
-            const scaleX = w / 900;
-            const scaleY = h / 320;
-            padCtx.scale(scaleX, scaleY);
-            padCtx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
-            padCtx.lineWidth = 3;
-            padCtx.setLineDash([7, 7]);
-            padCtx.beginPath();
-            padCtx.arc(410, 152, 48, Math.PI, 0, false);
-            padCtx.moveTo(198, 198);
-            padCtx.bezierCurveTo(260, 210, 520, 185, 795, 148);
-            padCtx.stroke();
-            padCtx.restore();
-        }
-
-        function clearPracticePad() {
-            if (!padCanvas || !padCtx) return;
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            padCtx.clearRect(0, 0, padCanvas.width / dpr, padCanvas.height / dpr);
-            drawPracticeGhostGuide();
-        }
-
-        function togglePracticeGhost() {
-            state.padGhostGuide = !state.padGhostGuide;
-            drawPracticeGhostGuide();
-            const btn = document.getElementById('ghost-toggle-btn');
-            if (btn) {
-                btn.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold ${state.padGhostGuide ? 'bg-purple-600/20 text-purple-700 dark:text-purple-200 border border-purple-400/50' : 'theme-surface-alt text-mut'}`;
-            }
-        }
-
-        function setPadTool(tool) {
-            state.padTool = tool;
-            scheduleRender();
-            setTimeout(initSignaturePracticeCanvas, 25);
         }
 
         /**
@@ -2247,7 +1781,14 @@
                 <div class="text-center max-w-2xl mx-auto">
                     <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">القيادة والمجلس الوطني والمديريات الثمانية</span>
                     <h1 class="text-3xl sm:text-4xl font-black mt-1">هيكلة الحركة</h1>
-                    <p class="text-xs sm:text-sm text-sec mt-2">اضغط على أي شخصية لعرض البطاقة التعريفية المربعة (النبذة والمهام)</p>
+                    <p class="text-xs sm:text-sm text-sec mt-2">اضغط على أي شخصية لعرض البطاقة التعريفية والمهام</p>
+                    <button type="button" onclick="openMembersDirectory()" class="mt-6 inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl btn-iris-royal shadow-lg hover:-translate-y-0.5 transition-all">
+                        <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center" aria-hidden="true">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span class="text-start"><strong class="block text-sm sm:text-base">تعرّف على الأعضاء</strong><small class="block text-[10px] sm:text-xs opacity-80 font-semibold">الصور والتعريفات والمسؤوليات</small></span>
+                        <span class="text-lg" aria-hidden="true">←</span>
+                    </button>
                 </div>
 
                 <!-- Founder -->
@@ -2288,6 +1829,50 @@
                 </div>
             </section>
             `;
+        }
+
+        function openMembersDirectory() {
+            const people = getAllStructureMembersFlat();
+            const content = document.getElementById('members-directory-content');
+            if (!content) return;
+            const groups = [
+                { title: 'قيادة الحركة', people: [state.structure.founder] },
+                { title: 'القيادة التنفيذية', people: state.structure.leaders },
+                { title: 'المجلس الوطني والمديريات', people: state.structure.council }
+            ];
+            content.innerHTML = `
+                <div class="rounded-3xl p-5 sm:p-7 mb-7 text-center border border-purple-400/20" style="background:linear-gradient(120deg,rgba(76,29,149,.24),rgba(30,20,54,.18))">
+                    <p class="text-sm sm:text-base text-sec leading-loose">تعرّف على الشخصيات والمسؤوليات التنظيمية في حركة إيرس الوطنية. اختر بطاقة أي عضو لقراءة نبذته ومهامه.</p>
+                    <div class="mt-4 flex flex-wrap justify-center gap-2"><span class="px-3 py-1.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-bold">${people.length} موقعاً تنظيمياً</span><span class="px-3 py-1.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-bold">ملفات تعريفية</span></div>
+                </div>
+                ${groups.map(group => `
+                    <section class="mb-8 last:mb-0">
+                        <div class="flex items-center gap-3 mb-4"><span class="w-1.5 h-6 rounded-full bg-purple-500"></span><h3 class="text-lg font-black">${group.title}</h3><span class="text-[10px] text-mut">${group.people.length}</span></div>
+                        <div class="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                            ${group.people.map(person => `
+                                <button type="button" onclick="closeMembersDirectory();openLeaderModal('${escapeAttr(person.id)}')" class="group overflow-hidden rounded-2xl text-start border border-purple-400/20 theme-surface hover:border-purple-400/70 hover:-translate-y-1 transition-all shadow-lg">
+                                    <div class="relative h-40 sm:h-48 overflow-hidden" style="background:linear-gradient(160deg,#100821,#29134d 58%,#6d28d9)">
+                                        ${person.photoDataUrl ? `<img src="${person.photoDataUrl}" alt="${escapeAttr(person.name || person.role)}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">` : `<div class="w-full h-full flex flex-col items-center justify-center text-purple-200/80"><svg class="w-14 h-14 mb-2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 3.134-7 7v1h14v-1c0-3.866-3.134-7-7-7z"/></svg><span class="text-[10px] font-semibold">الصورة غير متوفرة</span></div>`}
+                                        <span class="absolute top-3 right-3 text-[9px] font-black px-2.5 py-1 rounded-full bg-black/45 text-white border border-white/15">IRIS</span>
+                                    </div>
+                                    <div class="p-4"><h4 class="font-black text-sm leading-relaxed">${escapeAttr(!person.name || person.name === '-' ? 'لم يُعلن الاسم بعد' : person.name)}</h4><p class="text-xs text-purple-700 dark:text-purple-200 font-bold mt-1 leading-relaxed">${escapeAttr(person.role || '')}</p><p class="text-[10px] text-sec mt-3 line-clamp-2">${escapeAttr(person.bio && person.bio !== 'لم تُنشر نبذة' ? person.bio : 'يمكن إضافة نبذة تعريفية لهذا العضو.')}</p><span class="inline-flex items-center gap-1 mt-3 text-[10px] font-black text-purple-600 dark:text-purple-300">عرض الملف <span>←</span></span></div>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </section>
+                `).join('')}
+                <p class="text-[10px] text-mut text-center border-t border-thm pt-5 mt-7">تُعرض الصور والبيانات المنشورة فقط؛ الخانات التي لا تتوفر لها صورة أو نبذة تظهر بوضوح على أنها غير متاحة.</p>
+            `;
+            const modal = document.getElementById('members-directory-modal');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMembersDirectory() {
+            const modal = document.getElementById('members-directory-modal');
+            if (!modal) return;
+            modal.classList.add('hidden'); modal.classList.remove('flex');
+            document.body.style.overflow = '';
         }
 
         function openLeaderModal(id) {
@@ -2446,6 +2031,71 @@
 
         /**
          * =====================================================================
+         * Additional public pages: history, archive, privacy
+         * =====================================================================
+         */
+        function renderHistoryPage() {
+            return `
+            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-7 animate-view">
+                <header class="theme-surface rounded-3xl p-7 sm:p-10 text-center">
+                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">IRIS • ${state.lang === 'en' ? 'TIMELINE' : 'المسار الزمني'}</span>
+                    <h1 class="text-3xl sm:text-4xl font-black mt-2">${state.lang === 'en' ? 'Our History' : 'تاريخ الحركة'}</h1>
+                    <p class="text-sm text-sec mt-3 max-w-2xl mx-auto leading-loose">${state.lang === 'en' ? 'A transparent record of the movement’s milestones. Only verified and approved events should be published here.' : 'سجل زمني واضح لمحطات الحركة. تُضاف هنا الوقائع المؤكدة والمعتمدة فقط.'}</p>
+                </header>
+                <div class="relative space-y-4">
+                    <article class="theme-surface rounded-3xl p-6 sm:p-8 flex gap-4">
+                        <div class="w-12 h-12 shrink-0 rounded-2xl bg-purple-600/15 text-purple-700 dark:text-purple-200 flex items-center justify-center font-black">01</div>
+                        <div class="min-w-0">
+                            <span class="text-xs font-bold text-purple-700 dark:text-purple-300">3 تشرين الأول 2026</span>
+                            <h2 class="text-lg font-black mt-1">${state.lang === 'en' ? 'Founding' : 'تأسيس حركة إيرس الوطنية'}</h2>
+                            <p class="text-sm text-sec mt-2 leading-relaxed">${state.lang === 'en' ? 'The founding date stated in the movement’s current introductory material.' : 'تاريخ التأسيس الوارد في المادة التعريفية الحالية للحركة.'}</p>
+                        </div>
+                    </article>
+                    <div class="theme-surface-alt border border-dashed border-purple-400/50 rounded-3xl p-6 text-center">
+                        <p class="text-sm font-bold">${state.lang === 'en' ? 'Further milestones will be added after verification and approval.' : 'تُضاف المحطات اللاحقة بعد التحقق منها واعتمادها رسمياً.'}</p>
+                        <p class="text-xs text-mut mt-2">${state.lang === 'en' ? 'No events or dates are fabricated.' : 'لن تُدرج أحداث أو تواريخ غير موثقة.'}</p>
+                    </div>
+                </div>
+            </section>`;
+        }
+
+        function renderArchivePage() {
+            return `
+            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-7 animate-view">
+                <header class="theme-surface rounded-3xl p-7 sm:p-10">
+                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">IRIS • DOCUMENT LIBRARY</span>
+                    <h1 class="text-3xl sm:text-4xl font-black mt-2">${state.lang === 'en' ? 'Archive & Documents' : 'الأرشيف والوثائق'}</h1>
+                    <p class="text-sm text-sec mt-3 leading-loose">${state.lang === 'en' ? 'Official statements, approved publications and downloadable documents, with publication dates and version details.' : 'البيانات والمنشورات المعتمدة والوثائق القابلة للتنزيل، مع تاريخ النشر وبيانات الإصدار.'}</p>
+                </header>
+                <div class="theme-surface rounded-3xl p-8 text-center space-y-3">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-purple-600/15 text-purple-700 dark:text-purple-200 flex items-center justify-center text-2xl">▤</div>
+                    <h2 class="text-lg font-black">${state.lang === 'en' ? 'The archive is being prepared' : 'يجري إعداد الأرشيف'}</h2>
+                    <p class="text-sm text-sec max-w-xl mx-auto leading-relaxed">${state.lang === 'en' ? 'No files are presented as official until they are reviewed and approved for publication.' : 'لن تُعرض أي ملفات على أنها وثائق رسمية قبل مراجعتها واعتماد نشرها.'}</p>
+                </div>
+            </section>`;
+        }
+
+        function renderPrivacyPage() {
+            return `
+            <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-5 animate-view">
+                <header class="theme-surface rounded-3xl p-7 sm:p-10">
+                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">IRIS • DATA & TRUST</span>
+                    <h1 class="text-3xl sm:text-4xl font-black mt-2">${state.lang === 'en' ? 'Privacy & Transparency' : 'الخصوصية والشفافية'}</h1>
+                    <p class="text-sm text-sec mt-3 leading-loose">${state.lang === 'en' ? 'A clear explanation of what this prototype does and does not do.' : 'توضيح صريح لطريقة عمل النسخة الحالية وحدودها.'}</p>
+                </header>
+                <article class="theme-surface rounded-3xl p-6 sm:p-8 space-y-4">
+                    <h2 class="text-lg font-black">${state.lang === 'en' ? 'Current website status' : 'حالة الموقع الحالية'}</h2>
+                    <p class="text-sm text-sec leading-loose">${state.lang === 'en' ? 'This version is a front-end prototype. It does not have a connected secure server or an operational membership management system. Some preferences may be stored in this browser only.' : 'هذه النسخة واجهة أمامية تجريبية، ولا ترتبط حالياً بخادم آمن أو نظام فعلي لإدارة العضويات. قد تُحفظ بعض التفضيلات داخل هذا المتصفح فقط.'}</p>
+                    <h2 class="text-lg font-black">${state.lang === 'en' ? 'Personal information' : 'المعلومات الشخصية'}</h2>
+                    <p class="text-sm text-sec leading-loose">${state.lang === 'en' ? 'Do not enter passwords, identity numbers, precise home addresses, private documents or sensitive information into this prototype. Browser-local storage is not a substitute for secure data handling.' : 'لا تُدخل كلمات مرور أو أرقام مستمسكات أو عناوين سكن دقيقة أو وثائق خاصة أو معلومات حساسة في هذه النسخة. التخزين المحلي في المتصفح ليس بديلاً عن الحماية الآمنة للبيانات.'}</p>
+                    <h2 class="text-lg font-black">${state.lang === 'en' ? 'Before enabling applications' : 'قبل تفعيل طلبات الانضمام'}</h2>
+                    <p class="text-sm text-sec leading-loose">${state.lang === 'en' ? 'A secure server, access controls, retention policy, deletion process and verified contact channel must be configured first.' : 'يجب أولاً إعداد خادم آمن وصلاحيات وصول وسياسة للاحتفاظ بالبيانات وآلية للحذف وقناة تواصل معتمدة.'}</p>
+                </article>
+            </section>`;
+        }
+
+        /**
+         * =====================================================================
          * 8. iPhone & Android Install Pages
          * =====================================================================
          */
@@ -2548,2085 +2198,39 @@
          * 9. Official ID Card Renderer (3 Tiers + 3D Click Flip to Back)
          * =====================================================================
          */
-        function renderOfficialIdCardFlippable(memberObj, options = {}) {
-            const {
-                tierId = 'members',
-                customRank = '',
-                customBarcode = '',
-                customBackNote = '',
-                flipped = false,
-                toggleFnName = 'toggleIdCardFlip()'
-            } = options;
-
-            const tier = ID_CARD_TIERS.find(tItem => tItem.id === tierId) || ID_CARD_TIERS[1];
-            const isApproved = memberObj.status === 'approved' || Boolean(customRank);
-            const displayRank = customRank
-                ? customRank
-                : (memberObj.assignedRank || (isApproved ? 'عضو معتمد' : 'طلبك قيد المراجعة'));
-            const statusBadgeLabel = 'عضو معتمد';
-            const displayDirectorate = inferDirectorateFromRank(displayRank, memberObj.directorate);
-            const idCodeText = customBarcode || memberObj.barcodeValue || memberObj.idNumber || memberObj.memberCode || 'IRS-000000';
-            const backNoteText = customBackNote || memberObj.idBackNote || state.adminCustomIdBackNote;
-            const watermarkSvg = buildSunStarMarkup({ className: 'id-card-watermark text-white', strokeWidth: 2.6 });
-            const miniSunSvg = buildSunStarMarkup({ className: 'w-4 h-4 text-white/75 shrink-0', strokeWidth: 3.2 });
-
-            return `
-            <div class="space-y-2.5 w-full">
-                <div onclick="${toggleFnName}" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${toggleFnName};}" class="id-flip-scene w-full select-none">
-                    <div class="id-flip-card w-full ${flipped ? 'is-flipped' : ''}">
-                        <!-- Front Face (Landscape Phone-Friendly Proportions) -->
-                        <div class="id-flip-face ${tier.cssClass} text-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col justify-between w-full">
-                            ${watermarkSvg}
-
-                            <div class="relative z-10 flex items-center justify-between gap-2 border-b border-white/15 pb-2.5">
-                                <div class="flex items-center gap-1.5 min-w-0">
-                                    ${miniSunSvg}
-                                    <div class="min-w-0">
-                                        <span class="text-xs sm:text-base font-black block leading-none truncate">حركة إيرس الوطنية</span>
-                                        <span class="text-[9px] sm:text-[11px] text-white/70 block mt-0.5 truncate">${escapeAttr(tier.subtitle)}</span>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-1.5 shrink-0">
-                                    <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-200/35 text-emerald-100 text-[9px] sm:text-[10px] font-black">
-                                        ${escapeAttr(statusBadgeLabel)}
-                                    </span>
-                                    <span class="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-[9px] sm:text-[11px] font-black" style="color: ${tier.accentHex};">
-                                        ${escapeAttr(tier.name)}
-                                    </span>
-                                </div>
-                            </div>
-
-                            <div class="relative z-10 flex items-center gap-3 sm:gap-4 my-2.5">
-                                <div class="w-14 h-16 sm:w-20 sm:h-24 rounded-xl sm:rounded-2xl overflow-hidden border border-white/35 bg-black/25 shrink-0 flex items-center justify-center">
-                                    ${memberObj.avatarDataUrl
-                                        ? `<img src="${memberObj.avatarDataUrl}" alt="${escapeAttr(memberObj.fullName)}" class="w-full h-full object-cover">`
-                                        : `<span class="text-[10px] font-extrabold text-white/75 px-1 text-center">${escapeAttr(memberObj.fullName || 'عضو معتمد')}</span>`
-                                    }
-                                </div>
-
-                                <div class="space-y-0.5 sm:space-y-1 flex-1 min-w-0">
-                                    <h3 class="text-sm sm:text-xl font-black truncate leading-tight">${escapeAttr(memberObj.fullName || 'الاسم الكامل')}</h3>
-                                    <p class="text-[11px] sm:text-xs font-extrabold truncate" style="color: ${tier.accentHex};">الصفة: ${escapeAttr(displayRank)}</p>
-                                    <p class="text-[10px] sm:text-xs text-white/85 truncate">المديرية: ${escapeAttr(displayDirectorate)}</p>
-                                    <p class="text-[9px] sm:text-[11px] text-white/75 truncate">المحافظة: ${escapeAttr(memberObj.governorate || 'بغداد')} • الاختصاص: ${escapeAttr(memberObj.specialty || 'عام')}</p>
-                                </div>
-                            </div>
-
-                            <div class="relative z-10 pt-2 border-t border-white/15 flex items-center justify-between gap-2 text-[9px] sm:text-[11px] font-mono text-white/85">
-                                <span class="truncate">الرقم: ${escapeAttr(idCodeText)}</span>
-                                <span class="truncate">الكود: ${escapeAttr(memberObj.privateCode || 'قيد الإصدار')}</span>
-                            </div>
-                        </div>
-
-                        <!-- Back Face -->
-                        <div class="id-flip-face id-flip-back ${tier.cssClass} text-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col justify-between w-full">
-                            ${watermarkSvg}
-
-                            <div class="relative z-10 flex items-center justify-between border-b border-white/15 pb-2">
-                                <div class="flex items-center gap-1.5">
-                                    ${miniSunSvg}
-                                    <span class="text-[10px] sm:text-xs font-black" style="color: ${tier.accentHex};">الوجه الخلفي — حركة إيرس الوطنية</span>
-                                </div>
-                                <span class="text-[9px] sm:text-[11px] font-mono text-white/80">${escapeAttr(idCodeText)}</span>
-                            </div>
-
-                            <p class="relative z-10 text-[10px] sm:text-xs text-white/90 leading-relaxed my-1.5 line-clamp-2">
-                                ${escapeAttr(backNoteText)}
-                            </p>
-
-                            <div class="relative z-10 bg-white text-slate-950 rounded-xl sm:rounded-2xl px-3 py-2 flex flex-col items-center justify-center space-y-1">
-                                <svg class="w-full max-w-xs h-8 sm:h-11" viewBox="0 0 320 56" preserveAspectRatio="none" aria-label="Barcode">
-                                    <rect x="8" y="3" width="4" height="50" fill="#0F172A"/>
-                                    <rect x="16" y="3" width="2" height="50" fill="#0F172A"/>
-                                    <rect x="24" y="3" width="6" height="50" fill="#0F172A"/>
-                                    <rect x="36" y="3" width="3" height="50" fill="#0F172A"/>
-                                    <rect x="44" y="3" width="7" height="50" fill="#0F172A"/>
-                                    <rect x="58" y="3" width="2" height="50" fill="#0F172A"/>
-                                    <rect x="66" y="3" width="5" height="50" fill="#0F172A"/>
-                                    <rect x="78" y="3" width="3" height="50" fill="#0F172A"/>
-                                    <rect x="86" y="3" width="6" height="50" fill="#0F172A"/>
-                                    <rect x="98" y="3" width="2" height="50" fill="#0F172A"/>
-                                    <rect x="106" y="3" width="5" height="50" fill="#0F172A"/>
-                                    <rect x="118" y="3" width="4" height="50" fill="#0F172A"/>
-                                    <rect x="128" y="3" width="2" height="50" fill="#0F172A"/>
-                                    <rect x="136" y="3" width="7" height="50" fill="#0F172A"/>
-                                    <rect x="150" y="3" width="3" height="50" fill="#0F172A"/>
-                                    <rect x="158" y="3" width="5" height="50" fill="#0F172A"/>
-                                    <rect x="170" y="3" width="2" height="50" fill="#0F172A"/>
-                                    <rect x="178" y="3" width="6" height="50" fill="#0F172A"/>
-                                    <rect x="192" y="3" width="4" height="50" fill="#0F172A"/>
-                                    <rect x="202" y="3" width="2" height="50" fill="#0F172A"/>
-                                    <rect x="210" y="3" width="6" height="50" fill="#0F172A"/>
-                                    <rect x="224" y="3" width="3" height="50" fill="#0F172A"/>
-                                    <rect x="232" y="3" width="5" height="50" fill="#0F172A"/>
-                                    <rect x="244" y="3" width="2" height="50" fill="#0F172A"/>
-                                    <rect x="252" y="3" width="7" height="50" fill="#0F172A"/>
-                                    <rect x="266" y="3" width="3" height="50" fill="#0F172A"/>
-                                    <rect x="274" y="3" width="5" height="50" fill="#0F172A"/>
-                                    <rect x="286" y="3" width="2" height="50" fill="#0F172A"/>
-                                    <rect x="294" y="3" width="6" height="50" fill="#0F172A"/>
-                                    <rect x="306" y="3" width="4" height="50" fill="#0F172A"/>
-                                </svg>
-                                <span class="text-[10px] sm:text-xs font-mono font-black tracking-widest">${escapeAttr(idCodeText)}</span>
-                            </div>
-
-                            <div class="relative z-10 flex items-center justify-between text-[9px] sm:text-[11px] text-white/80 pt-1.5">
-                                <span class="truncate">لِتَبْقَى الحُرِّيَّةُ إِرْثاً لَا حُلْماً لِلْأَجْيَالِ</span>
-                                <span class="shrink-0 font-bold">${escapeAttr(statusBadgeLabel)}</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flex items-center justify-between text-[11px] sm:text-xs text-mut px-1">
-                    <span>اضغط على الهوية لقلبها بين الوجه الأمامي والخلفي</span>
-                    <button type="button" onclick="${toggleFnName}" class="font-extrabold text-purple-700 dark:text-purple-200 hover:underline">
-                        ${flipped ? 'عرض الوجه الأمامي' : 'قلب إلى الوجه الخلفي'}
-                    </button>
-                </div>
-            </div>
-            `;
-        }
-
-        function toggleIdCardFlip() {
-            state.idFlipped = !state.idFlipped;
-            scheduleRender();
-        }
-
-        /**
-         * =====================================================================
-         * 10. New Join Request System ("ملفك الشخصي" + Status Tracking)
-         * =====================================================================
-         */
-        function renderJoinPage() {
-            const currentUserRec = getCurrentUserRecord();
-            const userApp = currentUserRec.application || null;
-            state.application = userApp;
-
-            if (userApp) {
-                const app = userApp;
-                const approved = app.status === 'approved';
-                const rejected = app.status === 'rejected';
-                const idCodeText = app.idNumber || app.memberCode;
-                const statusBadgeText = approved
-                    ? (app.assignedRank || 'مبارك الانضمام')
-                    : (rejected ? 'فشل طلبك' : 'طلبك قيد المراجعة');
-                const dirLabel = inferDirectorateFromRank(app.assignedRank, app.directorate);
-
-                return `
-                <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6 animate-view">
-                    <div class="theme-surface rounded-3xl p-6 sm:p-8">
-                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-thm pb-4 mb-5">
-                            <div>
-                                <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">متابعة طلب الانضمام والهوية</span>
-                                <h1 class="text-2xl sm:text-3xl font-black mt-0.5">${t('navProfile')}</h1>
-                            </div>
-                            <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold ${approved ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : rejected ? 'bg-rose-500/20 text-rose-700 dark:text-rose-300' : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'}">
-                                ${escapeAttr(statusBadgeText)}
-                            </span>
-                        </div>
-
-                        ${approved ? `
-                        <p class="text-sm font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 mb-6">
-                            مبارك الانضمام — تم اعتماد طلبك رسمياً في حركة إيرس الوطنية بصفة: ${escapeAttr(app.assignedRank || 'عضو معتمد')} (${escapeAttr(dirLabel)}).
-                        </p>
-                        ` : rejected ? `
-                        <div class="text-sm font-bold text-rose-700 dark:text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-2xl p-4 mb-6 space-y-1">
-                            <p>فشل طلبك</p>
-                            <p class="text-xs font-semibold">سبب الفشل: ${escapeAttr(app.failureReason || 'لم يتم تحديد سبب')}</p>
-                        </div>
-                        ` : `
-                        <p class="text-sm font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 mb-6">
-                            تم إرسال طلبك وهو قيد المراجعة لدى الإدارة الآن. يمكنك متابعة حالة طلبك هنا أو عبر إشعاراتك.
-                        </p>
-                        `}
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
-                            <div class="p-4 rounded-2xl theme-surface-alt border border-purple-400/35">
-                                <span class="text-[11px] font-bold text-mut block">الكود الخاص بك</span>
-                                <span class="text-base sm:text-lg font-black font-mono text-purple-700 dark:text-purple-200 mt-1 block">${escapeAttr(app.privateCode)}</span>
-                            </div>
-                            <div class="p-4 rounded-2xl theme-surface-alt border border-purple-400/35">
-                                <span class="text-[11px] font-bold text-mut block">الرقم التعريفي / الباركود</span>
-                                <span class="text-base sm:text-lg font-black font-mono text-purple-700 dark:text-purple-200 mt-1 block">${escapeAttr(idCodeText)}</span>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-xs sm:text-sm">
-                            <div class="p-3.5 rounded-2xl theme-surface-alt">
-                                <span class="text-mut text-xs block">الاسم الكامل</span>
-                                <strong class="font-black">${escapeAttr(app.fullName)}</strong>
-                            </div>
-                            <div class="p-3.5 rounded-2xl theme-surface-alt">
-                                <span class="text-mut text-xs block">المديرية / الاختصاص المسجل</span>
-                                <strong class="font-bold text-purple-700 dark:text-purple-200">${escapeAttr(app.directorate || dirLabel)} • ${escapeAttr(app.specialty || 'عام')}</strong>
-                            </div>
-                            <div class="p-3.5 rounded-2xl theme-surface-alt">
-                                <span class="text-mut text-xs block">السكن</span>
-                                <strong class="font-bold">${escapeAttr(app.governorate)} — ${escapeAttr(app.area)} (${escapeAttr(app.landmark)})</strong>
-                            </div>
-                            <div class="p-3.5 rounded-2xl theme-surface-alt">
-                                <span class="text-mut text-xs block">المواليد والهاتف</span>
-                                <strong class="font-bold font-mono">${escapeAttr(app.birthYear)}/${escapeAttr(app.birthMonth)}/${escapeAttr(app.birthDay)} • ${escapeAttr(app.phone)}</strong>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-thm">
-                            <div class="flex flex-wrap gap-2">
-                                <button type="button" onclick="openNotificationsDrawer()" class="px-4 py-2 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-extrabold text-purple-700 dark:text-purple-200">
-                                    عرض إشعاراتك
-                                </button>
-                                <button type="button" onclick="switchToNewUserAccount()" class="px-4 py-2 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-extrabold text-sec">
-                                    حساب مستخدم جديد
-                                </button>
-                            </div>
-                            <button type="button" onclick="resetJoinApplication()" class="text-xs text-rose-600 dark:text-rose-400 hover:underline">إعادة تقديم طلب جديد لهذا الحساب</button>
-                        </div>
-                    </div>
-
-                    ${approved ? `
-                    <div class="theme-surface rounded-3xl p-6 sm:p-8 space-y-5 animate-view">
-                        <div>
-                            <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">الهوية الرسمية المعتمدة</span>
-                            <h2 class="text-xl font-black">هوية حركة إيرس الوطنية (${escapeAttr((ID_CARD_TIERS.find(x => x.id === app.idTierId) || ID_CARD_TIERS[1]).name)})</h2>
-                        </div>
-
-                        ${renderOfficialIdCardFlippable(app, {
-                            tierId: app.idTierId || 'members',
-                            customRank: app.assignedRank || 'عضو معتمد',
-                            customBarcode: idCodeText,
-                            customBackNote: app.idBackNote || state.adminCustomIdBackNote,
-                            flipped: state.idFlipped,
-                            toggleFnName: 'toggleIdCardFlip()'
-                        })}
-                    </div>
-                    ` : ''}
-                </section>
-                `;
-            }
-
-            const d = state.joinDraft;
-            const years = Array.from({ length: 55 }, (_, i) => 2010 - i);
-            const months = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'));
-            const days = Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0'));
-
-            if (state.joinStep === 1) {
-                return `
-                <section class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-view">
-                    <div class="theme-surface rounded-3xl p-6 sm:p-9">
-                        <div class="flex items-center justify-between gap-2 mb-1">
-                            <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">طلب الانضمام • الخطوة 1 من 3</span>
-                            <span class="text-[11px] font-bold text-mut">إرسال مباشر للإدارة</span>
-                        </div>
-                        <h1 class="text-2xl sm:text-3xl font-black mt-0.5 mb-6">${t('navJoin')}</h1>
-
-                        <form onsubmit="handleStep1(event)" class="space-y-4">
-                            <div>
-                                <label class="block text-xs font-bold text-sec mb-1">1. الاسم الثلاثي / الكامل الرسمي</label>
-                                <input id="f-name" type="text" required value="${escapeAttr(d.fullName)}" placeholder="الاسم الكامل كما في المستمسكات الرسمية" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-bold text-sec mb-1">2. تاريخ الميلاد (السنة والشهر واليوم)</label>
-                                <div class="grid grid-cols-3 gap-2.5">
-                                    <select id="f-year" class="px-3 py-3 rounded-xl theme-input text-sm">
-                                        ${years.map(y => `<option value="${y}" ${String(d.birthYear) === String(y) ? 'selected' : ''}>${y}</option>`).join('')}
-                                    </select>
-                                    <select id="f-month" class="px-3 py-3 rounded-xl theme-input text-sm">
-                                        ${months.map(m => `<option value="${m}" ${d.birthMonth === m ? 'selected' : ''}>شهر ${m}</option>`).join('')}
-                                    </select>
-                                    <select id="f-day" class="px-3 py-3 rounded-xl theme-input text-sm">
-                                        ${days.map(day => `<option value="${day}" ${d.birthDay === day ? 'selected' : ''}>يوم ${day}</option>`).join('')}
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-bold text-sec mb-1">3. المحافظة</label>
-                                <select id="f-gov" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
-                                    ${IRAQ_GOVERNORATES.map(g => `<option value="${g}" ${d.governorate === g ? 'selected' : ''}>${g}</option>`).join('')}
-                                </select>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-xs font-bold text-sec mb-1">4. المنطقة / القضاء</label>
-                                    <input id="f-area" type="text" required value="${escapeAttr(d.area)}" placeholder="اسم المنطقة" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-sec mb-1">5. أقرب نقطة دالة</label>
-                                    <input id="f-landmark" type="text" required value="${escapeAttr(d.landmark)}" placeholder="أقرب نقطة دالة بجانب المنطقة" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-bold text-sec mb-1">6. رقم الهاتف الرسمي</label>
-                                <input id="f-phone" type="tel" required value="${escapeAttr(d.phone)}" placeholder="07XX XXX XXXX" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
-                            </div>
-
-                            <div class="p-4 rounded-2xl theme-surface-alt space-y-3">
-                                <div>
-                                    <label class="block text-xs font-extrabold text-purple-700 dark:text-purple-200 mb-1">7. الصفة أو الاختصاص — اختيار المديرية</label>
-                                    <select id="f-directorate" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
-                                        ${EIGHT_DIRECTORATES.map(dir => `<option value="${escapeAttr(dir)}" ${d.directorate === dir ? 'selected' : ''}>${dir}</option>`).join('')}
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-sec mb-1">اكتب اختصاصك المهني أو الأكاديمي أو التنظيمي</label>
-                                    <input id="f-specialty" type="text" required value="${escapeAttr(d.specialty)}" placeholder="مثال: إعلام رقمي، قانون، إدارة مشاريع، تنمية مجتمعية..." class="w-full px-4 py-3 rounded-xl theme-input text-sm">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-bold text-sec mb-1">8. دوافع الانضمام والالتزام بالنظام الداخلي</label>
-                                <textarea id="f-reason" rows="3" required placeholder="اكتب سبب رغبتك بالانضمام والتزامك بالعمل المنضبط..." class="w-full px-4 py-3 rounded-xl theme-input text-sm">${escapeAttr(d.reason)}</textarea>
-                            </div>
-
-                            <button type="submit" class="w-full btn-iris-royal py-3.5 rounded-2xl text-sm font-extrabold shadow-md">التالي</button>
-                        </form>
-                    </div>
-                </section>
-                `;
-            }
-
-            if (state.joinStep === 2) {
-                return `
-                <section class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-view">
-                    <div class="theme-surface rounded-3xl p-6 sm:p-9">
-                        <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">الخطوة 2 من 3</span>
-                        <h2 class="text-2xl font-black mt-0.5 mb-2">بيانات الحساب والتحقق</h2>
-                        <p class="text-xs text-sec mb-5 leading-relaxed">
-                            عند الانتقال إلى الخطوة التالية سيتم توليد رمز التحقق وإرساله مباشرة إلى قسم <strong>"إشعاراتك"</strong> الخاص بحسابك.
-                        </p>
-                        <form onsubmit="handleStep2(event)" class="space-y-4">
-                            <div>
-                                <label class="block text-xs font-bold text-sec mb-1">البريد الإلكتروني</label>
-                                <input id="f-email" type="email" required value="${escapeAttr(d.email)}" placeholder="name@example.com" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-sec mb-1">كلمة السر</label>
-                                <input id="f-pass" type="password" required minlength="6" value="${escapeAttr(d.password)}" placeholder="كلمة السر" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-sec mb-1">تأكيد كلمة السر</label>
-                                <input id="f-pass2" type="password" required minlength="6" value="${escapeAttr(d.password)}" placeholder="تأكيد كلمة السر" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
-                            </div>
-                            <div class="flex items-center gap-3 pt-2">
-                                <button type="button" onclick="state.joinStep = 1; scheduleRender();" class="px-5 py-3.5 rounded-2xl theme-surface-alt text-xs font-bold">السابق</button>
-                                <button type="submit" class="flex-1 btn-iris-royal py-3.5 rounded-2xl text-sm font-extrabold">إرسال رمز التحقق إلى الإشعارات</button>
-                            </div>
-                        </form>
-                    </div>
-                </section>
-                `;
-            }
-
-            if (state.joinStep === 2.5) {
-                return `
-                <section class="max-w-lg mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-view">
-                    <div class="theme-surface rounded-3xl p-6 sm:p-8 text-center space-y-4">
-                        <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">تحقق الحساب عبر الإشعارات</span>
-                        <h2 class="text-2xl font-black">تأكيد رمز التحقق</h2>
-
-                        <div class="p-4 rounded-2xl bg-purple-600/15 border border-purple-400/40 text-xs sm:text-sm text-sec leading-relaxed text-start">
-                            تم إرسال رمز التحقق الخاص بحسابك إلى قسم <strong>"إشعاراتك"</strong> (في أيقونة الجرس بالأعلى). افتح الإشعارات للاطلاع على الرمز وإدخاله هنا للمتابعة.
-                        </div>
-
-                        <button type="button" onclick="openNotificationsDrawer()" class="w-full py-2.5 px-4 rounded-2xl theme-surface-alt hover:border-purple-400 text-xs font-extrabold text-purple-700 dark:text-purple-200">
-                            فتح إشعاراتك الآن للاطلاع على رمز التحقق
-                        </button>
-
-                        <form onsubmit="handleVerifyStep(event)" class="space-y-4 pt-1">
-                            <input id="f-code" type="text" inputmode="numeric" required value="${escapeAttr(d.verifyCode)}" placeholder="أدخل رمز التحقق المرسل في إشعاراتك" class="w-full text-center font-mono tracking-widest text-lg px-4 py-3 rounded-xl theme-input">
-                            <div class="flex items-center gap-3">
-                                <button type="button" onclick="state.joinStep = 2; scheduleRender();" class="px-5 py-3.5 rounded-2xl theme-surface-alt text-xs font-bold">السابق</button>
-                                <button type="submit" class="flex-1 btn-iris-royal py-3.5 rounded-2xl text-sm font-extrabold">تحقق ومتابعة</button>
-                            </div>
-                        </form>
-                    </div>
-                </section>
-                `;
-            }
-
-            return `
-            <section class="max-w-lg mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-view">
-                <div class="theme-surface rounded-3xl p-6 sm:p-8 text-center">
-                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">الخطوة 3 من 3</span>
-                    <h2 class="text-2xl font-black mt-0.5 mb-2">إضافة صورة شخصية</h2>
-                    <p class="text-xs text-sec mb-6">اضغط على أيقونة إضافة صورة لاختيار صورتك الشخصية المعتمدة للهوية ثم اضغط "إرسال طلب الانضمام"</p>
-
-                    <label class="cursor-pointer group flex flex-col items-center justify-center p-6 rounded-3xl border-2 border-dashed border-purple-400/60 theme-surface-alt hover:border-purple-500 transition-all mb-6">
-                        <div class="w-24 h-24 rounded-2xl overflow-hidden theme-surface border border-purple-400/40 flex items-center justify-center mb-3">
-                            ${d.avatarDataUrl
-                                ? `<img src="${d.avatarDataUrl}" alt="الصورة الشخصية" class="w-full h-full object-cover">`
-                                : `<svg class="w-10 h-10 text-purple-600 dark:text-purple-300 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>`
-                            }
-                        </div>
-                        <span class="text-sm font-extrabold text-purple-700 dark:text-purple-200">أيقونة إضافة صورة</span>
-                        <span class="text-[11px] text-mut mt-1">اختر صورة من جهازك</span>
-                        <input type="file" accept="image/*" onchange="onAvatarPicked(event)" class="hidden">
-                    </label>
-
-                    <div class="flex items-center gap-3">
-                        <button type="button" onclick="state.joinStep = 2.5; scheduleRender();" class="px-5 py-3.5 rounded-2xl theme-surface-alt text-xs font-bold">السابق</button>
-                        <button type="button" onclick="completeJoinRequest()" class="flex-1 btn-iris-royal py-3.5 rounded-2xl text-sm font-extrabold shadow-md">إرسال طلب الانضمام</button>
-                    </div>
-                </div>
-            </section>
-            `;
-        }
-
-        function handleStep1(e) {
-            e.preventDefault();
-            state.joinDraft.fullName = document.getElementById('f-name').value.trim();
-            state.joinDraft.birthYear = document.getElementById('f-year').value;
-            state.joinDraft.birthMonth = document.getElementById('f-month').value;
-            state.joinDraft.birthDay = document.getElementById('f-day').value;
-            state.joinDraft.governorate = document.getElementById('f-gov').value;
-            state.joinDraft.area = document.getElementById('f-area').value.trim();
-            state.joinDraft.landmark = document.getElementById('f-landmark').value.trim();
-            state.joinDraft.phone = document.getElementById('f-phone').value.trim();
-            state.joinDraft.directorate = document.getElementById('f-directorate').value;
-            state.joinDraft.specialty = document.getElementById('f-specialty').value.trim();
-            state.joinDraft.reason = document.getElementById('f-reason').value.trim();
-            state.joinStep = 2;
-            scheduleRender();
-        }
-
-        function handleStep2(e) {
-            e.preventDefault();
-            const p1 = document.getElementById('f-pass').value;
-            const p2 = document.getElementById('f-pass2').value;
-            if (p1 !== p2) {
-                showToast('كلمة السر وتأكيد كلمة السر غير متطابقين.');
-                return;
-            }
-            state.joinDraft.email = document.getElementById('f-email').value.trim();
-            state.joinDraft.password = p1;
-
-            const code = String(Math.floor(100000 + Math.random() * 900000));
-            state.joinDraft.generatedCode = code;
-            state.joinDraft.verifyCode = '';
-            state.joinDraft.verificationSentToNotif = true;
-
-            pushPersonalNotification(
-                state.currentUserId,
-                'رمز التحقق الخاص بطلب الانضمام',
-                `رمز التحقق الخاص بحسابك هو: ${code} — أدخله في صفحة التحقق لإتمام خطوات الانضمام.`
-            );
-
-            state.joinStep = 2.5;
-            showToast('تم إرسال رمز التحقق إلى قسم إشعاراتك.');
-            scheduleRender();
-        }
-
-        function handleVerifyStep(e) {
-            e.preventDefault();
-            const enteredCode = document.getElementById('f-code').value.trim();
-            if (enteredCode !== state.joinDraft.generatedCode) {
-                showToast('رمز التحقق غير مطابق للرمز المرسل في إشعاراتك.');
-                return;
-            }
-            state.joinDraft.verifyCode = enteredCode;
-            state.joinStep = 3;
-            scheduleRender();
-        }
-
-        function onAvatarPicked(e) {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(ev) {
-                state.joinDraft.avatarDataUrl = ev.target.result;
-                scheduleRender();
-                showToast('تم اختيار الصورة الشخصية.');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function completeJoinRequest() {
-            const uniqueCode = 'IRS-' + Math.floor(100000 + Math.random() * 900000);
-            const uniqueIdNumber = 'ID-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
-            const submittedAt = new Date().toISOString().slice(0, 10).replace(/-/g, '/');
-
-            const saved = {
-                ...state.joinDraft,
-                id: 'req-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
-                userId: state.currentUserId,
-                status: 'pending',
-                statusLabel: 'طلبك قيد المراجعة',
-                assignedRank: '',
-                failureReason: '',
-                idTierId: 'members',
-                privateCode: uniqueCode,
-                memberCode: uniqueIdNumber,
-                idNumber: uniqueIdNumber,
-                barcodeValue: uniqueIdNumber,
-                idBackNote: state.adminCustomIdBackNote,
-                submittedAt,
-                updatedAt: Date.now()
-            };
-
-            mutateCurrentUserRecord(curr => ({
-                ...curr,
-                userId: state.currentUserId,
-                application: saved,
-                personalNotifications: [
-                    {
-                        id: 'pn-sub-' + Date.now(),
-                        title: 'تم إرسال طلبك وهو قيد المراجعة',
-                        message: `تم إرسال طلبك وهو قيد المراجعة لدى الإدارة الآن. الكود الخاص بك: ${uniqueCode} • الرقم التعريفي: ${uniqueIdNumber}.`,
-                        createdAt: submittedAt,
-                        read: false
-                    },
-                    ...(curr.personalNotifications || [])
-                ]
-            }));
-
-            state.application = saved;
-            state.selectedAdminReqId = saved.id;
-            state.adminFailureReasonInput = '';
-            state.joinDraft = createFreshJoinDraft();
-            state.joinStep = 1;
-            state.route = 'join';
-
-            renderSidebarLinks();
-            updateNotificationBadge();
-            syncAllSharedDataToCloud();
-            showToast('تم إرسال طلبك وهو قيد المراجعة وتم تحويلك إلى ملفك الشخصي.');
-            renderPage();
-        }
-
-        function resetJoinApplication() {
-            mutateCurrentUserRecord(curr => ({
-                ...curr,
-                application: null
-            }));
-            state.application = null;
-            state.joinStep = 1;
-            state.joinDraft = createFreshJoinDraft();
-            renderSidebarLinks();
-            syncAllSharedDataToCloud();
-            scheduleRender();
-        }
-
-        /* -------------------- Contact Us (Restricted to Joined Members + Auto Member Name) -------------------- */
-        function renderContactPage() {
-            const rec = getCurrentUserRecord();
-            const joinedApp = rec.application || null;
-
-            if (!joinedApp) {
-                return `
-                <section class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 py-14 animate-view">
-                    <div class="theme-surface rounded-3xl p-7 sm:p-9 text-center space-y-4">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-extrabold">
-                            مخصص للمنضمين للحركة فقط
-                        </span>
-                        <h1 class="text-2xl sm:text-3xl font-black">تواصل معنا</h1>
-                        <p class="text-sm text-sec leading-relaxed">
-                            لا يمكنك إرسال طلب أو رسالة عبر "تواصل معنا" قبل إتمام طلب الانضمام إلى حركة إيرس الوطنية. يرجى الانضمام أولاً ليتم اعتماد اسمك تلقائياً.
-                        </p>
-                        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
-                            <button type="button" onclick="navigateTo('join')" class="btn-iris-royal px-7 py-3 rounded-2xl text-sm font-extrabold">
-                                انضم معنا الآن
-                            </button>
-                            <button type="button" onclick="switchToNewUserAccount()" class="px-5 py-3 rounded-2xl theme-surface-alt text-xs font-bold text-sec">
-                                حساب مستخدم جديد
-                            </button>
-                        </div>
-                    </div>
-                </section>
-                `;
-            }
-
+        function renderJoinInfoPage() {
             return `
             <section class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-view">
-                <div class="theme-surface rounded-3xl p-7 sm:p-9">
-                    <h1 class="text-3xl font-black mb-1.5">تواصل معنا</h1>
-                    <p class="text-xs sm:text-sm text-sec mb-6">
-                        يتم اعتماد اسمك المسجل تلقائياً من ملف عضويتك ولا يمكن تغييره. حدد نوع الطلب واكتب نص الطلب ليصلك الرد في إشعاراتك.
-                    </p>
-
-                    <form onsubmit="submitContactMsg(event)" class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-bold text-sec mb-1">الاسم المعتمد (من ملف الانضمام)</label>
-                            <input id="c-name" type="text" readonly value="${escapeAttr(joinedApp.fullName)}" class="w-full px-4 py-3 rounded-xl theme-surface-alt text-sm font-extrabold text-purple-700 dark:text-purple-200 cursor-not-allowed">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-sec mb-1">نوع الطلب</label>
-                            <select id="c-type" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
-                                ${MESSAGE_TYPES.map(mt => `<option value="${mt}">${mt}</option>`).join('')}
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-sec mb-1">نص الطلب / الرسالة</label>
-                            <textarea id="c-body" rows="4" required placeholder="اكتب تفاصيل طلبك أو استفسارك..." class="w-full px-4 py-3 rounded-xl theme-input text-sm"></textarea>
-                        </div>
-
-                        <button type="submit" class="btn-iris-royal px-7 py-3.5 rounded-2xl text-sm font-extrabold">إرسال الطلب</button>
-                    </form>
+                <div class="theme-surface rounded-3xl p-7 sm:p-9 space-y-4">
+                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">IRIS • MEMBERSHIP</span>
+                    <h1 class="text-3xl font-black">${state.lang === 'en' ? 'Join the Movement' : 'الانضمام إلى الحركة'}</h1>
+                    <p class="text-sm text-sec leading-loose">${state.lang === 'en' ? 'Membership applications are not enabled on this website yet. This prototype has no secure submission endpoint or verified review process.' : 'طلبات الانضمام غير مفعّلة عبر هذا الموقع حالياً؛ فالنسخة الحالية لا تحتوي على قناة إرسال آمنة أو آلية مراجعة معتمدة.'}</p>
+                    <div class="rounded-2xl bg-purple-600/10 border border-purple-400/30 p-5 space-y-2">
+                        <h2 class="font-black">${state.lang === 'en' ? 'What is needed before launch?' : 'ما المطلوب قبل تفعيل الانضمام؟'}</h2>
+                        <ul class="list-disc pr-5 text-sm text-sec space-y-1.5 leading-relaxed">
+                            <li>${state.lang === 'en' ? 'A secure server-side application form.' : 'نموذج طلب آمن يعمل من خلال خادم.'}</li>
+                            <li>${state.lang === 'en' ? 'A clear privacy notice and data deletion process.' : 'إشعار خصوصية واضح وآلية لحذف البيانات.'}</li>
+                            <li>${state.lang === 'en' ? 'A verified official contact and application review channel.' : 'قناة رسمية موثقة لاستلام الطلبات ومراجعتها.'}</li>
+                        </ul>
+                    </div>
+                    <p class="text-xs text-mut leading-relaxed">${state.lang === 'en' ? 'Please do not submit personal documents, passwords, phone numbers or sensitive information through this prototype.' : 'يرجى عدم إرسال مستمسكات أو كلمات مرور أو أرقام هواتف أو معلومات حساسة عبر هذه النسخة التجريبية.'}</p>
                 </div>
-            </section>
-            `;
+            </section>`;
         }
 
-        function submitContactMsg(e) {
-            e.preventDefault();
-            const rec = getCurrentUserRecord();
-            const joinedApp = rec.application;
-            if (!joinedApp) {
-                showToast('يجب الانضمام للحركة أولاً قبل إرسال رسالة.');
-                return;
-            }
-
-            const senderName = joinedApp.fullName;
-            const msgType = document.getElementById('c-type').value;
-            const body = document.getElementById('c-body').value.trim();
-
-            const entry = {
-                id: 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
-                senderUserId: state.currentUserId,
-                senderName,
-                contactInfo: joinedApp.phone || joinedApp.email || '',
-                msgType,
-                body,
-                createdAt: new Date().toISOString().slice(0, 10).replace(/-/g, '/'),
-                reply: '',
-                repliedAt: ''
-            };
-
-            state.contactMessages.unshift(entry);
-            safeWriteJson(STORAGE_MESSAGES_KEY, state.contactMessages);
-            document.getElementById('c-body').value = '';
-            syncAllSharedDataToCloud();
-            showToast('تم إرسال طلبك باسمك المعتمد بنجاح.');
-        }
-
-        /* -------------------- Passcodes ('203917' News, '54667688' Admin) -------------------- */
-        function openSecurityModal(mode) {
-            state.pendingPasscodeAction = mode;
-            const modal = document.getElementById('security-passcode-modal');
-            const titleEl = document.getElementById('sec-modal-title');
-            const descEl = document.getElementById('sec-modal-desc');
-            const errEl = document.getElementById('sec-passcode-error');
-            const inputEl = document.getElementById('sec-passcode-input');
-
-            if (mode === 'admin') {
-                titleEl.textContent = t('adminPasscodeTitle');
-                descEl.textContent = t('adminPasscodeDesc');
-            } else {
-                titleEl.textContent = t('passcodeModalTitle');
-                descEl.textContent = t('passcodeModalDesc');
-            }
-
-            if (errEl) {
-                errEl.textContent = '';
-                errEl.classList.add('hidden');
-            }
-            if (inputEl) {
-                inputEl.value = '';
-                setTimeout(() => inputEl.focus(), 30);
-            }
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeSecurityPasscodeModal() {
-            state.pendingPasscodeAction = null;
-            const modal = document.getElementById('security-passcode-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
-        function openAdminPasscodeModal() {
-            openSecurityModal('admin');
-        }
-
-        function openNewsUnlockPasscodeModal() {
-            openSecurityModal('news');
-        }
-
-        function verifySecurityPasscode(e) {
-            e.preventDefault();
-            const mode = state.pendingPasscodeAction;
-            const inputEl = document.getElementById('sec-passcode-input');
-            const errEl = document.getElementById('sec-passcode-error');
-            const entered = inputEl ? inputEl.value.trim() : '';
-
-            const expected = mode === 'admin' ? ADMIN_DASHBOARD_PASSCODE : ADMIN_NEWS_PASSCODE;
-
-            if (entered === expected) {
-                closeSecurityPasscodeModal();
-                if (mode === 'admin') {
-                    state.adminUnlocked = true;
-                    state.route = 'admin';
-                    renderSidebarLinks();
-                    scheduleRender();
-                    showToast('تم الدخول إلى لوحة الإدارة.');
-                } else {
-                    state.adminNewsUnlocked = true;
-                    state.adminTab = 'news';
-                    scheduleRender();
-                    showToast('تم فتح إدارة الأخبار (الخيار الخامس).');
-                }
-            } else {
-                const msg = state.lang === 'en'
-                    ? 'Incorrect passcode. Access denied.'
-                    : 'رمز الدخول غير صحيح. تم رفض الدخول.';
-                if (errEl) {
-                    errEl.textContent = msg;
-                    errEl.classList.remove('hidden');
-                }
-                showToast(msg);
-            }
-        }
-
-        function addMediaEntry(e) {
-            e.preventDefault();
-            const cat = document.getElementById('in-m-cat').value;
-            const labels = { news: 'الأخبار', statements: 'البيانات', field: 'الميدان' };
-            const title = document.getElementById('in-m-title').value.trim();
-            const date = document.getElementById('in-m-date').value.trim() || '2026/12/01';
-            const body = document.getElementById('in-m-body').value.trim();
-            const img = document.getElementById('in-m-img').value.trim();
-
-            const entry = {
-                id: 'm-' + Date.now(),
-                title,
-                date,
-                category: cat,
-                categoryName: labels[cat] || 'الأخبار',
-                summary: body.slice(0, 85),
-                body,
-                image: img || createMediaArtworkUri(title, date, labels[cat] || 'الأخبار')
-            };
-
-            state.mediaList.unshift(entry);
-            state.slideIndex = 0;
-            localStorage.removeItem(STORAGE_MEDIA_CLEARED_KEY);
-            safeWriteJson(STORAGE_MEDIA_KEY, state.mediaList);
-            e.target.reset();
-            syncAllSharedDataToCloud();
-            showToast('تمت إضافة الخبر بنجاح.');
-            scheduleRender();
-        }
-
-        function deleteMediaEntry(newsId) {
-            if (!newsId) return;
-            state.mediaList = state.mediaList.filter(item => item.id !== newsId);
-            if (state.mediaList.length === 0) {
-                safeWriteJson(STORAGE_MEDIA_KEY, []);
-                localStorage.setItem(STORAGE_MEDIA_CLEARED_KEY, 'true');
-            } else {
-                safeWriteJson(STORAGE_MEDIA_KEY, state.mediaList);
-            }
-            state.slideIndex = 0;
-            syncAllSharedDataToCloud();
-            showToast('تم حذف الخبر بنجاح.');
-            scheduleRender();
-        }
-
-        function restoreDefaultMedia() {
-            state.mediaList = [...DEFAULT_MEDIA];
-            state.slideIndex = 0;
-            localStorage.removeItem(STORAGE_MEDIA_KEY);
-            localStorage.removeItem(STORAGE_MEDIA_CLEARED_KEY);
-            syncAllSharedDataToCloud();
-            showToast('تمت استعادة الأخبار الافتراضية.');
-            scheduleRender();
-        }
-
-        /* -------------------- Notifications Drawer (Strict Per-User Isolation) -------------------- */
-        function openNotificationsDrawer() {
-            const allMovIds = (state.movementNotifications || []).map(n => n.id);
-            mutateCurrentUserRecord(curr => ({
-                ...curr,
-                personalNotifications: (curr.personalNotifications || []).map(n => ({ ...n, read: true })),
-                readMovementIds: Array.from(new Set([...(curr.readMovementIds || []), ...allMovIds]))
-            }));
-            updateNotificationBadge();
-
-            document.getElementById('notifications-overlay').classList.remove('hidden');
-            const drawer = document.getElementById('notifications-drawer');
-            drawer.classList.remove('-translate-x-full');
-            renderNotificationsDrawerContent();
-        }
-
-        function closeNotificationsDrawer() {
-            document.getElementById('notifications-overlay').classList.add('hidden');
-            const drawer = document.getElementById('notifications-drawer');
-            drawer.classList.add('-translate-x-full');
-        }
-
-        function switchNotifTab(tab) {
-            state.notifTab = tab;
-            const pBtn = document.getElementById('notif-tab-personal');
-            const mBtn = document.getElementById('notif-tab-movement');
-            if (pBtn && mBtn) {
-                if (tab === 'personal') {
-                    pBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all btn-iris-royal';
-                    mBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all text-sec';
-                } else {
-                    mBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all btn-iris-royal';
-                    pBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all text-sec';
-                }
-            }
-            renderNotificationsDrawerContent();
-        }
-
-        function renderNotificationsDrawerContent() {
-            const host = document.getElementById('notifications-list-host');
-            if (!host) return;
-            const rec = getCurrentUserRecord();
-
-            if (state.notifTab === 'personal') {
-                const list = rec.personalNotifications || [];
-                if (list.length === 0) {
-                    host.innerHTML = `<div class="p-6 rounded-2xl theme-surface-alt text-center text-xs text-mut">لا توجد إشعارات شخصية خاصة بهذا الحساب حالياً.</div>`;
-                    return;
-                }
-                host.innerHTML = list.map(item => `
-                    <div class="p-4 rounded-2xl theme-surface-alt border border-purple-400/30 space-y-1.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="px-2.5 py-0.5 rounded-full bg-purple-600/20 text-purple-700 dark:text-purple-200 text-[10px] font-extrabold">${t('notifPersonalTab')}</span>
-                            <span class="text-[11px] text-mut font-mono">${item.createdAt || ''}</span>
-                        </div>
-                        <h4 class="text-sm font-black">${escapeAttr(item.title)}</h4>
-                        <p class="text-xs text-sec leading-relaxed">${escapeAttr(item.message)}</p>
-                    </div>
-                `).join('');
-            } else {
-                const list = state.movementNotifications || [];
-                if (list.length === 0) {
-                    host.innerHTML = `<div class="p-6 rounded-2xl theme-surface-alt text-center text-xs text-mut">لا توجد إشعارات عامة للحركة حالياً.</div>`;
-                    return;
-                }
-                host.innerHTML = list.map(item => `
-                    <div class="p-4 rounded-2xl theme-surface-alt border border-purple-400/35 space-y-2">
-                        <div class="flex items-center justify-between gap-2 flex-wrap">
-                            <span class="px-2.5 py-1 rounded-xl bg-purple-700 text-white text-[10px] font-extrabold">${escapeAttr(item.role)}</span>
-                            <span class="text-[11px] text-mut font-mono">${escapeAttr(item.createdAt || '')}</span>
-                        </div>
-                        <h4 class="text-sm font-black">${escapeAttr(item.title)}</h4>
-                        <p class="text-xs text-sec leading-relaxed">${escapeAttr(item.message)}</p>
-                    </div>
-                `).join('');
-            }
-        }
-
-        /**
-         * =====================================================================
-         * 11. Admin Dashboard (Requests, Replies, Notifications, Structure, News, Cloud Sync)
-         * =====================================================================
-         */
-        function renderAdminDashboardPage() {
-            const apps = getAllApplicationsList();
-            const selectedApp = apps.find(a => a.id === state.selectedAdminReqId) || apps[0] || null;
-            if (selectedApp && state.selectedAdminReqId !== selectedApp.id) {
-                state.selectedAdminReqId = selectedApp.id;
-            }
-
+        function renderContactPage() {
             return `
-            <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
-                <div class="flex flex-wrap items-center justify-between gap-4">
-                    <div>
-                        <span class="px-3.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold">لوحة التحكم الإدارية</span>
-                        <h1 class="text-3xl sm:text-4xl font-black mt-2">${t('navAdmin')}</h1>
-                        <p class="text-xs sm:text-sm text-sec mt-1">إدارة طلبات الانضمام، القبول أو الإلغاء مع سبب الفشل، الهويات والباركود، والمزامنة السحابية</p>
-                    </div>
-                    <button type="button" onclick="lockAdminSession()" class="px-4 py-2 rounded-xl theme-surface text-xs font-extrabold text-rose-600 dark:text-rose-300 hover:border-rose-500">خروج من الإدارة</button>
-                </div>
-
-                <!-- 5 Admin Tabs -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-                    <button type="button" onclick="switchAdminTab('requests')" class="p-3.5 rounded-2xl text-start transition-all ${state.adminTab === 'requests' ? 'btn-iris-royal shadow-md' : 'theme-surface hover:border-purple-400'}">
-                        <span class="text-xs sm:text-sm font-black block">1. طلبات الانضمام</span>
-                        <span class="text-[11px] opacity-80">العدد: ${apps.length}</span>
-                    </button>
-                    <button type="button" onclick="switchAdminTab('replies')" class="p-3.5 rounded-2xl text-start transition-all ${state.adminTab === 'replies' ? 'btn-iris-royal shadow-md' : 'theme-surface hover:border-purple-400'}">
-                        <span class="text-xs sm:text-sm font-black block">2. الرد على الأسئلة</span>
-                        <span class="text-[11px] opacity-80">الرسائل: ${state.contactMessages.length}</span>
-                    </button>
-                    <button type="button" onclick="switchAdminTab('notifications')" class="p-3.5 rounded-2xl text-start transition-all ${state.adminTab === 'notifications' ? 'btn-iris-royal shadow-md' : 'theme-surface hover:border-purple-400'}">
-                        <span class="text-xs sm:text-sm font-black block">3. الإشعارات</span>
-                        <span class="text-[11px] opacity-80">إشعار الحركة</span>
-                    </button>
-                    <button type="button" onclick="switchAdminTab('structure')" class="p-3.5 rounded-2xl text-start transition-all ${state.adminTab === 'structure' ? 'btn-iris-royal shadow-md' : 'theme-surface hover:border-purple-400'}">
-                        <span class="text-xs sm:text-sm font-black block">4. تعديل الهيكلة</span>
-                        <span class="text-[11px] opacity-80">صور، أسماء، نبذة، مهام</span>
-                    </button>
-                    <button type="button" onclick="switchAdminTab('news')" class="p-3.5 rounded-2xl text-start transition-all ${state.adminTab === 'news' ? 'btn-iris-royal shadow-md' : 'theme-surface hover:border-purple-400'}">
-                        <span class="text-xs sm:text-sm font-black block">5. تحديث الخبر</span>
-                        <span class="text-[11px] opacity-80">إضافة وحذف الأخبار</span>
-                    </button>
-                </div>
-
-                ${state.adminTab === 'requests' ? renderAdminRequestsTab(apps, selectedApp) : ''}
-                ${state.adminTab === 'replies' ? renderAdminRepliesTab() : ''}
-                ${state.adminTab === 'notifications' ? renderAdminNotificationsTab() : ''}
-                ${state.adminTab === 'structure' ? renderAdminStructureTab() : ''}
-                ${state.adminTab === 'news' ? renderAdminNewsTab() : ''}
-
-                <!-- Cross-Device Firebase Sync Panel -->
-                ${renderAdminCloudSyncPanel()}
-            </section>
-            `;
-        }
-
-        function switchAdminTab(tab) {
-            state.adminTab = tab;
-            scheduleRender();
-        }
-
-        function lockAdminSession() {
-            state.adminUnlocked = false;
-            state.adminNewsUnlocked = false;
-            navigateTo('home');
-        }
-
-        function selectAdminRequest(reqId) {
-            state.selectedAdminReqId = reqId;
-            state.idFlipped = false;
-            state.adminFailureReasonInput = '';
-            const apps = getAllApplicationsList();
-            const found = apps.find(a => a.id === reqId);
-            if (found) {
-                if (found.idTierId) state.adminIdTierId = found.idTierId;
-                state.adminCustomRankInput = found.assignedRank || '';
-                state.adminFailureReasonInput = found.failureReason || '';
-            }
-            scheduleRender();
-        }
-
-        function renderAdminRequestsTab(apps, selectedApp) {
-            const activeTierId = selectedApp ? (selectedApp.idTierId || state.adminIdTierId) : state.adminIdTierId;
-            const activeRankVal = state.adminCustomRankInput !== ''
-                ? state.adminCustomRankInput
-                : (selectedApp ? (selectedApp.assignedRank || COUNCIL_ROLES[COUNCIL_ROLES.length - 1]) : COUNCIL_ROLES[COUNCIL_ROLES.length - 1]);
-
-            return `
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-4 space-y-3">
-                    <h2 class="text-base font-black text-purple-700 dark:text-purple-200">قائمة طلبات الانضمام</h2>
-                    ${apps.length === 0 ? `
-                        <div class="theme-surface rounded-3xl p-6 text-center text-xs sm:text-sm text-mut">
-                            لا توجد طلبات انضمام مقدمة حالياً. عند إتمام أي مستخدم لخطوات الانضمام والضغط على "إرسال طلب الانضمام" سيظهر طلبه هنا مباشرة.
-                        </div>
-                    ` : apps.map(req => {
-                        const isSelected = selectedApp && selectedApp.id === req.id;
-                        const isApproved = req.status === 'approved';
-                        const isRejected = req.status === 'rejected';
-                        const badgeCls = isApproved
-                            ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
-                            : isRejected
-                                ? 'bg-rose-500/20 text-rose-700 dark:text-rose-300'
-                                : 'bg-amber-500/20 text-amber-700 dark:text-amber-300';
-                        const badgeTxt = isApproved
-                            ? (req.assignedRank || 'مبارك الانضمام')
-                            : isRejected
-                                ? 'فشل طلبك'
-                                : 'طلبك قيد المراجعة';
-
-                        return `
-                        <button type="button" onclick="selectAdminRequest('${escapeAttr(req.id)}')" class="w-full text-start theme-surface hover:border-purple-400 ${isSelected ? 'ring-2 ring-purple-400' : ''} rounded-2xl p-4 space-y-2.5 transition-all">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-[11px] font-mono text-mut">${escapeAttr(req.idNumber || req.memberCode)}</span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeCls}">
-                                    ${escapeAttr(badgeTxt)}
-                                </span>
-                            </div>
-                            <div class="flex items-center justify-between gap-3 pt-1">
-                                <div class="min-w-0">
-                                    <span class="text-sm font-black block truncate">${escapeAttr(req.fullName)}</span>
-                                    <span class="text-[11px] text-sec block truncate">${escapeAttr(req.directorate || '')}</span>
-                                </div>
-                                <div class="w-12 h-12 rounded-xl overflow-hidden theme-surface-alt border border-purple-400/40 shrink-0 flex items-center justify-center">
-                                    ${req.avatarDataUrl
-                                        ? `<img src="${req.avatarDataUrl}" alt="${escapeAttr(req.fullName)}" class="w-full h-full object-cover">`
-                                        : `<span class="text-[10px] text-mut">بلا صورة</span>`
-                                    }
-                                </div>
-                            </div>
-                        </button>
-                        `;
-                    }).join('')}
-                </div>
-
-                <div class="lg:col-span-8 space-y-6">
-                    ${selectedApp ? `
-                    <div class="theme-surface rounded-3xl p-6 space-y-4">
-                        <div class="flex items-center justify-between gap-2 border-b border-thm pb-3">
-                            <h3 class="text-base font-black text-purple-700 dark:text-purple-200">تعديل معلومات وصورة المتقدم</h3>
-                            <span class="text-xs font-mono text-mut">${escapeAttr(selectedApp.privateCode)}</span>
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl theme-surface-alt">
-                            <div class="w-20 h-20 rounded-2xl overflow-hidden border border-purple-400/40 theme-surface shrink-0 flex items-center justify-center">
-                                ${selectedApp.avatarDataUrl
-                                    ? `<img src="${selectedApp.avatarDataUrl}" alt="${escapeAttr(selectedApp.fullName)}" class="w-full h-full object-cover">`
-                                    : `<span class="text-xs text-mut">بدون صورة</span>`
-                                }
-                            </div>
-                            <div class="flex-1 space-y-2 text-center sm:text-start">
-                                <p class="text-xs font-extrabold text-sec">تعديل الصورة الشخصية للمتقدم:</p>
-                                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                                    <label class="cursor-pointer px-3.5 py-2 rounded-xl btn-iris-royal text-xs font-extrabold">
-                                        تغيير / رفع صورة
-                                        <input type="file" accept="image/*" onchange="adminReplaceApplicantAvatar(event, '${escapeAttr(selectedApp.userId)}')" class="hidden">
-                                    </label>
-                                    <button type="button" onclick="adminClearApplicantAvatar('${escapeAttr(selectedApp.userId)}')" class="px-3.5 py-2 rounded-xl theme-surface text-xs font-bold text-rose-600 dark:text-rose-300">
-                                        إزالة الصورة
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-bold text-sec mb-1">الاسم الكامل</label>
-                                <input id="adm-edit-name" type="text" value="${escapeAttr(selectedApp.fullName)}" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-sec mb-1">المحافظة</label>
-                                <select id="adm-edit-gov" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
-                                    ${IRAQ_GOVERNORATES.map(g => `<option value="${g}" ${selectedApp.governorate === g ? 'selected' : ''}>${g}</option>`).join('')}
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-sec mb-1">المنطقة</label>
-                                <input id="adm-edit-area" type="text" value="${escapeAttr(selectedApp.area)}" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-sec mb-1">أقرب نقطة دالة</label>
-                                <input id="adm-edit-landmark" type="text" value="${escapeAttr(selectedApp.landmark)}" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-sec mb-1">رقم الهاتف</label>
-                                <input id="adm-edit-phone" type="text" value="${escapeAttr(selectedApp.phone)}" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-sec mb-1">المديرية والاختصاص</label>
-                                <input id="adm-edit-specialty" type="text" value="${escapeAttr(selectedApp.specialty || '')}" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-sec mb-1">دوافع الانضمام / ملاحظة الطلب</label>
-                            <textarea id="adm-edit-reason" rows="2" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">${escapeAttr(selectedApp.reason || '')}</textarea>
-                        </div>
-
-                        <div class="flex justify-end">
-                            <button type="button" onclick="saveApplicantRepairs('${escapeAttr(selectedApp.userId)}')" class="px-5 py-2.5 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-extrabold text-purple-700 dark:text-purple-200">
-                                حفظ تعديلات معلومات المتقدم
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="theme-surface rounded-3xl p-6 space-y-4">
-                        <div class="flex items-center justify-between gap-2">
-                            <div>
-                                <span class="text-xs font-extrabold text-purple-700 dark:text-purple-200">معاينة شكل الهوية والباركود</span>
-                                <h3 class="text-base font-black">شكل الهوية وتفاصيلها</h3>
-                            </div>
-                            <span class="text-xs font-bold text-mut">${escapeAttr((ID_CARD_TIERS.find(t => t.id === activeTierId) || ID_CARD_TIERS[1]).name)}</span>
-                        </div>
-
-                        ${renderOfficialIdCardFlippable(selectedApp, {
-                            tierId: activeTierId,
-                            customRank: activeRankVal,
-                            customBarcode: selectedApp.barcodeValue || selectedApp.idNumber || selectedApp.memberCode,
-                            customBackNote: selectedApp.idBackNote || state.adminCustomIdBackNote,
-                            flipped: state.idFlipped,
-                            toggleFnName: 'toggleIdCardFlip()'
-                        })}
-                    </div>
-
-                    <div class="theme-surface rounded-3xl p-6 space-y-4">
-                        <h3 class="text-base font-black text-purple-700 dark:text-purple-200 border-b border-thm pb-3">الصنف، الصفة، الباركود، والقبول أو الإلغاء</h3>
-
-                        <div>
-                            <label class="block text-xs font-bold text-sec mb-1.5">1. اختر الصنف / نوع الهوية</label>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                                ${ID_CARD_TIERS.map(tier => `
-                                    <button type="button" onclick="setAdminIdTier('${escapeAttr(selectedApp.userId)}', '${tier.id}')" class="p-3 rounded-2xl text-start transition-all ${activeTierId === tier.id ? 'btn-iris-royal shadow-sm' : 'theme-surface-alt hover:border-purple-400'}">
-                                        <span class="text-xs font-black block">${tier.name}</span>
-                                        <span class="text-[10px] opacity-80 block mt-0.5">${tier.subtitle}</span>
-                                    </button>
-                                `).join('')}
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-bold text-sec mb-1">2. اختر من رتب الهيكلة (يشمل المديريات الثمانية)</label>
-                                <select id="adm-rank-select" onchange="onAdminSelectRank(this.value)" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
-                                    ${COUNCIL_ROLES.map(role => `<option value="${escapeAttr(role)}" ${activeRankVal === role ? 'selected' : ''}>${role}</option>`).join('')}
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-sec mb-1">خيار ثانٍ: اكتب الصفة / الرتبة يدوياً</label>
-                                <input id="adm-custom-rank-input" type="text" value="${escapeAttr(state.adminCustomRankInput)}" oninput="state.adminCustomRankInput = this.value;" placeholder="اكتب الصفة المخصصة هنا..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-sec mb-1">3. الباركود / الرقم التعريفي (مع خيار اللصق المباشر)</label>
-                            <div class="flex flex-col sm:flex-row gap-2">
-                                <input id="adm-barcode-input" type="text" value="${escapeAttr(selectedApp.barcodeValue || selectedApp.idNumber || selectedApp.memberCode)}" class="flex-1 px-4 py-2.5 rounded-xl theme-input text-sm font-mono">
-                                <button type="button" onclick="pasteIntoBarcodeField()" class="px-4 py-2.5 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-extrabold text-purple-700 dark:text-purple-200 shrink-0">
-                                    لصق الباركود
-                                </button>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-sec mb-1">نص الوجه الخلفي للهوية</label>
-                            <input id="adm-back-note" type="text" value="${escapeAttr(selectedApp.idBackNote || state.adminCustomIdBackNote)}" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
-                        </div>
-
-                        <!-- Approve Action -->
-                        <div class="pt-2">
-                            <button type="button" onclick="approveJoinApplication('${escapeAttr(selectedApp.userId)}', '${escapeAttr(selectedApp.id)}')" class="w-full btn-iris-royal py-3.5 rounded-2xl text-sm font-extrabold shadow-md">
-                                قبول الطلب وإرسال "مبارك الانضمام" إلى إشعارات المتقدم
-                            </button>
-                        </div>
-
-                        <!-- Reject / Cancel Action with Failure Reason -->
-                        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 space-y-3 mt-3">
-                            <label class="block text-xs font-extrabold text-rose-700 dark:text-rose-300">
-                                إلغاء الطلب — اكتب سبب الفشل (يُرسل إلى إشعارات المتقدم باسم "فشل طلبك" مع السبب)
-                            </label>
-                            <textarea id="adm-failure-reason-input" rows="2" oninput="state.adminFailureReasonInput = this.value;" placeholder="اكتب سبب فشل أو إلغاء الطلب هنا..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">${escapeAttr(state.adminFailureReasonInput || selectedApp.failureReason || '')}</textarea>
-                            <button type="button" onclick="rejectJoinApplication('${escapeAttr(selectedApp.userId)}', '${escapeAttr(selectedApp.id)}')" class="w-full py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold transition-all">
-                                إلغاء الطلب وإرسال "فشل طلبك" مع السبب
-                            </button>
-                        </div>
-                    </div>
-                    ` : `
-                    <div class="theme-surface rounded-3xl p-8 text-center text-sm text-mut">
-                        اختر طلباً من القائمة لعرض تفاصيله وإصلاح معلوماته ومعاينة هويته.
-                    </div>
-                    `}
-                </div>
-            </div>
-            `;
-        }
-
-        function setAdminIdTier(targetUserId, tierId) {
-            state.adminIdTierId = tierId;
-            const store = loadUsersStore();
-            const rec = store[targetUserId];
-            if (rec && rec.application) {
-                rec.application.idTierId = tierId;
-                rec.application.updatedAt = Date.now();
-                saveUsersStore(store);
-                if (targetUserId === state.currentUserId) {
-                    state.application = rec.application;
-                }
-            }
-            scheduleRender();
-        }
-
-        function onAdminSelectRank(roleVal) {
-            state.adminCustomRankInput = roleVal;
-            const customInput = document.getElementById('adm-custom-rank-input');
-            if (customInput) customInput.value = roleVal;
-            scheduleRender();
-        }
-
-        async function pasteIntoBarcodeField() {
-            const input = document.getElementById('adm-barcode-input');
-            if (!input) return;
-            try {
-                if (navigator.clipboard && navigator.clipboard.readText) {
-                    const clipText = await navigator.clipboard.readText();
-                    if (clipText && clipText.trim()) {
-                        input.value = clipText.trim();
-                        showToast('تم لصق الباركود من الحافظة.');
-                        return;
-                    }
-                }
-            } catch (err) {}
-            input.focus();
-            showToast('حدد الحقل واضغط لصق (Ctrl+V / Paste) لإدراج الباركود.');
-        }
-
-        function adminReplaceApplicantAvatar(e, targetUserId) {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(ev) {
-                const store = loadUsersStore();
-                const rec = store[targetUserId];
-                if (rec && rec.application) {
-                    rec.application.avatarDataUrl = ev.target.result;
-                    rec.application.updatedAt = Date.now();
-                    saveUsersStore(store);
-                    if (targetUserId === state.currentUserId) state.application = rec.application;
-                    showToast('تم تحديث صورة المتقدم بنجاح.');
-                    scheduleRender();
-                }
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function adminClearApplicantAvatar(targetUserId) {
-            const store = loadUsersStore();
-            const rec = store[targetUserId];
-            if (rec && rec.application) {
-                rec.application.avatarDataUrl = '';
-                rec.application.updatedAt = Date.now();
-                saveUsersStore(store);
-                if (targetUserId === state.currentUserId) state.application = rec.application;
-                showToast('تمت إزالة الصورة الشخصية للمتقدم.');
-                scheduleRender();
-            }
-        }
-
-        function saveApplicantRepairs(targetUserId) {
-            const store = loadUsersStore();
-            const rec = store[targetUserId];
-            if (!rec || !rec.application) return;
-
-            rec.application = {
-                ...rec.application,
-                fullName: (document.getElementById('adm-edit-name')?.value || rec.application.fullName).trim(),
-                governorate: document.getElementById('adm-edit-gov')?.value || rec.application.governorate,
-                area: (document.getElementById('adm-edit-area')?.value || rec.application.area).trim(),
-                landmark: (document.getElementById('adm-edit-landmark')?.value || rec.application.landmark).trim(),
-                phone: (document.getElementById('adm-edit-phone')?.value || rec.application.phone).trim(),
-                specialty: (document.getElementById('adm-edit-specialty')?.value || rec.application.specialty || '').trim(),
-                reason: (document.getElementById('adm-edit-reason')?.value || rec.application.reason || '').trim(),
-                updatedAt: Date.now()
-            };
-
-            saveUsersStore(store);
-            if (targetUserId === state.currentUserId) {
-                state.application = rec.application;
-            }
-            showToast('تم حفظ تعديلات معلومات المتقدم وتحديث الهوية.');
-            scheduleRender();
-        }
-
-        function approveJoinApplication(targetUserId, reqId) {
-            const customRankField = document.getElementById('adm-custom-rank-input');
-            const selectRankField = document.getElementById('adm-rank-select');
-            const barcodeInput = document.getElementById('adm-barcode-input');
-            const backNoteInput = document.getElementById('adm-back-note');
-
-            const chosenRank = (customRankField && customRankField.value.trim())
-                ? customRankField.value.trim()
-                : (selectRankField ? selectRankField.value : 'عضو معتمد');
-            const inferredDir = inferDirectorateFromRank(chosenRank, null);
-            const customBarcode = barcodeInput && barcodeInput.value.trim()
-                ? barcodeInput.value.trim()
-                : ('ID-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000));
-            const backNote = backNoteInput && backNoteInput.value.trim()
-                ? backNoteInput.value.trim()
-                : state.adminCustomIdBackNote;
-
-            const store = loadUsersStore();
-            const rec = store[targetUserId];
-            if (!rec || !rec.application || rec.application.id !== reqId) {
-                showToast('تعذر العثور على الطلب المحدد.');
-                return;
-            }
-
-            const privateCode = rec.application.privateCode || ('IRS-' + Math.floor(100000 + Math.random() * 900000));
-            const approvedAt = new Date().toISOString().slice(0, 10).replace(/-/g, '/');
-
-            rec.application = {
-                ...rec.application,
-                status: 'approved',
-                statusLabel: 'مبارك الانضمام',
-                assignedRank: chosenRank,
-                failureReason: '',
-                directorate: inferredDir || rec.application.directorate,
-                idTierId: state.adminIdTierId || rec.application.idTierId || 'members',
-                privateCode,
-                idNumber: customBarcode,
-                memberCode: customBarcode,
-                barcodeValue: customBarcode,
-                idBackNote: backNote,
-                approvedAt,
-                updatedAt: Date.now()
-            };
-
-            rec.personalNotifications = Array.isArray(rec.personalNotifications) ? rec.personalNotifications : [];
-            rec.personalNotifications.unshift({
-                id: 'pn-app-' + Date.now(),
-                title: 'مبارك الانضمام',
-                message: `مبارك الانضمام — تم قبول طلبك واعتماد هويتك بصفة (${chosenRank}) ضمن (${rec.application.directorate}) • الباركود: ${customBarcode}.`,
-                createdAt: approvedAt,
-                read: false
-            });
-
-            store[targetUserId] = rec;
-            saveUsersStore(store);
-
-            if (targetUserId === state.currentUserId) {
-                state.application = rec.application;
-            }
-
-            state.adminCustomRankInput = '';
-            state.adminFailureReasonInput = '';
-            updateNotificationBadge();
-            syncAllSharedDataToCloud();
-            showToast(`تم قبول الطلب وإرسال "مبارك الانضمام" إلى إشعارات ${rec.application.fullName}.`);
-            scheduleRender();
-        }
-
-        function rejectJoinApplication(targetUserId, reqId) {
-            const reasonField = document.getElementById('adm-failure-reason-input');
-            const failureReason = (reasonField ? reasonField.value.trim() : '') || state.adminFailureReasonInput.trim();
-
-            if (!failureReason) {
-                showToast('يرجى كتابة سبب الفشل أولاً قبل إلغاء الطلب.');
-                if (reasonField) reasonField.focus();
-                return;
-            }
-
-            const store = loadUsersStore();
-            const rec = store[targetUserId];
-            if (!rec || !rec.application || rec.application.id !== reqId) {
-                showToast('تعذر العثور على الطلب المحدد.');
-                return;
-            }
-
-            const rejectedAt = new Date().toISOString().slice(0, 10).replace(/-/g, '/');
-
-            rec.application = {
-                ...rec.application,
-                status: 'rejected',
-                statusLabel: 'فشل طلبك',
-                failureReason,
-                rejectedAt,
-                updatedAt: Date.now()
-            };
-
-            rec.personalNotifications = Array.isArray(rec.personalNotifications) ? rec.personalNotifications : [];
-            rec.personalNotifications.unshift({
-                id: 'pn-rej-' + Date.now(),
-                title: 'فشل طلبك',
-                message: `فشل طلبك — سبب الفشل: ${failureReason}`,
-                createdAt: rejectedAt,
-                read: false
-            });
-
-            store[targetUserId] = rec;
-            saveUsersStore(store);
-
-            if (targetUserId === state.currentUserId) {
-                state.application = rec.application;
-            }
-
-            state.adminFailureReasonInput = '';
-            updateNotificationBadge();
-            syncAllSharedDataToCloud();
-            showToast(`تم إلغاء الطلب وإرسال "فشل طلبك" مع السبب إلى إشعارات ${rec.application.fullName}.`);
-            scheduleRender();
-        }
-
-        function renderAdminRepliesTab() {
-            return `
-            <div class="space-y-4">
-                <h2 class="text-base font-black text-purple-700 dark:text-purple-200">رسائل وطلبات تواصل معنا</h2>
-                ${state.contactMessages.length === 0 ? `
-                    <div class="theme-surface rounded-3xl p-7 text-center text-sm text-mut">
-                        لا توجد رسائل واردة حالياً. يمكنك إرسال طلب من صفحة "تواصل معنا" بعد الانضمام ليظهر هنا.
-                    </div>
-                ` : state.contactMessages.map(msg => `
-                    <div class="theme-surface rounded-3xl p-5 sm:p-6 space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-thm pb-3">
-                            <div class="flex items-center gap-2.5 flex-wrap">
-                                <span class="text-sm font-black">${escapeAttr(msg.senderName)}</span>
-                                <span class="px-3 py-0.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold">${escapeAttr(msg.msgType || 'استفسار')}</span>
-                                <span class="text-xs text-mut font-mono">${escapeAttr(msg.contactInfo || '')}</span>
-                            </div>
-                            <span class="text-xs text-mut font-mono">${escapeAttr(msg.createdAt)}</span>
-                        </div>
-
-                        <p class="text-sm text-sec leading-relaxed">${escapeAttr(msg.body)}</p>
-
-                        ${msg.reply ? `
-                            <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs sm:text-sm">
-                                <span class="font-extrabold text-emerald-700 dark:text-emerald-300 block mb-1">الرد المرسل (${escapeAttr(msg.repliedAt || '')}):</span>
-                                <p class="text-sec">${escapeAttr(msg.reply)}</p>
-                            </div>
-                        ` : ''}
-
-                        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-                            <input id="reply-input-${escapeAttr(msg.id)}" type="text" value="${escapeAttr(msg.reply || '')}" placeholder="اكتب الرد الذي سيصل إلى إشعارات هذا المستخدم فقط..." class="flex-1 px-4 py-2.5 rounded-xl theme-input text-sm">
-                            <button type="button" onclick="sendAdminReplyToMessage('${escapeAttr(msg.id)}')" class="btn-iris-royal px-6 py-2.5 rounded-xl text-xs font-extrabold shrink-0">إرسال الرد</button>
-                        </div>
-                    </div>
-                `).join('')}
-            </div>
-            `;
-        }
-
-        function sendAdminReplyToMessage(msgId) {
-            const inputEl = document.getElementById('reply-input-' + msgId);
-            const replyText = inputEl ? inputEl.value.trim() : '';
-            if (!replyText) {
-                showToast('يرجى كتابة نص الرد أولاً.');
-                return;
-            }
-
-            const idx = state.contactMessages.findIndex(m => m.id === msgId);
-            if (idx === -1) return;
-
-            const repliedAt = new Date().toISOString().slice(0, 10).replace(/-/g, '/');
-            const targetMsg = state.contactMessages[idx];
-            targetMsg.reply = replyText;
-            targetMsg.repliedAt = repliedAt;
-            safeWriteJson(STORAGE_MESSAGES_KEY, state.contactMessages);
-
-            pushPersonalNotification(
-                targetMsg.senderUserId,
-                `رد الإدارة على طلبك (${targetMsg.msgType || 'تواصل معنا'})`,
-                replyText
-            );
-
-            syncAllSharedDataToCloud();
-            showToast('تم إرسال الرد ووصل إلى قسم إشعارات المرسل فقط.');
-            scheduleRender();
-        }
-
-        function renderAdminNotificationsTab() {
-            return `
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-6 theme-surface rounded-3xl p-6 space-y-4">
-                    <h2 class="text-base font-black text-purple-700 dark:text-purple-200">نشر إشعار عام في "إشعار الحركة"</h2>
-                    <p class="text-xs text-sec">اختر الصفة أو الرتبة التي سيظهر الإشعار باسمها لجميع المستخدمين في تبويب "إشعار الحركة".</p>
-
-                    <form onsubmit="publishMovementNotification(event)" class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-bold text-sec mb-1">صفة أو رتبة الناشر</label>
-                            <select id="adm-notif-role" onchange="state.adminBroadcastRole = this.value;" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
-                                ${COUNCIL_ROLES.map(role => `<option value="${escapeAttr(role)}" ${state.adminBroadcastRole === role ? 'selected' : ''}>${role}</option>`).join('')}
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-sec mb-1">عنوان الإشعار</label>
-                            <input id="adm-notif-title" type="text" required placeholder="مثال: توجيه تنظيمي هام" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-sec mb-1">نص الإشعار</label>
-                            <textarea id="adm-notif-body" rows="4" required placeholder="اكتب تفاصيل الإشعار العام للحركة..." class="w-full px-4 py-2.5 rounded-xl theme-input text-sm"></textarea>
-                        </div>
-
-                        <button type="submit" class="w-full btn-iris-royal py-3 rounded-2xl text-xs sm:text-sm font-extrabold">نشر في إشعار الحركة</button>
-                    </form>
-                </div>
-
-                <div class="lg:col-span-6 space-y-3">
-                    <h3 class="text-base font-black text-purple-700 dark:text-purple-200">الإشعارات العامة المنشورة (${state.movementNotifications.length})</h3>
-                    ${state.movementNotifications.map(n => `
-                        <div class="theme-surface rounded-2xl p-4 space-y-1.5">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="px-2.5 py-0.5 rounded-lg bg-purple-700 text-white text-[10px] font-extrabold">${escapeAttr(n.role)}</span>
-                                <span class="text-[11px] text-mut font-mono">${escapeAttr(n.createdAt || '')}</span>
-                            </div>
-                            <h4 class="text-sm font-black">${escapeAttr(n.title)}</h4>
-                            <p class="text-xs text-sec leading-relaxed">${escapeAttr(n.message)}</p>
-                        </div>
-                    `).join('')}
-                </div>
-            </div>
-            `;
-        }
-
-        function publishMovementNotification(e) {
-            e.preventDefault();
-            const role = document.getElementById('adm-notif-role').value;
-            const title = document.getElementById('adm-notif-title').value.trim();
-            const message = document.getElementById('adm-notif-body').value.trim();
-
-            const entry = {
-                id: 'mn-' + Date.now(),
-                role,
-                title,
-                message,
-                createdAt: new Date().toISOString().slice(0, 10).replace(/-/g, '/')
-            };
-
-            state.movementNotifications.unshift(entry);
-            safeWriteJson(STORAGE_NOTIFS_KEY, state.movementNotifications);
-            document.getElementById('adm-notif-title').value = '';
-            document.getElementById('adm-notif-body').value = '';
-            updateNotificationBadge();
-            syncAllSharedDataToCloud();
-            showToast('تم نشر الإشعار العام في قسم "إشعار الحركة".');
-            scheduleRender();
-        }
-
-        function renderAdminStructureTab() {
-            const allMembers = getAllStructureMembersFlat();
-            const editingMember = getStructureMemberById(state.selectedStructureEditId) || state.structure.founder;
-
-            return `
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-5 space-y-2.5">
-                    <h2 class="text-base font-black text-purple-700 dark:text-purple-200">اختر شخصية من الهيكلة لتعديلها</h2>
-                    ${allMembers.map(m => {
-                        const isSel = m.id === editingMember.id;
-                        return `
-                        <button type="button" onclick="selectStructureMemberToEdit('${escapeAttr(m.id)}')" class="w-full p-3.5 rounded-2xl theme-surface hover:border-purple-400 ${isSel ? 'ring-2 ring-purple-400' : ''} flex items-center gap-3 text-start transition-all">
-                            <div class="w-12 h-12 rounded-xl overflow-hidden theme-surface-alt border border-purple-400/40 shrink-0 flex items-center justify-center">
-                                ${m.photoDataUrl
-                                    ? `<img src="${m.photoDataUrl}" alt="${escapeAttr(m.name)}" class="w-full h-full object-cover">`
-                                    : `<span class="text-[9px] text-mut text-center px-1">${t('unknownPhoto')}</span>`
-                                }
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <span class="text-sm font-black block truncate">${escapeAttr(m.name)}</span>
-                                <span class="text-[11px] text-purple-700 dark:text-purple-200 font-bold block truncate">${escapeAttr(m.role)}</span>
-                            </div>
-                        </button>
-                        `;
-                    }).join('')}
-                </div>
-
-                <div class="lg:col-span-7 theme-surface rounded-3xl p-6 space-y-4">
-                    <div class="flex items-center justify-between gap-2 border-b border-thm pb-3">
-                        <h3 class="text-base font-black text-purple-700 dark:text-purple-200">تعديل: ${escapeAttr(editingMember.role)}</h3>
-                        <button type="button" onclick="resetStructureToDefault()" class="text-xs text-rose-600 dark:text-rose-300 hover:underline">استعادة الافتراضي</button>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl theme-surface-alt">
-                        <div class="w-24 h-24 rounded-2xl overflow-hidden border border-purple-400/40 theme-surface shrink-0 flex items-center justify-center">
-                            ${editingMember.photoDataUrl
-                                ? `<img src="${editingMember.photoDataUrl}" alt="${escapeAttr(editingMember.name)}" class="w-full h-full object-cover">`
-                                : `<span class="text-[11px] text-mut text-center px-2">${t('unknownPhoto')}</span>`
-                            }
-                        </div>
-                        <div class="space-y-2 text-center sm:text-start">
-                            <p class="text-xs font-extrabold text-sec">صورة الشخصية المربعة</p>
-                            <div class="flex flex-wrap justify-center sm:justify-start gap-2">
-                                <label class="cursor-pointer px-4 py-2 rounded-xl btn-iris-royal text-xs font-extrabold">
-                                    رفع صورة
-                                    <input type="file" accept="image/*" onchange="onStructurePhotoPicked(event, '${escapeAttr(editingMember.id)}')" class="hidden">
-                                </label>
-                                <button type="button" onclick="clearStructurePhoto('${escapeAttr(editingMember.id)}')" class="px-3.5 py-2 rounded-xl theme-surface text-xs font-bold text-rose-600 dark:text-rose-300">حذف الصورة</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <form onsubmit="saveStructureMemberEdit(event, '${escapeAttr(editingMember.id)}')" class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-bold text-sec mb-1">الاسم</label>
-                            <input id="st-edit-name" type="text" required value="${escapeAttr(editingMember.name)}" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-sec mb-1">المنصب / الصفة</label>
-                            <input id="st-edit-role" type="text" required value="${escapeAttr(editingMember.role)}" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-sec mb-1">النبذة</label>
-                            <textarea id="st-edit-bio" rows="3" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">${escapeAttr(editingMember.bio || '')}</textarea>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-sec mb-1">المهام</label>
-                            <textarea id="st-edit-tasks" rows="3" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">${escapeAttr(editingMember.tasks || '')}</textarea>
-                        </div>
-
-                        <button type="submit" class="w-full btn-iris-royal py-3 rounded-2xl text-xs sm:text-sm font-extrabold">حفظ تغييرات الهيكلة</button>
-                    </form>
-                </div>
-            </div>
-            `;
-        }
-
-        function selectStructureMemberToEdit(id) {
-            state.selectedStructureEditId = id;
-            scheduleRender();
-        }
-
-        function onStructurePhotoPicked(e, memberId) {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(ev) {
-                updateStructureMemberField(memberId, 'photoDataUrl', ev.target.result);
-                showToast('تم تحديث صورة الشخصية.');
-                scheduleRender();
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function clearStructurePhoto(memberId) {
-            updateStructureMemberField(memberId, 'photoDataUrl', '');
-            showToast('تمت إزالة الصورة وأصبحت صورة مجهولة.');
-            scheduleRender();
-        }
-
-        function updateStructureMemberField(memberId, field, value) {
-            if (state.structure.founder.id === memberId) {
-                state.structure.founder[field] = value;
-            } else {
-                const l = state.structure.leaders.find(item => item.id === memberId);
-                if (l) l[field] = value;
-                const c = state.structure.council.find(item => item.id === memberId);
-                if (c) c[field] = value;
-            }
-            saveStructureData();
-        }
-
-        function saveStructureMemberEdit(e, memberId) {
-            e.preventDefault();
-            const nameVal = document.getElementById('st-edit-name').value.trim();
-            const roleVal = document.getElementById('st-edit-role').value.trim();
-            const bioVal = document.getElementById('st-edit-bio').value.trim() || 'لم تُنشر نبذة';
-            const tasksVal = document.getElementById('st-edit-tasks').value.trim() || 'لم تُنشر نبذة';
-
-            updateStructureMemberField(memberId, 'name', nameVal);
-            updateStructureMemberField(memberId, 'role', roleVal);
-            updateStructureMemberField(memberId, 'bio', bioVal);
-            updateStructureMemberField(memberId, 'tasks', tasksVal);
-
-            showToast('تم حفظ تعديلات الهيكلة بنجاح.');
-            scheduleRender();
-        }
-
-        function resetStructureToDefault() {
-            state.structure = {
-                founder: { ...DEFAULT_FOUNDER },
-                leaders: DEFAULT_LEADERS_4.map(x => ({ ...x })),
-                council: DEFAULT_COUNCIL_8.map(x => ({ ...x }))
-            };
-            saveStructureData();
-            showToast('تمت استعادة بيانات الهيكلة الافتراضية.');
-            scheduleRender();
-        }
-
-        function renderAdminNewsTab() {
-            if (!state.adminNewsUnlocked) {
-                return `
-                <div class="theme-surface rounded-3xl p-7 sm:p-8 text-center space-y-4 max-w-xl mx-auto">
-                    <h2 class="text-xl font-black text-purple-700 dark:text-purple-200">${t('passcodeModalTitle')}</h2>
-                    <p class="text-xs sm:text-sm text-sec">${t('passcodeModalDesc')}</p>
-                    <button type="button" onclick="openNewsUnlockPasscodeModal()" class="btn-iris-royal px-6 py-3 rounded-2xl text-xs sm:text-sm font-extrabold">
-                        إدخال رمز تحديث الأخبار
-                    </button>
-                </div>
-                `;
-            }
-
-            return `
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-5 theme-surface rounded-3xl p-6 space-y-4">
-                    <h2 class="text-base font-black text-purple-700 dark:text-purple-200">إضافة خبر / بيان جديد</h2>
-                    <form onsubmit="addMediaEntry(event)" class="space-y-3.5">
-                        <div>
-                            <label class="block text-xs font-bold text-sec mb-1">التصنيف</label>
-                            <select id="in-m-cat" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
-                                <option value="news">الأخبار</option>
-                                <option value="statements">البيانات</option>
-                                <option value="field">الميدان</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-sec mb-1">العنوان</label>
-                            <input id="in-m-title" type="text" required placeholder="عنوان الخبر أو البيان" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-sec mb-1">التاريخ</label>
-                            <input id="in-m-date" type="text" value="2026/12/01" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-sec mb-1">رابط الصورة (اختياري)</label>
-                            <input id="in-m-img" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-sec mb-1">النص الكامل</label>
-                            <textarea id="in-m-body" rows="4" required placeholder="نص الخبر..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm"></textarea>
-                        </div>
-                        <button type="submit" class="w-full btn-iris-royal py-3 rounded-2xl text-xs sm:text-sm font-extrabold">نشر الخبر الآن</button>
-                    </form>
-                </div>
-
-                <div class="lg:col-span-7 space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <h3 class="text-base font-black text-purple-700 dark:text-purple-200">الأخبار المنشورة (${state.mediaList.length})</h3>
-                        <button type="button" onclick="restoreDefaultMedia()" class="text-xs font-bold text-purple-700 dark:text-purple-300 hover:underline">استعادة الافتراضي</button>
-                    </div>
-
-                    ${state.mediaList.length === 0 ? `
-                        <div class="theme-surface rounded-3xl p-6 text-center text-xs sm:text-sm text-mut">
-                            تم حذف جميع الأخبار حالياً. يمكنك إضافة خبر جديد من النموذج المجاور أو استعادة الافتراضي.
-                        </div>
-                    ` : state.mediaList.map(item => `
-                        <div class="theme-surface rounded-2xl p-4 flex items-start justify-between gap-4">
-                            <div class="space-y-1 min-w-0">
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="px-2.5 py-0.5 rounded-lg bg-purple-600/15 text-purple-700 dark:text-purple-200 text-[10px] font-extrabold">${escapeAttr(item.categoryName)}</span>
-                                    <span class="text-[11px] font-mono text-mut">${escapeAttr(item.date)}</span>
-                                </div>
-                                <h4 class="text-sm font-black truncate">${escapeAttr(item.title)}</h4>
-                                <p class="text-xs text-sec line-clamp-2">${escapeAttr(item.body)}</p>
-                            </div>
-                            <button type="button" onclick="deleteMediaEntry('${escapeAttr(item.id)}')" class="px-3 py-1.5 rounded-xl bg-rose-600/15 hover:bg-rose-600 text-rose-700 dark:text-rose-200 hover:text-white text-xs font-extrabold shrink-0 transition-all">
-                                حذف
-                            </button>
-                        </div>
-                    `).join('')}
-                </div>
-            </div>
-            `;
-        }
-
-        /**
-         * =====================================================================
-         * 12. Cross-Device Firebase Sync Engine (Realtime DB + Firestore) & Boot
-         * =====================================================================
-         */
-        function loadSavedFirebaseConfig() {
-            const cfg = safeReadJson(STORAGE_FIREBASE_CFG_KEY, null);
-            if (cfg && typeof cfg === 'object' && cfg.apiKey && cfg.projectId) {
-                return {
-                    apiKey: String(cfg.apiKey || '').trim(),
-                    authDomain: String(cfg.authDomain || '').trim(),
-                    databaseURL: String(cfg.databaseURL || '').trim(),
-                    projectId: String(cfg.projectId || '').trim(),
-                    appId: String(cfg.appId || '').trim()
-                };
-            }
-            return {
-                apiKey: '',
-                authDomain: '',
-                databaseURL: '',
-                projectId: '',
-                appId: ''
-            };
-        }
-
-        function saveAndConnectFirebaseConfig(e) {
-            e.preventDefault();
-            const cfg = {
-                apiKey: (document.getElementById('fb-cfg-apikey')?.value || '').trim(),
-                authDomain: (document.getElementById('fb-cfg-authdomain')?.value || '').trim(),
-                databaseURL: (document.getElementById('fb-cfg-dburl')?.value || '').trim(),
-                projectId: (document.getElementById('fb-cfg-projectid')?.value || '').trim(),
-                appId: (document.getElementById('fb-cfg-appid')?.value || '').trim()
-            };
-
-            if (!cfg.apiKey || !cfg.projectId) {
-                showToast('يرجى إدخال apiKey و projectId على الأقل لتفعيل المزامنة السحابية.');
-                return;
-            }
-
-            safeWriteJson(STORAGE_FIREBASE_CFG_KEY, cfg);
-            initFirebaseCrossDeviceSync(cfg, true);
-        }
-
-        function clearFirebaseConfig() {
-            localStorage.removeItem(STORAGE_FIREBASE_CFG_KEY);
-            cloudState.enabled = false;
-            cloudState.connected = false;
-            cloudState.mode = 'local';
-            cloudState.errorMsg = '';
-            cloudState.rtdbRef = null;
-            cloudState.fsDocRef = null;
-            showToast('تم فصل الربط السحابي والعودة إلى الوضع المحلي.');
-            scheduleRender();
-        }
-
-        function buildSharedSnapshotPayload() {
-            return {
-                users: loadUsersStore(),
-                structure: state.structure,
-                movementNotifications: state.movementNotifications,
-                contactMessages: state.contactMessages,
-                mediaList: state.mediaList,
-                updatedAt: Date.now()
-            };
-        }
-
-        function applyRemoteSnapshotPayload(remote) {
-            if (!remote || typeof remote !== 'object') return;
-            isApplyingRemotePayload = true;
-            let changed = false;
-
-            try {
-                if (remote.users && typeof remote.users === 'object') {
-                    const localUsers = loadUsersStore();
-                    const mergedUsers = { ...localUsers };
-                    for (const uid of Object.keys(remote.users)) {
-                        const rUser = remote.users[uid];
-                        if (!rUser || typeof rUser !== 'object') continue;
-                        const lUser = localUsers[uid];
-                        if (!lUser) {
-                            mergedUsers[uid] = rUser;
-                            changed = true;
-                        } else {
-                            const rApp = rUser.application || null;
-                            const lApp = lUser.application || null;
-                            const rTime = Number((rApp && (rApp.updatedAt || rApp.submittedAt)) || 0);
-                            const lTime = Number((lApp && (lApp.updatedAt || lApp.submittedAt)) || 0);
-
-                            const chosenApp = rApp && (!lApp || rTime >= lTime || rApp.status !== lApp.status)
-                                ? rApp
-                                : (lApp || rApp);
-
-                            const rNotifs = Array.isArray(rUser.personalNotifications) ? rUser.personalNotifications : [];
-                            const lNotifs = Array.isArray(lUser.personalNotifications) ? lUser.personalNotifications : [];
-                            const notifMap = new Map();
-                            [...rNotifs, ...lNotifs].forEach(n => {
-                                if (n && n.id) notifMap.set(n.id, n);
-                            });
-                            const mergedNotifs = Array.from(notifMap.values());
-
-                            mergedUsers[uid] = {
-                                ...lUser,
-                                ...rUser,
-                                userId: uid,
-                                application: chosenApp,
-                                personalNotifications: mergedNotifs
-                            };
-
-                            if (JSON.stringify(chosenApp) !== JSON.stringify(lApp) || mergedNotifs.length !== lNotifs.length) {
-                                changed = true;
-                            }
-                        }
-                    }
-
-                    if (changed) {
-                        saveUsersStore(mergedUsers);
-                        const curRec = mergedUsers[state.currentUserId];
-                        if (curRec) {
-                            state.application = curRec.application || null;
-                        }
-                    }
-                }
-
-                if (Array.isArray(remote.movementNotifications)) {
-                    if (JSON.stringify(remote.movementNotifications) !== JSON.stringify(state.movementNotifications)) {
-                        state.movementNotifications = remote.movementNotifications;
-                        safeWriteJson(STORAGE_NOTIFS_KEY, state.movementNotifications);
-                        changed = true;
-                    }
-                }
-
-                if (Array.isArray(remote.contactMessages)) {
-                    if (JSON.stringify(remote.contactMessages) !== JSON.stringify(state.contactMessages)) {
-                        state.contactMessages = remote.contactMessages;
-                        safeWriteJson(STORAGE_MESSAGES_KEY, state.contactMessages);
-                        changed = true;
-                    }
-                }
-
-                if (Array.isArray(remote.mediaList)) {
-                    if (JSON.stringify(remote.mediaList) !== JSON.stringify(state.mediaList)) {
-                        state.mediaList = remote.mediaList;
-                        safeWriteJson(STORAGE_MEDIA_KEY, state.mediaList);
-                        changed = true;
-                    }
-                }
-
-                if (remote.structure && remote.structure.founder) {
-                    const normalizedStruct = {
-                        founder: { ...DEFAULT_FOUNDER, ...remote.structure.founder },
-                        leaders: Array.isArray(remote.structure.leaders)
-                            ? remote.structure.leaders.map((item, idx) => ({ ...(DEFAULT_LEADERS_4[idx] || {}), ...item }))
-                            : state.structure.leaders,
-                        council: Array.isArray(remote.structure.council)
-                            ? remote.structure.council.map((item, idx) => ({ ...(DEFAULT_COUNCIL_8[idx] || {}), ...item }))
-                            : state.structure.council
-                    };
-                    if (JSON.stringify(normalizedStruct) !== JSON.stringify(state.structure)) {
-                        state.structure = normalizedStruct;
-                        saveStructureData();
-                        changed = true;
-                    }
-                }
-            } finally {
-                isApplyingRemotePayload = false;
-            }
-
-            if (changed) {
-                cloudState.lastSyncAt = new Date().toLocaleTimeString();
-                renderSidebarLinks();
-                updateNotificationBadge();
-                scheduleRender();
-            }
-        }
-
-        function syncAllSharedDataToCloud() {
-            if (!cloudState.enabled || !cloudState.connected || isApplyingRemotePayload) return;
-            if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
-            cloudSyncTimer = setTimeout(() => {
-                const payload = buildSharedSnapshotPayload();
-                try {
-                    if (cloudState.mode === 'rtdb' && cloudState.rtdbRef) {
-                        cloudState.rtdbRef.set(payload).then(() => {
-                            cloudState.lastSyncAt = new Date().toLocaleTimeString();
-                        }).catch(() => {});
-                    } else if (cloudState.mode === 'firestore' && cloudState.fsDocRef) {
-                        cloudState.fsDocRef.set(payload, { merge: true }).then(() => {
-                            cloudState.lastSyncAt = new Date().toLocaleTimeString();
-                        }).catch(() => {});
-                    }
-                } catch (err) {}
-            }, 90);
-        }
-
-        function loadScriptOnce(src) {
-            return new Promise((resolve, reject) => {
-                if (document.querySelector(`script[src="${src}"]`)) {
-                    resolve();
-                    return;
-                }
-                const s = document.createElement('script');
-                s.src = src;
-                s.async = true;
-                s.onload = () => resolve();
-                s.onerror = () => reject(new Error('Failed to load ' + src));
-                document.head.appendChild(s);
-            });
-        }
-
-        async function initFirebaseCrossDeviceSync(explicitCfg = null, notifyUser = false) {
-            const cfg = explicitCfg || loadSavedFirebaseConfig();
-            if (!cfg || !cfg.apiKey || !cfg.projectId) {
-                cloudState.enabled = false;
-                cloudState.connected = false;
-                cloudState.mode = 'local';
-                return;
-            }
-
-            cloudState.enabled = true;
-            cloudState.errorMsg = '';
-
-            try {
-                await loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
-                const useRtdb = Boolean(cfg.databaseURL);
-                if (useRtdb) {
-                    await loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js');
-                } else {
-                    await loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js');
-                }
-
-                if (!window.firebase) throw new Error('Firebase SDK unavailable');
-                const appName = 'iris-national-movement-sync';
-                let appInstance = null;
-                try {
-                    appInstance = window.firebase.app(appName);
-                } catch (e) {
-                    appInstance = window.firebase.initializeApp(cfg, appName);
-                }
-
-                if (useRtdb && typeof appInstance.database === 'function') {
-                    const ref = appInstance.database().ref('iris_national_movement_live_sync');
-                    cloudState.rtdbRef = ref;
-                    cloudState.mode = 'rtdb';
-                    cloudState.connected = true;
-
-                    ref.on('value', (snap) => {
-                        const val = snap.val();
-                        if (val && typeof val === 'object') {
-                            applyRemoteSnapshotPayload(val);
-                        } else {
-                            syncAllSharedDataToCloud();
-                        }
-                    });
-
-                    if (notifyUser) {
-                        cloudState.lastSyncAt = new Date().toLocaleTimeString();
-                        showToast('تم تفعيل الربط السحابي (Realtime Database) — كل الأجهزة متزامنة الآن.');
-                        scheduleRender();
-                    }
-                } else if (typeof appInstance.firestore === 'function') {
-                    const docRef = appInstance.firestore().collection('iris_national_movement').doc('shared_state');
-                    cloudState.fsDocRef = docRef;
-                    cloudState.mode = 'firestore';
-                    cloudState.connected = true;
-
-                    docRef.onSnapshot((docSnap) => {
-                        if (docSnap && docSnap.exists) {
-                            applyRemoteSnapshotPayload(docSnap.data());
-                        } else {
-                            syncAllSharedDataToCloud();
-                        }
-                    });
-
-                    if (notifyUser) {
-                        cloudState.lastSyncAt = new Date().toLocaleTimeString();
-                        showToast('تم تفعيل الربط السحابي (Firestore) — كل الأجهزة متزامنة الآن.');
-                        scheduleRender();
-                    }
-                }
-            } catch (err) {
-                cloudState.connected = false;
-                cloudState.errorMsg = 'تعذر الاتصال السحابي؛ تأكد من صحة إعدادات Firebase وقواعد الوصول.';
-                if (notifyUser) {
-                    showToast('تعذر الاتصال السحابي؛ تأكد من بيانات Firebase.');
-                    scheduleRender();
-                }
-            }
-        }
-
-        function renderAdminCloudSyncPanel() {
-            const cfg = loadSavedFirebaseConfig();
-            const statusBadge = cloudState.connected
-                ? `<span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">متصل ومزامن فوراً بين كل الأجهزة (${escapeAttr(cloudState.mode)})</span>`
-                : `<span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-extrabold">وضع محلي — فعّل الربط السحابي للظهور في الآيباد وجميع الأجهزة</span>`;
-
-            return `
-            <div class="theme-surface rounded-3xl p-6 sm:p-7 space-y-4 border-t-4 border-purple-500">
-                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-thm pb-4">
-                    <div>
-                        <span class="text-xs font-extrabold text-purple-700 dark:text-purple-200">الربط السحابي المشترك (الآيباد، الآيفون، الأندرويد، والكمبيوتر)</span>
-                        <h2 class="text-lg font-black mt-0.5">إعدادات الربط السحابي — Firebase</h2>
-                    </div>
-                    <div class="flex items-center gap-2 flex-wrap">
-                        ${statusBadge}
-                        ${cloudState.lastSyncAt ? `<span class="text-[11px] font-mono text-mut">آخر مزامنة: ${escapeAttr(cloudState.lastSyncAt)}</span>` : ''}
+            <section class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-view">
+                <div class="theme-surface rounded-3xl p-7 sm:p-9 space-y-4">
+                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">IRIS • CONTACT</span>
+                    <h1 class="text-3xl font-black">${state.lang === 'en' ? 'Contact Us' : 'تواصل معنا'}</h1>
+                    <p class="text-sm text-sec leading-loose">${state.lang === 'en' ? 'Official contact channels will be listed here after they are verified and approved.' : 'ستُدرج هنا قنوات التواصل الرسمية بعد التحقق منها واعتمادها.'}</p>
+                    <div class="rounded-2xl border border-dashed border-purple-400/50 theme-surface-alt p-5">
+                        <p class="font-black text-sm">${state.lang === 'en' ? 'No verified public contact channel is configured yet.' : 'لا توجد حالياً قناة تواصل عامة موثقة ومربوطة بالموقع.'}</p>
+                        <p class="text-xs text-sec mt-2 leading-relaxed">${state.lang === 'en' ? 'We have intentionally not added placeholder social links or a message form that would falsely suggest delivery.' : 'لم نضع روابط اجتماعية عامة أو نموذجاً يوحي بإرسال الرسائل بينما لا توجد جهة استقبال مرتبطة به.'}</p>
                     </div>
                 </div>
-
-                <p class="text-xs sm:text-sm text-sec leading-relaxed">
-                    أدخل بيانات مشروع <strong>Firebase</strong> مرة واحدة لكي تصل طلبات الانضمام، وتعديلات الهوية والباركود، وقرارات القبول (<strong>مبارك الانضمام</strong>) أو الإلغاء (<strong>فشل طلبك</strong> مع السبب)، والإشعارات، والأخبار إلى الإدارة في <strong>الآيباد وأي جهاز آخر</strong> مباشرة وفي نفس اللحظة.
-                </p>
-
-                <form onsubmit="saveAndConnectFirebaseConfig(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-sec mb-1">apiKey</label>
-                        <input id="fb-cfg-apikey" type="text" value="${escapeAttr(cfg.apiKey)}" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-xs font-mono">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-sec mb-1">authDomain</label>
-                        <input id="fb-cfg-authdomain" type="text" value="${escapeAttr(cfg.authDomain)}" placeholder="your-app.firebaseapp.com" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-xs font-mono">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-sec mb-1">databaseURL (اختياري لـ Realtime DB)</label>
-                        <input id="fb-cfg-dburl" type="text" value="${escapeAttr(cfg.databaseURL)}" placeholder="https://your-app-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-xs font-mono">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-sec mb-1">projectId</label>
-                        <input id="fb-cfg-projectid" type="text" value="${escapeAttr(cfg.projectId)}" placeholder="your-project-id" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-xs font-mono">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-sec mb-1">appId</label>
-                        <input id="fb-cfg-appid" type="text" value="${escapeAttr(cfg.appId)}" placeholder="1:123456:web:abcdef" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-xs font-mono">
-                    </div>
-                    <div class="flex items-end gap-2">
-                        <button type="submit" class="flex-1 btn-iris-royal py-2.5 px-4 rounded-xl text-xs font-extrabold">حفظ وتفعيل الربط السحابي</button>
-                        <button type="button" onclick="clearFirebaseConfig()" class="py-2.5 px-3 rounded-xl theme-surface-alt text-xs font-bold text-rose-600 dark:text-rose-300">فصل</button>
-                    </div>
-                </form>
-            </div>
-            `;
+            </section>`;
         }
 
         (function bootIrisApp() {
@@ -4634,8 +2238,13 @@
             renderStaticSunEmblems();
             applyLanguageDirection();
             renderPage();
-            initFirebaseCrossDeviceSync(null, false);
         })();
+
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
     </script>
 </body>
 </html>
