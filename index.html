@@ -160,6 +160,7 @@
             overflow: hidden;
         }
 
+
         .iris-hero-sun-stage{position:relative;isolation:isolate;display:grid;place-items:center;width:clamp(13rem,24vw,17rem);aspect-ratio:1}
         .iris-hero-orbit{position:absolute;inset:2%;border:1px solid rgba(192,132,252,.3);border-radius:50%;box-shadow:0 0 24px rgba(168,85,247,.18),inset 0 0 18px rgba(168,85,247,.1);z-index:0;animation:irisSunOrbit 30s linear infinite}
         .iris-celestial{position:absolute;display:block;border-radius:50%;pointer-events:none}
@@ -318,7 +319,7 @@
                     </button>
                 </div>
 
-                <!-- Language Toggle + Light/Dark Theme Toggle + Notifications Bell -->
+                <!-- Language Toggle + Light/Dark Theme Toggle -->
                 <div class="flex items-center gap-2 sm:gap-2.5">
                     <button type="button" onclick="toggleLanguage()" aria-label="تبديل اللغة" title="تبديل اللغة / Switch Language" class="h-11 px-3.5 rounded-2xl theme-surface hover:border-purple-400 flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-purple-700 dark:text-purple-200 transition-all">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1151,13 +1152,10 @@
             const links = [
                 { id: 'home', label: t('navHome') },
                 { id: 'about', label: t('navAbout') },
-                { id: 'history', label: t('navHistory') },
                 { id: 'program', label: t('navProgram') },
                 { id: 'structure', label: t('navStructure') },
                 { id: 'media', label: t('navMedia') },
-                { id: 'archive', label: t('navArchive') },
                 { id: 'legal', label: t('navLegal') },
-                { id: 'privacy', label: t('navPrivacy') },
                 { id: 'contact', label: t('navContact') },
                 { id: 'join', label: joinLabel, highlight: true }
             ];
@@ -2195,7 +2193,7 @@
 
         /**
          * =====================================================================
-         * 9. Official ID Card Renderer (3 Tiers + 3D Click Flip to Back)
+         * 9. Join & Contact Pages
          * =====================================================================
          */
         function renderJoinInfoPage() {
@@ -2219,18 +2217,76 @@
         }
 
         function renderContactPage() {
+            const isEn = state.lang === 'en';
             return `
             <section class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-view">
-                <div class="theme-surface rounded-3xl p-7 sm:p-9 space-y-4">
-                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">IRIS • CONTACT</span>
-                    <h1 class="text-3xl font-black">${state.lang === 'en' ? 'Contact Us' : 'تواصل معنا'}</h1>
-                    <p class="text-sm text-sec leading-loose">${state.lang === 'en' ? 'Official contact channels will be listed here after they are verified and approved.' : 'ستُدرج هنا قنوات التواصل الرسمية بعد التحقق منها واعتمادها.'}</p>
-                    <div class="rounded-2xl border border-dashed border-purple-400/50 theme-surface-alt p-5">
-                        <p class="font-black text-sm">${state.lang === 'en' ? 'No verified public contact channel is configured yet.' : 'لا توجد حالياً قناة تواصل عامة موثقة ومربوطة بالموقع.'}</p>
-                        <p class="text-xs text-sec mt-2 leading-relaxed">${state.lang === 'en' ? 'We have intentionally not added placeholder social links or a message form that would falsely suggest delivery.' : 'لم نضع روابط اجتماعية عامة أو نموذجاً يوحي بإرسال الرسائل بينما لا توجد جهة استقبال مرتبطة به.'}</p>
+                <div class="theme-surface rounded-3xl p-7 sm:p-9 space-y-6">
+                    <div>
+                        <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">IRIS • CONTACT</span>
+                        <h1 class="text-3xl font-black mt-1">${isEn ? 'Contact Us' : 'تواصل معنا'}</h1>
+                        <p class="text-sm text-sec mt-2 leading-loose">${isEn ? 'Write your message or inquiry to the Iris National Movement team below.' : 'اكتب رسالتك أو استفسارك إلى فريق حركة إيرس الوطنية عبر النموذج أدناه.'}</p>
+                    </div>
+
+                    <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1.5">${isEn ? 'Full Name' : 'الاسم الكامل'}</label>
+                            <input type="text" required placeholder="${isEn ? 'Enter your name...' : 'أدخل اسمك الكامل...'}" class="w-full px-4 py-3 rounded-2xl theme-input text-sm">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold mb-1.5">${isEn ? 'Message Type' : 'نوع الرسالة'}</label>
+                                <select class="w-full px-4 py-3 rounded-2xl theme-input text-sm">
+                                    ${MESSAGE_TYPES.map(mt => `<option value="${escapeAttr(mt)}">${escapeAttr(mt)}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold mb-1.5">${isEn ? 'Governorate' : 'المحافظة'}</label>
+                                <select class="w-full px-4 py-3 rounded-2xl theme-input text-sm">
+                                    ${IRAQ_GOVERNORATES.map(gov => `<option value="${escapeAttr(gov)}">${escapeAttr(gov)}</option>`).join('')}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1.5">${isEn ? 'Message Subject' : 'عنوان الرسالة'}</label>
+                            <input type="text" required placeholder="${isEn ? 'Subject...' : 'موضوع الرسالة...'}" class="w-full px-4 py-3 rounded-2xl theme-input text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1.5">${isEn ? 'Message Content' : 'نص الرسالة'}</label>
+                            <textarea rows="4" required placeholder="${isEn ? 'Write your message here...' : 'اكتب تفاصيل رسالتك هنا...'}" class="w-full px-4 py-3 rounded-2xl theme-input text-sm leading-relaxed"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full btn-iris-royal py-3.5 rounded-2xl text-sm font-extrabold">
+                            ${isEn ? 'Send Message' : 'إرسال الرسالة'}
+                        </button>
+                    </form>
+
+                    <div id="contact-login-alert" class="hidden rounded-2xl bg-amber-500/15 border border-amber-400/50 p-4 text-amber-800 dark:text-amber-200 space-y-1 animate-view">
+                        <div class="flex items-center gap-2 font-black text-sm">
+                            <span>⚠️</span>
+                            <span>${isEn ? 'Sending Unavailable Currently' : 'لا يمكنك إرسال الرسالة حالياً'}</span>
+                        </div>
+                        <p class="text-xs leading-relaxed">
+                            ${isEn ? 'You cannot send messages at the moment until the login system is completed.' : 'لا يمكنك إرسال الرسالة حالياً لحين اكتمال نظام تسجيل الدخول في الموقع.'}
+                        </p>
                     </div>
                 </div>
             </section>`;
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const alertBox = document.getElementById('contact-login-alert');
+            if (alertBox) {
+                alertBox.classList.remove('hidden');
+                alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            const msg = state.lang === 'en'
+                ? 'You cannot send messages currently until the login system is completed.'
+                : 'عذراً، لا يمكنك إرسال الرسالة حالياً لحين اكتمال نظام تسجيل الدخول.';
+            showToast(msg);
         }
 
         (function bootIrisApp() {
