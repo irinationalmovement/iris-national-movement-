@@ -470,16 +470,6 @@
         </div>
     </div>
 
-    <div id="members-directory-modal" onclick="if(event.target === this) closeMembersDirectory()" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/75 backdrop-blur-md p-2 sm:p-5">
-        <div class="w-full max-w-6xl max-h-[94vh] overflow-y-auto rounded-[2rem] border border-purple-400/30 shadow-2xl" style="background:radial-gradient(ellipse at 50% 0%,rgba(124,58,237,.24),transparent 55%),var(--bg-main)">
-            <div class="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 py-4 sm:px-8 border-b border-thm" style="background:var(--bg-header);backdrop-filter:blur(16px)">
-                <div><span class="text-[10px] font-black tracking-widest text-purple-500">IRIS • OUR PEOPLE</span><h2 class="text-xl sm:text-2xl font-black">تعرّف على أعضاء الحركة</h2><p class="text-xs text-sec mt-1">القيادة والمجلس الوطني والمديريات</p></div>
-                <button type="button" onclick="closeMembersDirectory()" aria-label="إغلاق" class="w-10 h-10 shrink-0 rounded-xl theme-surface-alt text-sec text-xl">×</button>
-            </div>
-            <div id="members-directory-content" class="p-4 sm:p-8"></div>
-        </div>
-    </div>
-
     <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-purple-950 border border-purple-400/40 text-white text-xs sm:text-sm font-bold shadow-2xl">
         <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
         <span id="toast-text"></span>
@@ -511,6 +501,11 @@
         }
 
         const artworkCache = new Map();
+
+        /**
+         * Builds rich, distinct visual artwork data-URIs for each news category
+         * and a dedicated Victory Day artwork featuring Iraqi national colors and symbols.
+         */
         function createMediaArtworkUri(title, date, category, themeVariant = 'iris') {
             const cacheKey = `${title}|${date}|${category}|${themeVariant}`;
             if (artworkCache.has(cacheKey)) {
@@ -518,32 +513,151 @@
             }
             const safeTitle = String(title || 'إيرس').replace(/[<>&"]/g, '');
             const safeDate = String(date || '2026').replace(/[<>&"]/g, '');
-            const safeCat = String(category || 'news').toUpperCase().replace(/[<>&"]/g, '');
+            const safeCat = String(category || 'news').replace(/[<>&"]/g, '');
 
-            const isVictory = themeVariant === 'victory';
-            const c1 = isVictory ? '#140736' : '#1E0B4B';
-            const c2 = '#5B21B6';
-            const c3 = isVictory ? '#C026D3' : '#8B5CF6';
-            const badge = isVictory ? 'IRAQ VICTORY DAY • IRIS MEDIA' : `${safeCat} • ${safeDate}`;
+            if (themeVariant === 'victory') {
+                const victorySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+                    <defs>
+                        <linearGradient id="vBg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#090418"/>
+                            <stop offset="48%" stop-color="#280B54"/>
+                            <stop offset="100%" stop-color="#581C87"/>
+                        </linearGradient>
+                        <linearGradient id="vGold" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#FDE68A"/>
+                            <stop offset="50%" stop-color="#F59E0B"/>
+                            <stop offset="100%" stop-color="#FDE047"/>
+                        </linearGradient>
+                        <radialGradient id="vGlow" cx="50%" cy="44%" r="45%">
+                            <stop offset="0%" stop-color="#A855F7" stop-opacity="0.34"/>
+                            <stop offset="65%" stop-color="#4C1D95" stop-opacity="0.12"/>
+                            <stop offset="100%" stop-color="#090418" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <rect width="960" height="540" fill="url(#vBg)"/>
+                    <rect width="960" height="540" fill="url(#vGlow)"/>
 
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+                    <!-- Subtle Mesopotamian / Geometric Grid -->
+                    <g stroke="rgba(233,213,255,0.08)" stroke-width="1">
+                        <line x1="0" y1="90" x2="960" y2="90"/>
+                        <line x1="0" y1="180" x2="960" y2="180"/>
+                        <line x1="0" y1="270" x2="960" y2="270"/>
+                        <line x1="0" y1="360" x2="960" y2="360"/>
+                        <line x1="160" y1="0" x2="160" y2="540"/>
+                        <line x1="320" y1="0" x2="320" y2="540"/>
+                        <line x1="480" y1="0" x2="480" y2="540"/>
+                        <line x1="640" y1="0" x2="640" y2="540"/>
+                        <line x1="800" y1="0" x2="800" y2="540"/>
+                    </g>
+
+                    <!-- Top Iraqi National Tricolor Accent Bar (Red / White / Black) -->
+                    <rect x="0" y="0" width="960" height="10" fill="#DC2626"/>
+                    <rect x="0" y="10" width="960" height="8" fill="#F8FAFC"/>
+                    <rect x="0" y="18" width="960" height="8" fill="#111827"/>
+
+                    <!-- Left & Right Victory Laurel Branches -->
+                    <g stroke="url(#vGold)" stroke-width="3" fill="none" stroke-linecap="round">
+                        <path d="M368 295 C325 255, 318 195, 355 142"/>
+                        <ellipse cx="336" cy="242" rx="14" ry="6" transform="rotate(-35 336 242)" fill="rgba(245,158,11,0.25)"/>
+                        <ellipse cx="326" cy="212" rx="14" ry="6" transform="rotate(-22 326 212)" fill="rgba(245,158,11,0.25)"/>
+                        <ellipse cx="328" cy="180" rx="14" ry="6" transform="rotate(-8 328 180)" fill="rgba(245,158,11,0.25)"/>
+                        <ellipse cx="340" cy="152" rx="14" ry="6" transform="rotate(12 340 152)" fill="rgba(245,158,11,0.25)"/>
+
+                        <path d="M592 295 C635 255, 642 195, 605 142"/>
+                        <ellipse cx="624" cy="242" rx="14" ry="6" transform="rotate(35 624 242)" fill="rgba(245,158,11,0.25)"/>
+                        <ellipse cx="634" cy="212" rx="14" ry="6" transform="rotate(22 634 212)" fill="rgba(245,158,11,0.25)"/>
+                        <ellipse cx="632" cy="180" rx="14" ry="6" transform="rotate(8 632 180)" fill="rgba(245,158,11,0.25)"/>
+                        <ellipse cx="620" cy="152" rx="14" ry="6" transform="rotate(-12 620 152)" fill="rgba(245,158,11,0.25)"/>
+                    </g>
+
+                    <!-- Victory Torch / Radiant Star Emblem -->
+                    <circle cx="480" cy="210" r="68" fill="rgba(124,58,237,0.24)" stroke="url(#vGold)" stroke-width="2.5"/>
+                    <circle cx="480" cy="210" r="54" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="6 5"/>
+                    <polygon points="480,152 492,190 532,190 499,214 511,252 480,228 449,252 461,214 428,190 468,190" fill="url(#vGold)" stroke="#FFFBEB" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M466 264 L494 264 L488 296 L472 296 Z" fill="#16A34A" stroke="#BBF7D0" stroke-width="1.5"/>
+
+                    <!-- Header Ribbon Badge -->
+                    <rect x="295" y="48" width="370" height="36" rx="18" fill="rgba(220,38,38,0.22)" stroke="rgba(253,230,138,0.55)" stroke-width="1.5"/>
+                    <text x="480" y="72" text-anchor="middle" fill="#FDE68A" font-size="16" font-family="Cairo, sans-serif" font-weight="900">ذكرى يوم النصر العراقي • ${safeDate}</text>
+
+                    <!-- Main Title & Subtitle -->
+                    <text x="480" y="366" text-anchor="middle" fill="#FFFFFF" font-size="42" font-family="Cairo, sans-serif" font-weight="900">${safeTitle}</text>
+                    <text x="480" y="406" text-anchor="middle" fill="#E9D5FF" font-size="19" font-family="Cairo, sans-serif" font-weight="700">صمود الوطن ووحدة الصف • حركة إيرس الوطنية</text>
+
+                    <!-- Bottom National Colors Strip -->
+                    <rect x="260" y="446" width="146" height="8" rx="4" fill="#DC2626"/>
+                    <rect x="407" y="446" width="146" height="8" rx="4" fill="#F8FAFC"/>
+                    <rect x="554" y="446" width="146" height="8" rx="4" fill="#16A34A"/>
+                </svg>`;
+                const uri = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(victorySvg);
+                artworkCache.set(cacheKey, uri);
+                return uri;
+            }
+
+            const paletteByCat = {
+                news: {
+                    bgStart: '#120729',
+                    bgMid: '#4C1D95',
+                    bgEnd: '#7C3AED',
+                    accent: '#C4B5FD',
+                    tagBg: 'rgba(139,92,246,0.25)',
+                    tagLabel: safeCat || 'الأخبار'
+                },
+                statements: {
+                    bgStart: '#0F0824',
+                    bgMid: '#3B0764',
+                    bgEnd: '#9333EA',
+                    accent: '#F0ABFC',
+                    tagBg: 'rgba(192,38,211,0.24)',
+                    tagLabel: safeCat || 'البيانات'
+                },
+                field: {
+                    bgStart: '#091326',
+                    bgMid: '#311068',
+                    bgEnd: '#6D28D9',
+                    accent: '#6EE7B7',
+                    tagBg: 'rgba(16,185,129,0.2)',
+                    tagLabel: safeCat || 'الميدان'
+                }
+            };
+
+            const pal = paletteByCat[category] || paletteByCat.news;
+
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
                 <defs>
-                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="${c1}"/>
-                        <stop offset="55%" stop-color="${c2}"/>
-                        <stop offset="100%" stop-color="${c3}"/>
+                    <linearGradient id="mGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="${pal.bgStart}"/>
+                        <stop offset="52%" stop-color="${pal.bgMid}"/>
+                        <stop offset="100%" stop-color="${pal.bgEnd}"/>
                     </linearGradient>
+                    <radialGradient id="mOrb" cx="50%" cy="42%" r="42%">
+                        <stop offset="0%" stop-color="${pal.accent}" stop-opacity="0.28"/>
+                        <stop offset="100%" stop-color="${pal.bgStart}" stop-opacity="0"/>
+                    </radialGradient>
                 </defs>
-                <rect width="800" height="450" fill="url(#g)"/>
-                <circle cx="400" cy="182" r="84" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2.5"/>
-                <circle cx="400" cy="182" r="56" fill="none" stroke="rgba(233,213,255,0.32)" stroke-width="1.5"/>
-                <polygon points="400,118 412,166 400,176 388,166" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
-                <polygon points="400,246 412,198 400,188 388,198" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
-                <polygon points="336,182 384,170 394,182 384,194" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
-                <polygon points="464,182 416,170 406,182 416,194" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
-                <text x="400" y="76" text-anchor="middle" fill="#F3E8FF" font-size="17" font-family="Cairo, sans-serif" font-weight="800">${badge}</text>
-                <text x="400" y="315" text-anchor="middle" fill="#FFFFFF" font-size="30" font-family="Cairo, sans-serif" font-weight="900">${safeTitle.slice(0, 44)}</text>
-                <text x="400" y="352" text-anchor="middle" fill="#E9D5FF" font-size="16" font-family="Cairo, sans-serif" font-weight="700">${safeDate} • حركة إيرس الوطنية</text>
+                <rect width="960" height="540" fill="url(#mGrad)"/>
+                <rect width="960" height="540" fill="url(#mOrb)"/>
+
+                <!-- Decorative Orbital Rings & Mesopotamian Sun Rays -->
+                <circle cx="480" cy="195" r="96" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+                <circle cx="480" cy="195" r="70" fill="none" stroke="rgba(233,213,255,0.28)" stroke-width="1.5" stroke-dasharray="8 6"/>
+                <circle cx="480" cy="195" r="36" fill="rgba(255,255,255,0.08)" stroke="${pal.accent}" stroke-width="2.5"/>
+                <line x1="480" y1="82" x2="480" y2="148" stroke="${pal.accent}" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="480" y1="242" x2="480" y2="308" stroke="${pal.accent}" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="367" y1="195" x2="433" y2="195" stroke="${pal.accent}" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="527" y1="195" x2="593" y2="195" stroke="${pal.accent}" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="400" y1="115" x2="446" y2="161" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
+                <line x1="514" y1="229" x2="560" y2="275" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
+                <line x1="560" y1="115" x2="514" y2="161" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
+                <line x1="446" y1="229" x2="400" y2="275" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- Top Category & Date Pill -->
+                <rect x="330" y="38" width="300" height="34" rx="17" fill="${pal.tagBg}" stroke="rgba(255,255,255,0.25)" stroke-width="1.2"/>
+                <text x="480" y="60" text-anchor="middle" fill="#FFFFFF" font-size="15" font-family="Cairo, sans-serif" font-weight="800">${pal.tagLabel} • ${safeDate}</text>
+
+                <!-- Title & Footer Label -->
+                <text x="480" y="365" text-anchor="middle" fill="#FFFFFF" font-size="34" font-family="Cairo, sans-serif" font-weight="900">${safeTitle.slice(0, 46)}</text>
+                <text x="480" y="406" text-anchor="middle" fill="#E9D5FF" font-size="17" font-family="Cairo, sans-serif" font-weight="700">المركز الإعلامي • حركة إيرس الوطنية</text>
             </svg>`;
 
             const uri = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
@@ -573,7 +687,7 @@
                 categoryName: 'الأخبار',
                 summary: 'انطلاقة شبابية وطنية مستقلة تضع الفكر والوعي وبناء المؤسسات في صدارة العمل العام.',
                 body: 'أعلنت حركة إيرس الوطنية انطلاقتها الفكرية والوطنية المستقلة لتعزيز الوعي المدني، وتمكين الشباب، وبناء مسار تنموي مستدام يرتكز على الكرامة وسيادة القانون.',
-                image: createMediaArtworkUri('الرؤية الفكرية الرافدية', '2026/10/03', 'الأخبار')
+                image: createMediaArtworkUri('إطلاق الرؤية الفكرية الرافدية لحركة إيرس الوطنية', '2026/10/03', 'الأخبار', 'news')
             },
             {
                 id: 'm-2',
@@ -583,7 +697,7 @@
                 categoryName: 'البيانات',
                 summary: 'تأكيد رسمي على أن استقلال الحركة ينبع من مساهمات أعضائها جميعاً وولائها للوطن.',
                 body: 'جددت حركة إيرس الوطنية تأكيدها على أن مصاريف الحركة وأنشطتها تأتي من أعضائها جميعاً، وأن قرارها الوطني مستقل بالكامل وخاضع للمصلحة العامة.',
-                image: createMediaArtworkUri('استقلالية القرار الوطني', '2026/10/20', 'البيانات')
+                image: createMediaArtworkUri('بيان حول استقلالية القرار الوطني والتمويل الذاتي', '2026/10/20', 'البيانات', 'statements')
             },
             {
                 id: 'm-3',
@@ -593,7 +707,7 @@
                 categoryName: 'الميدان',
                 summary: 'فرق شبابية تطوعية تنفذ أنشطة توعية بيئية ومجتمعية وترسخ روح التكافل.',
                 body: 'باشرت الفرق التطوعية التابعة للحركة تنفيذ سلسلة أنشطة ميدانية تركز على حماية البيئة والماء، ودعم المبادرات الشبابية والثقافية في المجتمع.',
-                image: createMediaArtworkUri('مبادرات شبابية وبيئية', '2026/11/12', 'الميدان')
+                image: createMediaArtworkUri('مبادرات شبابية وبيئية في المحافظات العراقية', '2026/11/12', 'الميدان', 'field')
             }
         ];
 
@@ -606,15 +720,16 @@
             photoDataUrl: ''
         };
 
+        // Keep previously removed names replaced with '-' so structure stays clean
         const DEFAULT_LEADERS_4 = [
             { id: 'l-1', name: '-', role: 'رئيس المكتب السياسي', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
             { id: 'l-2', name: '-', role: 'الأمين العام', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
-            { id: 'l-3', name: 'كرار عباس العزاوي', role: 'رئيس الهيئة التنظيمية', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'l-3', name: '-', role: 'رئيس الهيئة التنظيمية', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
             { id: 'l-4', name: '-', role: 'نائب رئيس الحركة', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' }
         ];
 
         const DEFAULT_COUNCIL_8 = [
-            { id: 'c-1', name: 'كمال الدين مصطفى', role: 'مدير المركز الاعلامي', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'c-1', name: '-', role: 'مدير المركز الاعلامي', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
             { id: 'c-2', name: '-', role: 'مدير الميدان', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
             { id: 'c-3', name: '-', role: 'مدير التخطيط الاستراتيجي', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
             { id: 'c-4', name: '-', role: 'مدير العلاقات العامة', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
@@ -657,7 +772,7 @@
                 ]
             },
             {
-                group: 'ثالثاً: الكرامة والعدالة والوعي المجتمعي (7 — 9)',
+                group: 'ثانياً (تابع) — ثالثاً: الكرامة والعدالة والوعي المجتمعي (7 — 9)',
                 items: [
                     { n: 7, title: 'كيف نصون كرامة المواطن ونعزز العدالة الاجتماعية؟', body: 'من خلال الدفاع عن تكافؤ الفرص، واحترام حقوق الإنسان، والعمل على بيئة تضمن العيش الكريم والعمل اللائق لكل مواطن دون إقصاء أو تمييز.' },
                     { n: 8, title: 'لماذا نولي الوعي الثقافي والفكري أولوية؟', body: 'لأن الوعي المستنير هو الحصن الأول أمام التضليل والانقسام؛ فالمجتمع الواعي القادر على النقد الموضوعي والحوار الهادئ هو الأقدر على حماية خياراته ومستقبله.' },
@@ -925,10 +1040,6 @@
         }
 
         const pngIconCache = new Map();
-        /**
-         * Renders the movement's Sun Emblem onto an offscreen canvas to generate
-         * crisp PNG data-URIs (192x192 & 512x512) for Android/iOS home screen icons.
-         */
         function generateSunEmblemPngDataUri(size = 512) {
             const key = String(size);
             if (pngIconCache.has(key)) {
@@ -1070,8 +1181,8 @@
          * 3. Data Store & Batched Non-Lagging Render Engine
          * =====================================================================
          */
-        const STORAGE_STRUCTURE_KEY = 'iris_live_v2_structure';
-        const STORAGE_MEDIA_KEY = 'iris_live_v3_media';
+        const STORAGE_STRUCTURE_KEY = 'iris_live_v4_structure';
+        const STORAGE_MEDIA_KEY = 'iris_live_v5_media';
 
         let autoSlideTimer = null;
         let renderRafId = null;
@@ -1119,14 +1230,6 @@
             return null;
         }
 
-        function getAllStructureMembersFlat() {
-            return [
-                state.structure.founder,
-                ...state.structure.leaders,
-                ...state.structure.council
-            ];
-        }
-
         function normalizeMediaList(rawList) {
             const base = Array.isArray(rawList) && rawList.length > 0 ? rawList.slice() : DEFAULT_MEDIA.slice();
             const hasVictory = base.some(item => item && (item.id === VICTORY_DAY_NEWS_ITEM.id || item.externalUrl === VICTORY_DAY_URL));
@@ -1135,16 +1238,27 @@
             } else {
                 base.forEach((item, index) => {
                     if (item && (item.id === VICTORY_DAY_NEWS_ITEM.id || item.externalUrl === VICTORY_DAY_URL)) {
+                        const isVictoryItem = (item.id === VICTORY_DAY_NEWS_ITEM.id || item.externalUrl === VICTORY_DAY_URL);
                         base[index] = {
                             ...VICTORY_DAY_NEWS_ITEM,
                             ...item,
-                            image: item.image || VICTORY_DAY_NEWS_ITEM.image,
+                            image: isVictoryItem
+                                ? createMediaArtworkUri(item.title || VICTORY_DAY_NEWS_ITEM.title, item.date || VICTORY_DAY_NEWS_ITEM.date, item.categoryName || VICTORY_DAY_NEWS_ITEM.categoryName, 'victory')
+                                : (item.image || createMediaArtworkUri(item.title, item.date, item.categoryName, item.category || 'iris')),
                             externalUrl: item.externalUrl || VICTORY_DAY_URL
                         };
                     }
                 });
             }
-            return base;
+            return base.map(item => {
+                if (!item) return item;
+                const isVictory = item.id === VICTORY_DAY_NEWS_ITEM.id || item.externalUrl === VICTORY_DAY_URL;
+                const variant = isVictory ? 'victory' : (item.category || 'iris');
+                return {
+                    ...item,
+                    image: createMediaArtworkUri(item.title, item.date, item.categoryName, variant)
+                };
+            });
         }
 
         function loadSavedMedia() {
@@ -1155,8 +1269,8 @@
         }
 
         const state = {
-            lang: localStorage.getItem('iris_v7_lang') === 'en' ? 'en' : 'ar',
-            theme: localStorage.getItem('iris_v7_theme') === 'light' ? 'light' : 'dark',
+            lang: (function() { try { return localStorage.getItem('iris_v7_lang') === 'en' ? 'en' : 'ar'; } catch(e) { return 'ar'; } })(),
+            theme: (function() { try { return localStorage.getItem('iris_v7_theme') === 'light' ? 'light' : 'dark'; } catch(e) { return 'dark'; } })(),
             route: 'home',
             homeSunSeed: 1,
             homeSigSeed: 1,
@@ -1173,10 +1287,6 @@
             installPromptReady: false
         };
 
-        /**
-         * Coalesces multiple rapid UI updates into a single animation frame
-         * so switching tabs or sliding news never causes frame drops or lag.
-         */
         function scheduleRender() {
             if (renderRafId !== null) return;
             renderRafId = requestAnimationFrame(() => {
@@ -1296,11 +1406,6 @@
             modal.classList.remove('flex');
         }
 
-        /**
-         * Triggers the browser's native install prompt ("هل تريد تثبيت تطبيق")
-         * directly when `deferredPrompt` is available, or opens the confirmation/guide
-         * modal so clicking Install always produces a clear, immediate response.
-         */
         async function triggerAndroidInstallPrompt(fromModalConfirm = false) {
             detectStandaloneMode();
             if (state.isAppInstalled) {
@@ -1361,7 +1466,7 @@
 
         function toggleTheme() {
             state.theme = state.theme === 'dark' ? 'light' : 'dark';
-            localStorage.setItem('iris_v7_theme', state.theme);
+            try { localStorage.setItem('iris_v7_theme', state.theme); } catch(e) {}
             applyTheme();
         }
 
@@ -1390,7 +1495,7 @@
 
         function toggleLanguage() {
             state.lang = state.lang === 'ar' ? 'en' : 'ar';
-            localStorage.setItem('iris_v7_lang', state.lang);
+            try { localStorage.setItem('iris_v7_lang', state.lang); } catch(e) {}
             applyLanguageDirection();
             scheduleRender();
         }
@@ -1667,20 +1772,19 @@
             <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
                     <div>
-                        <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">${t('navMedia')}</span>
-                        <h2 class="text-2xl sm:text-3xl font-black mt-0.5">${t('mediaTitle')}</h2>
+                        <button type="button" onclick="navigateTo('media')" class="text-start group focus:outline-none">
+                            <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300 cursor-pointer group-hover:text-purple-500 transition-colors block">${t('navMedia')}</span>
+                            <h2 class="text-2xl sm:text-3xl font-black mt-0.5 cursor-pointer group-hover:text-purple-500 transition-colors">${t('mediaTitle')}</h2>
+                        </button>
                         <p class="text-xs sm:text-sm text-sec mt-1">${t('mediaSub')}</p>
                     </div>
-                    <button type="button" onclick="navigateTo('media')" class="btn-iris-royal px-5 py-2.5 rounded-2xl text-xs font-extrabold self-start sm:self-auto">
-                        ${t('openMediaBtn')}
-                    </button>
                 </div>
 
                 ${currentSlide ? `
-                <div class="theme-surface rounded-3xl overflow-hidden">
+                <div role="button" tabindex="0" onclick="navigateTo('media')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('media');}" aria-label="${escapeAttr(currentSlide.title)} — ${t('openMediaBtn')}" class="theme-surface rounded-3xl overflow-hidden cursor-pointer hover:border-purple-400 transition-all group">
                     <div class="grid grid-cols-1 md:grid-cols-12">
                         <div class="md:col-span-5 relative h-60 md:h-auto bg-purple-950/30">
-                            <img src="${escapeAttr(currentSlide.image)}" onerror="this.src='${escapeAttr(createMediaArtworkUri(currentSlide.title, currentSlide.date, currentSlide.categoryName))}'" alt="${escapeAttr(currentSlide.title)}" class="w-full h-full object-cover" decoding="async">
+                            <img src="${escapeAttr(currentSlide.image)}" onerror="this.src='${escapeAttr(createMediaArtworkUri(currentSlide.title, currentSlide.date, currentSlide.categoryName, (currentSlide.id === VICTORY_DAY_NEWS_ITEM.id || currentSlide.externalUrl === VICTORY_DAY_URL) ? 'victory' : (currentSlide.category || 'iris')))}'" alt="${escapeAttr(currentSlide.title)}" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" decoding="async">
                             <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-purple-950/80 text-white text-xs font-bold">
                                 ${escapeAttr(currentSlide.categoryName)}
                             </span>
@@ -1688,11 +1792,11 @@
                         <div class="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
                             <div>
                                 <span class="text-xs font-bold text-purple-700 dark:text-purple-300">${escapeAttr(currentSlide.date)}</span>
-                                <h3 class="text-lg sm:text-2xl font-black mt-1 mb-2">${escapeAttr(currentSlide.title)}</h3>
+                                <h3 class="text-lg sm:text-2xl font-black mt-1 mb-2 group-hover:text-purple-500 transition-colors">${escapeAttr(currentSlide.title)}</h3>
                                 <p class="text-xs sm:text-sm text-sec leading-relaxed">${escapeAttr(currentSlide.summary)}</p>
                                 ${currentSlide.externalUrl ? `
                                 <div class="mt-4">
-                                    <a href="${escapeAttr(currentSlide.externalUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-ig-post text-xs font-extrabold">
+                                    <a href="${escapeAttr(currentSlide.externalUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-ig-post text-xs font-extrabold">
                                         ${buildInstagramIconSvg('w-4 h-4')}
                                         <span>${t('originalPostBtn')}</span>
                                         <span>↗</span>
@@ -1701,14 +1805,14 @@
                                 ` : ''}
                             </div>
 
-                            <div class="pt-5 mt-5 border-t border-thm flex items-center justify-between gap-3">
+                            <div onclick="event.stopPropagation()" class="pt-5 mt-5 border-t border-thm flex items-center justify-between gap-3 cursor-default">
                                 <div class="flex items-center gap-2">
-                                    <button type="button" onclick="prevSlide()" class="px-3.5 py-1.5 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-bold">${t('prevBtn')}</button>
-                                    <button type="button" onclick="nextSlide()" class="px-3.5 py-1.5 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-bold">${t('nextBtn')}</button>
+                                    <button type="button" onclick="event.stopPropagation(); prevSlide()" class="px-3.5 py-1.5 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-bold">${t('prevBtn')}</button>
+                                    <button type="button" onclick="event.stopPropagation(); nextSlide()" class="px-3.5 py-1.5 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-bold">${t('nextBtn')}</button>
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     ${slides.map((_, i) => `
-                                        <button type="button" onclick="goToSlide(${i})" aria-label="Slide ${i + 1}" class="h-2.5 rounded-full transition-all ${i === (state.slideIndex % slides.length) ? 'w-7 bg-purple-500' : 'w-2.5 bg-purple-400/35'}"></button>
+                                        <button type="button" onclick="event.stopPropagation(); goToSlide(${i})" aria-label="Slide ${i + 1}" class="h-2.5 rounded-full transition-all ${i === (state.slideIndex % slides.length) ? 'w-7 bg-purple-500' : 'w-2.5 bg-purple-400/35'}"></button>
                                     `).join('')}
                                 </div>
                             </div>
@@ -1914,7 +2018,7 @@
                 <div class="theme-surface rounded-3xl overflow-hidden">
                     <div class="grid grid-cols-1 lg:grid-cols-12">
                         <div class="lg:col-span-6 h-64 lg:h-auto bg-purple-950/30 relative">
-                            <img src="${escapeAttr(activeItem.image)}" onerror="this.src='${escapeAttr(createMediaArtworkUri(activeItem.title, activeItem.date, activeItem.categoryName))}'" alt="${escapeAttr(activeItem.title)}" class="w-full h-full object-cover" decoding="async">
+                            <img src="${escapeAttr(activeItem.image)}" onerror="this.src='${escapeAttr(createMediaArtworkUri(activeItem.title, activeItem.date, activeItem.categoryName, (activeItem.id === VICTORY_DAY_NEWS_ITEM.id || activeItem.externalUrl === VICTORY_DAY_URL) ? 'victory' : (activeItem.category || 'iris')))}'" alt="${escapeAttr(activeItem.title)}" class="w-full h-full object-cover" decoding="async">
                         </div>
                         <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
                             <div>
@@ -1949,7 +2053,7 @@
                         <div class="p-4 rounded-2xl theme-surface hover:border-purple-400 transition-all flex flex-col justify-between gap-3 ${idx === safeIndex ? 'ring-2 ring-purple-400' : ''}">
                             <button type="button" onclick="state.slideIndex = ${idx}; scheduleRender();" class="text-start">
                                 <div class="h-36 w-full rounded-xl overflow-hidden mb-3 bg-purple-950/30">
-                                    <img src="${escapeAttr(item.image)}" onerror="this.src='${escapeAttr(createMediaArtworkUri(item.title, item.date, item.categoryName))}'" alt="${escapeAttr(item.title)}" class="w-full h-full object-cover" loading="lazy" decoding="async">
+                                    <img src="${escapeAttr(item.image)}" onerror="this.src='${escapeAttr(createMediaArtworkUri(item.title, item.date, item.categoryName, (item.id === VICTORY_DAY_NEWS_ITEM.id || item.externalUrl === VICTORY_DAY_URL) ? 'victory' : (item.category || 'iris')))}'" alt="${escapeAttr(item.title)}" class="w-full h-full object-cover" loading="lazy" decoding="async">
                                 </div>
                                 <span class="text-[11px] font-bold text-purple-700 dark:text-purple-300">${escapeAttr(item.categoryName)} • ${escapeAttr(item.date)}</span>
                                 <h3 class="text-sm font-extrabold mt-1 line-clamp-1">${escapeAttr(item.title)}</h3>
@@ -2098,16 +2202,9 @@
             return `
             <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 animate-view">
                 <div class="text-center max-w-2xl mx-auto">
-                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">القيادة والمجلس الوطني والمديريات الثمانية</span>
+                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">المجلس وأعضاء المجلس</span>
                     <h1 class="text-3xl sm:text-4xl font-black mt-1">هيكلة الحركة</h1>
                     <p class="text-xs sm:text-sm text-sec mt-2">اضغط على أي شخصية لعرض البطاقة التعريفية والمهام</p>
-                    <button type="button" onclick="openMembersDirectory()" class="mt-6 inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl btn-iris-royal shadow-lg hover:-translate-y-0.5 transition-all">
-                        <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center" aria-hidden="true">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </span>
-                        <span class="text-start"><strong class="block text-sm sm:text-base">تعرّف على الأعضاء</strong><small class="block text-[10px] sm:text-xs opacity-80 font-semibold">الصور والتعريفات والمسؤوليات</small></span>
-                        <span class="text-lg" aria-hidden="true">←</span>
-                    </button>
                 </div>
 
                 <div class="flex justify-center">
@@ -2119,7 +2216,7 @@
                 </div>
 
                 <div>
-                    <h3 class="text-lg font-black text-purple-700 dark:text-purple-300 mb-4 text-center">القيادة التنفيذية</h3>
+                    <h3 class="text-lg font-black text-purple-700 dark:text-purple-300 mb-4 text-center">المجلس</h3>
                     <div class="grid grid-cols-4 gap-2 sm:gap-4">
                         ${state.structure.leaders.map(l => `
                             <button type="button" onclick="openLeaderModal('${escapeAttr(l.id)}')" class="rounded-2xl sm:rounded-3xl theme-surface hover:border-purple-400 p-2.5 sm:p-5 text-center transition-all hover:-translate-y-1">
@@ -2132,7 +2229,7 @@
                 </div>
 
                 <div>
-                    <h3 class="text-lg font-black text-purple-700 dark:text-purple-300 mb-4 text-center">المديريات الثمانية والمجلس</h3>
+                    <h3 class="text-lg font-black text-purple-700 dark:text-purple-300 mb-4 text-center">أعضاء المجلس</h3>
                     <div class="grid grid-cols-2 gap-3 sm:gap-4">
                         ${state.structure.council.map(c => `
                             <button type="button" onclick="openLeaderModal('${escapeAttr(c.id)}')" class="rounded-2xl sm:rounded-3xl theme-surface hover:border-purple-400 p-4 sm:p-5 text-center transition-all hover:-translate-y-1">
@@ -2145,50 +2242,6 @@
                 </div>
             </section>
             `;
-        }
-
-        function openMembersDirectory() {
-            const people = getAllStructureMembersFlat();
-            const content = document.getElementById('members-directory-content');
-            if (!content) return;
-            const groups = [
-                { title: 'قيادة الحركة', people: [state.structure.founder] },
-                { title: 'القيادة التنفيذية', people: state.structure.leaders },
-                { title: 'المجلس الوطني والمديريات', people: state.structure.council }
-            ];
-            content.innerHTML = `
-                <div class="rounded-3xl p-5 sm:p-7 mb-7 text-center border border-purple-400/20" style="background:linear-gradient(120deg,rgba(76,29,149,.24),rgba(30,20,54,.18))">
-                    <p class="text-sm sm:text-base text-sec leading-loose">تعرّف على الشخصيات والمسؤوليات التنظيمية في حركة إيرس الوطنية. اختر بطاقة أي عضو لقراءة نبذته ومهامه.</p>
-                    <div class="mt-4 flex flex-wrap justify-center gap-2"><span class="px-3 py-1.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-bold">${people.length} موقعاً تنظيمياً</span><span class="px-3 py-1.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-bold">ملفات تعريفية</span></div>
-                </div>
-                ${groups.map(group => `
-                    <section class="mb-8 last:mb-0">
-                        <div class="flex items-center gap-3 mb-4"><span class="w-1.5 h-6 rounded-full bg-purple-500"></span><h3 class="text-lg font-black">${group.title}</h3><span class="text-[10px] text-mut">${group.people.length}</span></div>
-                        <div class="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                            ${group.people.map(person => `
-                                <button type="button" onclick="closeMembersDirectory();openLeaderModal('${escapeAttr(person.id)}')" class="group overflow-hidden rounded-2xl text-start border border-purple-400/20 theme-surface hover:border-purple-400/70 hover:-translate-y-1 transition-all shadow-lg">
-                                    <div class="relative h-40 sm:h-48 overflow-hidden" style="background:linear-gradient(160deg,#100821,#29134d 58%,#6d28d9)">
-                                        ${person.photoDataUrl ? `<img src="${person.photoDataUrl}" alt="${escapeAttr(person.name || person.role)}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">` : `<div class="w-full h-full flex flex-col items-center justify-center text-purple-200/80"><svg class="w-14 h-14 mb-2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 3.134-7 7v1h14v-1c0-3.866-3.134-7-7-7z"/></svg><span class="text-[10px] font-semibold">الصورة غير متوفرة</span></div>`}
-                                        <span class="absolute top-3 right-3 text-[9px] font-black px-2.5 py-1 rounded-full bg-black/45 text-white border border-white/15">IRIS</span>
-                                    </div>
-                                    <div class="p-4"><h4 class="font-black text-sm leading-relaxed">${escapeAttr(!person.name || person.name === '-' ? 'لم يُعلن الاسم بعد' : person.name)}</h4><p class="text-xs text-purple-700 dark:text-purple-200 font-bold mt-1 leading-relaxed">${escapeAttr(person.role || '')}</p><p class="text-[10px] text-sec mt-3 line-clamp-2">${escapeAttr(person.bio && person.bio !== 'لم تُنشر نبذة' ? person.bio : 'يمكن إضافة نبذة تعريفية لهذا العضو.')}</p><span class="inline-flex items-center gap-1 mt-3 text-[10px] font-black text-purple-600 dark:text-purple-300">عرض الملف <span>←</span></span></div>
-                                </button>
-                            `).join('')}
-                        </div>
-                    </section>
-                `).join('')}
-                <p class="text-[10px] text-mut text-center border-t border-thm pt-5 mt-7">تُعرض الصور والبيانات المنشورة فقط؛ الخانات التي لا تتوفر لها صورة أو نبذة تظهر بوضوح على أنها غير متاحة.</p>
-            `;
-            const modal = document.getElementById('members-directory-modal');
-            modal.classList.remove('hidden'); modal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeMembersDirectory() {
-            const modal = document.getElementById('members-directory-modal');
-            if (!modal) return;
-            modal.classList.add('hidden'); modal.classList.remove('flex');
-            document.body.style.overflow = '';
         }
 
         function openLeaderModal(id) {
