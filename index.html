@@ -490,6 +490,18 @@
         const MESSAGE_TYPES = ['استفسار', 'مقترح', 'شكوى', 'انضمام', 'إعلامي'];
 
         const VICTORY_DAY_URL = 'https://www.instagram.com/p/Dgw-TwrBh-V/?lqvp=Y2JlNmRiZHpibjJ1';
+        const JOIN_FORM_TARGET_FILE = './iris-join-form.html';
+
+        function isSandboxedPreviewEnvironment() {
+            try {
+                if (window.frameElement) return true;
+                if (window.location && window.location.protocol === 'blob:') return true;
+                if (window.location && window.location.protocol === 'data:') return true;
+            } catch (err) {
+                return true;
+            }
+            return false;
+        }
 
         function escapeAttr(str) {
             return String(str ?? '')
@@ -537,7 +549,6 @@
                     <rect width="960" height="540" fill="url(#vBg)"/>
                     <rect width="960" height="540" fill="url(#vGlow)"/>
 
-                    <!-- Subtle Mesopotamian / Geometric Grid -->
                     <g stroke="rgba(233,213,255,0.08)" stroke-width="1">
                         <line x1="0" y1="90" x2="960" y2="90"/>
                         <line x1="0" y1="180" x2="960" y2="180"/>
@@ -550,12 +561,10 @@
                         <line x1="800" y1="0" x2="800" y2="540"/>
                     </g>
 
-                    <!-- Top Iraqi National Tricolor Accent Bar (Red / White / Black) -->
                     <rect x="0" y="0" width="960" height="10" fill="#DC2626"/>
                     <rect x="0" y="10" width="960" height="8" fill="#F8FAFC"/>
                     <rect x="0" y="18" width="960" height="8" fill="#111827"/>
 
-                    <!-- Left & Right Victory Laurel Branches -->
                     <g stroke="url(#vGold)" stroke-width="3" fill="none" stroke-linecap="round">
                         <path d="M368 295 C325 255, 318 195, 355 142"/>
                         <ellipse cx="336" cy="242" rx="14" ry="6" transform="rotate(-35 336 242)" fill="rgba(245,158,11,0.25)"/>
@@ -570,21 +579,17 @@
                         <ellipse cx="620" cy="152" rx="14" ry="6" transform="rotate(-12 620 152)" fill="rgba(245,158,11,0.25)"/>
                     </g>
 
-                    <!-- Victory Torch / Radiant Star Emblem -->
                     <circle cx="480" cy="210" r="68" fill="rgba(124,58,237,0.24)" stroke="url(#vGold)" stroke-width="2.5"/>
                     <circle cx="480" cy="210" r="54" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="6 5"/>
                     <polygon points="480,152 492,190 532,190 499,214 511,252 480,228 449,252 461,214 428,190 468,190" fill="url(#vGold)" stroke="#FFFBEB" stroke-width="1.5" stroke-linejoin="round"/>
                     <path d="M466 264 L494 264 L488 296 L472 296 Z" fill="#16A34A" stroke="#BBF7D0" stroke-width="1.5"/>
 
-                    <!-- Header Ribbon Badge -->
                     <rect x="295" y="48" width="370" height="36" rx="18" fill="rgba(220,38,38,0.22)" stroke="rgba(253,230,138,0.55)" stroke-width="1.5"/>
                     <text x="480" y="72" text-anchor="middle" fill="#FDE68A" font-size="16" font-family="Cairo, sans-serif" font-weight="900">ذكرى يوم النصر العراقي • ${safeDate}</text>
 
-                    <!-- Main Title & Subtitle -->
                     <text x="480" y="366" text-anchor="middle" fill="#FFFFFF" font-size="42" font-family="Cairo, sans-serif" font-weight="900">${safeTitle}</text>
                     <text x="480" y="406" text-anchor="middle" fill="#E9D5FF" font-size="19" font-family="Cairo, sans-serif" font-weight="700">صمود الوطن ووحدة الصف • حركة إيرس الوطنية</text>
 
-                    <!-- Bottom National Colors Strip -->
                     <rect x="260" y="446" width="146" height="8" rx="4" fill="#DC2626"/>
                     <rect x="407" y="446" width="146" height="8" rx="4" fill="#F8FAFC"/>
                     <rect x="554" y="446" width="146" height="8" rx="4" fill="#16A34A"/>
@@ -638,7 +643,6 @@
                 <rect width="960" height="540" fill="url(#mGrad)"/>
                 <rect width="960" height="540" fill="url(#mOrb)"/>
 
-                <!-- Decorative Orbital Rings & Mesopotamian Sun Rays -->
                 <circle cx="480" cy="195" r="96" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
                 <circle cx="480" cy="195" r="70" fill="none" stroke="rgba(233,213,255,0.28)" stroke-width="1.5" stroke-dasharray="8 6"/>
                 <circle cx="480" cy="195" r="36" fill="rgba(255,255,255,0.08)" stroke="${pal.accent}" stroke-width="2.5"/>
@@ -651,11 +655,9 @@
                 <line x1="560" y1="115" x2="514" y2="161" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
                 <line x1="446" y1="229" x2="400" y2="275" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
 
-                <!-- Top Category & Date Pill -->
                 <rect x="330" y="38" width="300" height="34" rx="17" fill="${pal.tagBg}" stroke="rgba(255,255,255,0.25)" stroke-width="1.2"/>
                 <text x="480" y="60" text-anchor="middle" fill="#FFFFFF" font-size="15" font-family="Cairo, sans-serif" font-weight="800">${pal.tagLabel} • ${safeDate}</text>
 
-                <!-- Title & Footer Label -->
                 <text x="480" y="365" text-anchor="middle" fill="#FFFFFF" font-size="34" font-family="Cairo, sans-serif" font-weight="900">${safeTitle.slice(0, 46)}</text>
                 <text x="480" y="406" text-anchor="middle" fill="#E9D5FF" font-size="17" font-family="Cairo, sans-serif" font-weight="700">المركز الإعلامي • حركة إيرس الوطنية</text>
             </svg>`;
@@ -720,7 +722,6 @@
             photoDataUrl: ''
         };
 
-        // Keep previously removed names replaced with '-' so structure stays clean
         const DEFAULT_LEADERS_4 = [
             { id: 'l-1', name: '-', role: 'رئيس المكتب السياسي', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
             { id: 'l-2', name: '-', role: 'الأمين العام', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
@@ -1183,6 +1184,7 @@
          */
         const STORAGE_STRUCTURE_KEY = 'iris_live_v4_structure';
         const STORAGE_MEDIA_KEY = 'iris_live_v5_media';
+        const STORAGE_JOIN_KEY = 'iris_live_v1_join_draft';
 
         let autoSlideTimer = null;
         let renderRafId = null;
@@ -1283,6 +1285,15 @@
             openAccordions: { 'ios-1': true, 'and-1': true },
             structure: loadStructureData(),
             mediaList: loadSavedMedia(),
+            joinDraft: safeReadJson(STORAGE_JOIN_KEY, {
+                fullName: '',
+                governorate: 'بغداد',
+                ageGroup: '18 - 25',
+                track: 'المبادرات الشبابية والبيئية',
+                motivation: '',
+                pledgeAccepted: true,
+                submittedAt: ''
+            }),
             isAppInstalled: false,
             installPromptReady: false
         };
@@ -1502,7 +1513,7 @@
 
         /**
          * =====================================================================
-         * 5. Sidebar & Page Routing
+         * 5. Sidebar & Page Routing (with Live Preview Join Sandbox Support)
          * =====================================================================
          */
         function openSidebar() {
@@ -1559,7 +1570,13 @@
             }).join('');
         }
 
-        function navigateTo(route) {
+        function navigateTo(route, options = {}) {
+            const isStandaloneFileOrigin = window.location && (window.location.protocol === 'http:' || window.location.protocol === 'https:');
+            if (route === 'join' && isStandaloneFileOrigin && !isSandboxedPreviewEnvironment() && !options.forcePreviewSandbox) {
+                window.location.href = JOIN_FORM_TARGET_FILE;
+                return;
+            }
+
             state.route = route;
             if (route === 'home') {
                 state.homeSunSeed += 1;
@@ -1568,6 +1585,13 @@
             if (route === 'media') {
                 state.mediaTab = 'all';
                 state.slideIndex = 0;
+            }
+            if (route === 'join') {
+                showToast(
+                    state.lang === 'en'
+                        ? `Live preview for ${JOIN_FORM_TARGET_FILE} opened`
+                        : `تم فتح معاينة ${JOIN_FORM_TARGET_FILE} مباشرة داخل المعاينة الحية`
+                );
             }
             renderSidebarLinks();
             renderPage();
@@ -1622,7 +1646,7 @@
                     root.innerHTML = renderContactPage();
                     break;
                 case 'join':
-                    root.innerHTML = renderJoinInfoPage();
+                    root.innerHTML = renderJoinPreviewSandboxPage();
                     break;
                 default:
                     root.innerHTML = renderHomePage();
@@ -2528,15 +2552,126 @@
             </section>`;
         }
 
-        function renderJoinInfoPage() {
+        function renderJoinPreviewSandboxPage() {
+            const isEn = state.lang === 'en';
+            const d = state.joinDraft || {};
+            const tracks = [
+                'المبادرات الشبابية والبيئية',
+                'الوعي الثقافي والفكري',
+                'التنمية المجتمعية والتطوع',
+                'الإعلام والعمل المدني'
+            ];
+            const ageGroups = ['18 - 25', '26 - 35', '36 - 45', '45+'];
+
             return `
-            <section class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-view">
-                <div class="theme-surface rounded-3xl p-7 sm:p-9 space-y-4">
-                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">IRIS • MEMBERSHIP</span>
-                    <h1 class="text-3xl font-black">${state.lang === 'en' ? 'Join the Movement' : 'الانضمام إلى الحركة'}</h1>
-                    <p class="text-sm text-sec leading-loose">${state.lang === 'en' ? 'Membership applications are not enabled on this prototype yet.' : 'طلبات الانضمام غير مفعّلة عبر هذا الموقع حالياً؛ فالنسخة الحالية واجهة تعريفية.'}</p>
+            <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6 animate-view">
+                <div class="theme-surface rounded-3xl p-6 sm:p-8 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold">
+                            ${isEn ? 'LIVE PREVIEW • JOIN FORM' : 'معاينة حية • نموذج الانضمام'}
+                        </span>
+                        <span class="px-3 py-1 rounded-full theme-surface-alt text-xs font-bold text-sec">
+                            ${JOIN_FORM_TARGET_FILE}
+                        </span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-black">${isEn ? 'Join the Movement' : 'الانضمام إلى حركة إيرس الوطنية'}</h1>
+                    <p class="text-xs sm:text-sm text-sec leading-relaxed">
+                        ${isEn
+                            ? 'Inside this live preview sandbox, clicking Join Us opens this interactive preview of ./iris-join-form.html so navigation never hits a missing file. When deployed with ./iris-join-form.html on a standard web origin, navigateTo("join") routes directly to ./iris-join-form.html.'
+                            : 'داخل بيئة المعاينة الحية الحالية، يفتح زر "انضم معنا" هذه المعاينة التفاعلية لملف ./iris-join-form.html حتى لا يظهر خطأ ملف مفقود. وعند نشر الموقع بجانب ./iris-join-form.html على خادم ويب مباشر، ينتقل navigateTo("join") مباشرة إلى ./iris-join-form.html.'}
+                    </p>
                 </div>
+
+                <form onsubmit="handleJoinPreviewSubmit(event)" class="theme-surface rounded-3xl p-6 sm:p-8 space-y-4">
+                    <div>
+                        <label class="block text-xs font-extrabold mb-1.5">${isEn ? 'Full Name' : 'الاسم الكامل'}</label>
+                        <input id="join-full-name" type="text" required value="${escapeAttr(d.fullName || '')}" placeholder="${isEn ? 'Enter your full name...' : 'أدخل الاسم الكامل...'}" class="w-full px-4 py-3 rounded-2xl theme-input text-sm">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1.5">${isEn ? 'Governorate' : 'المحافظة'}</label>
+                            <select id="join-governorate" class="w-full px-4 py-3 rounded-2xl theme-input text-sm">
+                                ${IRAQ_GOVERNORATES.map(gov => `<option value="${escapeAttr(gov)}" ${d.governorate === gov ? 'selected' : ''}>${escapeAttr(gov)}</option>`).join('')}
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1.5">${isEn ? 'Age Group' : 'الفئة العمرية'}</label>
+                            <select id="join-age-group" class="w-full px-4 py-3 rounded-2xl theme-input text-sm">
+                                ${ageGroups.map(ag => `<option value="${escapeAttr(ag)}" ${d.ageGroup === ag ? 'selected' : ''}>${escapeAttr(ag)}</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold mb-1.5">${isEn ? 'Preferred Track' : 'المجال الأقرب لاهتمامك'}</label>
+                        <select id="join-track" class="w-full px-4 py-3 rounded-2xl theme-input text-sm">
+                            ${tracks.map(tr => `<option value="${escapeAttr(tr)}" ${d.track === tr ? 'selected' : ''}>${escapeAttr(tr)}</option>`).join('')}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold mb-1.5">${isEn ? 'Why do you want to join?' : 'ما الذي يدفعك للانضمام؟'}</label>
+                        <textarea id="join-motivation" rows="3" placeholder="${isEn ? 'Write a short note...' : 'اكتب نبذة مختصرة عن دوافعك...'}" class="w-full px-4 py-3 rounded-2xl theme-input text-sm leading-relaxed">${escapeAttr(d.motivation || '')}</textarea>
+                    </div>
+
+                    <label class="flex items-start gap-2.5 p-3.5 rounded-2xl theme-surface-alt cursor-pointer">
+                        <input id="join-pledge" type="checkbox" ${d.pledgeAccepted !== false ? 'checked' : ''} required class="mt-1 accent-purple-600">
+                        <span class="text-xs text-sec leading-relaxed">
+                            ${isEn
+                                ? 'I affirm commitment to peaceful civic work, respect for the law, and the movement’s independent national principles.'
+                                : 'أؤكد التزامي بالعمل المدني السلمي واحترام القانون وثوابت الحركة الوطنية المستقلة (مسودة معاينة محلية فقط).'}
+                        </span>
+                    </label>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <button type="submit" class="btn-iris-royal px-6 py-3.5 rounded-2xl text-sm font-extrabold">
+                            ${isEn ? 'Save Preview Draft' : 'حفظ مسودة المعاينة محلياً'}
+                        </button>
+                        <button type="button" onclick="navigateTo('home')" class="px-5 py-3.5 rounded-2xl theme-surface-alt hover:border-purple-400 text-xs font-extrabold text-sec">
+                            ${isEn ? 'Back to Home' : 'العودة إلى الرئيسية'}
+                        </button>
+                    </div>
+
+                    ${d.submittedAt ? `
+                    <div id="join-preview-status" class="p-4 rounded-2xl bg-purple-600/15 border border-purple-400/40 text-xs sm:text-sm text-sec leading-relaxed">
+                        <strong class="text-purple-700 dark:text-purple-200 block mb-1">
+                            ${isEn ? 'Local Preview Draft Saved' : 'تم حفظ مسودة المعاينة محلياً في المتصفح'}
+                        </strong>
+                        <span>${isEn ? 'Name:' : 'الاسم:'} <strong>${escapeAttr(d.fullName)}</strong> • ${escapeAttr(d.governorate)} • ${escapeAttr(d.track)} (${escapeAttr(d.submittedAt)})</span>
+                    </div>
+                    ` : ''}
+                </form>
             </section>`;
+        }
+
+        function handleJoinPreviewSubmit(event) {
+            event.preventDefault();
+            const fullName = (document.getElementById('join-full-name')?.value || '').trim();
+            const governorate = document.getElementById('join-governorate')?.value || 'بغداد';
+            const ageGroup = document.getElementById('join-age-group')?.value || '18 - 25';
+            const track = document.getElementById('join-track')?.value || 'المبادرات الشبابية والبيئية';
+            const motivation = (document.getElementById('join-motivation')?.value || '').trim();
+            const pledgeAccepted = Boolean(document.getElementById('join-pledge')?.checked);
+
+            state.joinDraft = {
+                fullName,
+                governorate,
+                ageGroup,
+                track,
+                motivation,
+                pledgeAccepted,
+                submittedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+            safeWriteJson(STORAGE_JOIN_KEY, state.joinDraft);
+
+            showToast(
+                state.lang === 'en'
+                    ? 'Preview draft saved locally (not an official application).'
+                    : 'تم حفظ مسودة المعاينة محلياً (معاينة فقط وليست طلباً رسمياً).'
+            );
+            scheduleRender();
         }
 
         function renderContactPage() {
