@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>طلبات الانضمام | حركة إيرس الوطنية (IRIS National Movement)</title>
-    <meta name="description" content="استمارة طلب الانضمام الإلكترونية لحركة إيرس الوطنية - ثلاث خطوات مع إصدار رقم تعريفي عشوائي.">
+    <title>طلبات الانضمام والملف الشخصي | حركة إيرس الوطنية (IRIS National Movement)</title>
+    <meta name="description" content="استمارة طلب الانضمام وتتبع حالة الطلب وعرض الملف الشخصي للأعضاء المقبولين في حركة إيرس الوطنية.">
     <meta name="theme-color" content="#7C3AED">
 
     <!-- Google Fonts: Cairo, Tajawal & Inter -->
@@ -229,6 +229,7 @@
          * =====================================================================
          */
         const STORAGE_APPLICATIONS_KEY = 'iris_join_applications_v1';
+        const STORAGE_TRACKED_KEY = 'iris_tracked_application_v1';
 
         const IRAQ_GOVERNORATES = [
             'بغداد', 'البصرة', 'نينوى', 'أربيل', 'النجف الأشرف', 'كربلاء المقدسة',
@@ -268,9 +269,11 @@
                 portalTitle: 'بوابة طلبات الانضمام',
                 backHome: 'العودة للرئيسية',
                 langBtn: 'EN',
-                heroBadge: 'IRIS • MEMBERSHIP APPLICATION',
-                heroHeading: 'استمارة طلب الانضمام إلى الحركة',
-                heroSub: 'أكمل الخطوات الثلاث بدقة ثم اضغط على «إرسال الطلب» للحصول على رقمك التعريفي العشوائي (ID) وحفظ الطلب في قاعدة البيانات.',
+                heroBadge: 'IRIS • MEMBERSHIP APPLICATION & PROFILE',
+                heroHeading: 'استمارة طلب الانضمام والملف الشخصي',
+                heroSub: 'أكمل الخطوات الثلاث لتقديم طلب انضمام جديد، أو استخدم قسم «تتبع الطلب / الملف الشخصي» بالبريد الإلكتروني أو الرقم التعريفي لمعرفة حالة قبولك.',
+                tabApply: 'تقديم طلب جديد',
+                tabTrack: 'تتبع الطلب / الملف الشخصي',
                 step1Short: 'الخطوة الأولى',
                 step1Title: 'استمارة التقديم والبيانات الشخصية',
                 step2Short: 'الخطوة الثانية',
@@ -332,16 +335,25 @@
                 randomIdLabel: 'الرقم التعريفي العشوائي للطلب (Application ID)',
                 copyIdBtn: 'نسخ الآيدي',
                 copiedToast: 'تم نسخ الرقم التعريفي (ID) بنجاح!',
-                newAppBtn: 'تقديم طلب جديد'
+                newAppBtn: 'تقديم طلب جديد',
+                trackHeading: 'تتبع حالة الطلب والملف الشخصي',
+                trackSub: 'أدخل البريد الإلكتروني أو الرقم التعريفي (مثل IRIS-2026-...) للتحقق من حالة طلبك في قاعدة البيانات وفتح ملفك الشخصي عند القبول.',
+                trackInputPlaceholder: 'أدخل البريد الإلكتروني أو رقم الطلب (مثال: name@example.com أو IRIS-2026-...)',
+                trackBtn: 'فحص حالة الطلب',
+                trackingBtn: 'جاري الفحص...',
+                trackRefreshBtn: 'تحديث الحالة الآن',
+                trackClearBtn: 'مسح / خروج'
             },
             en: {
                 brandName: 'Iris National Movement',
                 portalTitle: 'Membership Applications',
                 backHome: 'Back to Home',
                 langBtn: 'عربي',
-                heroBadge: 'IRIS • MEMBERSHIP APPLICATION',
-                heroHeading: 'Membership Application Form',
-                heroSub: 'Complete the 3 steps accurately and click "Submit Application" to receive your random Application ID and save it to the database.',
+                heroBadge: 'IRIS • MEMBERSHIP APPLICATION & PROFILE',
+                heroHeading: 'Membership Application & Member Profile',
+                heroSub: 'Complete the 3 steps to submit a new application, or use "Track Application / Profile" by email or Application ID to check approval and view your profile.',
+                tabApply: 'New Application',
+                tabTrack: 'Track Application / Profile',
                 step1Short: 'Step 1',
                 step1Title: 'Application Form & Personal Info',
                 step2Short: 'Step 2',
@@ -403,7 +415,14 @@
                 randomIdLabel: 'Random Application ID',
                 copyIdBtn: 'Copy ID',
                 copiedToast: 'Application ID copied to clipboard!',
-                newAppBtn: 'Start New Application'
+                newAppBtn: 'Start New Application',
+                trackHeading: 'Track Application & Member Profile',
+                trackSub: 'Enter your email address or Application ID (e.g. IRIS-2026-...) to check your status in the database and open your profile once approved.',
+                trackInputPlaceholder: 'Enter email or Application ID (e.g. name@example.com or IRIS-2026-...)',
+                trackBtn: 'Check Status',
+                trackingBtn: 'Checking...',
+                trackRefreshBtn: 'Refresh Status',
+                trackClearBtn: 'Clear'
             }
         };
 
@@ -460,15 +479,31 @@
          * =====================================================================
          */
         const initialCaptcha = generateAutoVerificationCode();
+        const savedTrackedQuery = (function() {
+            try { return localStorage.getItem(STORAGE_TRACKED_KEY) || ''; } catch (e) { return ''; }
+        })();
 
         const appState = {
             lang: (function() { try { return localStorage.getItem('iris_v7_lang') === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; } })(),
             theme: (function() { try { return localStorage.getItem('iris_v7_theme') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } })(),
+            activeTab: (function() {
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    if (params.get('mode') === 'profile' || params.get('mode') === 'track' || savedTrackedQuery) {
+                        return 'track';
+                    }
+                } catch (e) {}
+                return 'apply';
+            })(),
             currentStep: 1,
             showPassword: false,
             submitAttempted: false,
             isSubmitting: false,
             submittedRecord: null,
+            trackQuery: savedTrackedQuery,
+            isTracking: false,
+            trackedRow: null,
+            trackMessage: '',
             form: {
                 fullName: '',
                 age: '',
@@ -504,7 +539,15 @@
             toastTimer = setTimeout(() => {
                 box.classList.add('hidden');
                 box.classList.remove('flex');
-            }, 3600);
+            }, 3800);
+        }
+
+        function switchMainTab(tabName) {
+            appState.activeTab = tabName;
+            renderJoinApp();
+            if (tabName === 'track' && appState.trackQuery.trim()) {
+                lookupApplicationStatus(appState.trackQuery.trim(), true);
+            }
         }
 
         /**
@@ -744,7 +787,7 @@
 
         /**
          * =====================================================================
-         * 6. Supabase Insert & User Actions
+         * 6. Supabase Insert & Status / Profile Lookup
          * =====================================================================
          */
         async function submitApplicationToSupabase(record) {
@@ -784,6 +827,71 @@
             }
 
             return { ok: true };
+        }
+
+        async function lookupApplicationStatus(rawInput, silent = false) {
+            const cleanInput = String(rawInput || appState.trackQuery || '').trim();
+            if (!cleanInput) {
+                if (!silent) {
+                    showToast('يرجى إدخال البريد الإلكتروني أو الرقم التعريفي للطلب.');
+                }
+                return;
+            }
+
+            if (!irisSupabase) {
+                appState.trackMessage = 'مكتبة Supabase غير مهيأة.';
+                renderJoinApp();
+                return;
+            }
+
+            appState.isTracking = true;
+            appState.trackMessage = '';
+            renderJoinApp();
+
+            const isEmail = cleanInput.includes('@');
+            let queryBuilder = irisSupabase
+                .from(JOIN_TABLE_NAME)
+                .select('*')
+                .order('created_at', { ascending: false })
+                .limit(1);
+
+            if (isEmail) {
+                queryBuilder = queryBuilder.ilike('email', cleanInput);
+            } else {
+                queryBuilder = queryBuilder.eq('application_number', cleanInput);
+            }
+
+            const { data, error } = await queryBuilder;
+            appState.isTracking = false;
+
+            if (error) {
+                appState.trackedRow = null;
+                appState.trackMessage = 'تعذّر قراءة الحالة من Supabase: ' + error.message;
+                renderJoinApp();
+                return;
+            }
+
+            if (!data || data.length === 0) {
+                appState.trackedRow = null;
+                appState.trackMessage = 'لم يتم العثور على طلب مطابق لهذا البريد أو الرقم التعريفي.';
+                renderJoinApp();
+                return;
+            }
+
+            appState.trackedRow = data[0];
+            appState.trackMessage = '';
+            try {
+                localStorage.setItem(STORAGE_TRACKED_KEY, cleanInput);
+            } catch (e) {}
+            renderJoinApp();
+        }
+
+        function clearTrackedSession() {
+            appState.trackedRow = null;
+            appState.trackQuery = '';
+            appState.trackMessage = '';
+            try { localStorage.removeItem(STORAGE_TRACKED_KEY); } catch (e) {}
+            renderJoinApp();
         }
 
         function goToStep(stepNum) {
@@ -856,10 +964,10 @@
                 const existing = JSON.parse(localStorage.getItem(STORAGE_APPLICATIONS_KEY) || '[]');
                 existing.unshift(record);
                 localStorage.setItem(STORAGE_APPLICATIONS_KEY, JSON.stringify(existing.slice(0, 20)));
-            } catch (err) {
-                // Ignore storage quota issues in restricted frames
-            }
+                localStorage.setItem(STORAGE_TRACKED_KEY, record.email);
+            } catch (err) {}
 
+            appState.trackQuery = record.email;
             appState.submittedRecord = record;
             renderJoinApp();
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -959,7 +1067,7 @@
 
         /**
          * =====================================================================
-         * 8. Main UI Renderer (Stepper, 3 Steps, Status Verification & Random ID)
+         * 8. Main UI Renderer (Apply Form, Status Tracker & Approved Profile)
          * =====================================================================
          */
         function renderStepStatusBadge(isValid) {
@@ -1045,6 +1153,9 @@
                             <button type="button" onclick="copyGeneratedId('${escapeAttr(record.id)}')" class="btn-iris-royal px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold">
                                 ${t('copyIdBtn')}
                             </button>
+                            <button type="button" onclick="switchMainTab('track')" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold transition-colors">
+                                ${isEn ? 'Track Status / Profile' : 'متابعة حالة الطلب / الملف الشخصي'}
+                            </button>
                             <button type="button" onclick="resetForNewApplication()" class="px-5 py-2.5 rounded-2xl theme-surface text-xs sm:text-sm font-extrabold text-sec hover:border-purple-400">
                                 ${t('newAppBtn')}
                             </button>
@@ -1071,17 +1182,156 @@
             `;
         }
 
+        function renderTrackedStatusAndProfileCard() {
+            const row = appState.trackedRow;
+            const statusVal = String(row.status || 'pending').toLowerCase();
+            const isApproved = statusVal === 'approved' || statusVal === 'accepted';
+            const isRejected = statusVal === 'rejected';
+
+            return `
+            <div class="space-y-5 pt-2 animate-view">
+                <div class="p-5 sm:p-6 rounded-3xl ${isApproved ? 'bg-emerald-500/15 border-2 border-emerald-400/60' : isRejected ? 'bg-rose-500/15 border-2 border-rose-400/60' : 'bg-amber-500/15 border-2 border-amber-400/60'} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <span class="text-xs font-black uppercase ${isApproved ? 'text-emerald-300' : isRejected ? 'text-rose-300' : 'text-amber-200'}">
+                            ${isApproved ? 'APPROVED MEMBER PROFILE' : isRejected ? 'APPLICATION STATUS: REJECTED' : 'APPLICATION STATUS: PENDING'}
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-black ${isApproved ? 'text-emerald-300' : isRejected ? 'text-rose-300' : 'text-amber-200'}">
+                            ${isApproved ? 'تم قبول طلبك بنجاح! أهلاً بك في حركة إيرس الوطنية' : isRejected ? 'نعتذر، لم يتم قبول طلب الانضمام حالياً' : 'طلبك قيد المراجعة حالياً'}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-sec">
+                            ${isApproved
+                                ? 'تم اعتماد عضويتك في قاعدة البيانات وتفعيل بطاقة ملفك الشخصي أدناه.'
+                                : isRejected
+                                    ? 'يمكنك التواصل مع الإدارة أو مراجعة البيانات المسجلة.'
+                                    : 'بمجرد اعتماد الطلب وتحديث الحالة إلى approved من قبل الإدارة، سيظهر ملفك الشخصي المعتمد هنا.'}
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="lookupApplicationStatus(appState.trackQuery)" class="px-4 py-2.5 rounded-2xl theme-surface hover:border-purple-400 text-xs font-extrabold text-purple-700 dark:text-purple-200">
+                            ↻ ${t('trackRefreshBtn')}
+                        </button>
+                        <button type="button" onclick="clearTrackedSession()" class="px-3.5 py-2.5 rounded-2xl theme-surface-alt text-xs font-bold text-mut">
+                            ${t('trackClearBtn')}
+                        </button>
+                    </div>
+                </div>
+
+                ${isApproved ? `
+                <div class="p-6 rounded-3xl theme-surface-alt border border-emerald-400/40 space-y-5">
+                    <div class="flex flex-col sm:flex-row items-center gap-6">
+                        <div class="w-28 h-32 rounded-2xl bg-white border-2 border-emerald-400 overflow-hidden shrink-0 shadow-lg">
+                            ${row.photo_path
+                                ? `<img src="${row.photo_path}" alt="${escapeAttr(row.full_name)}" class="w-full h-full object-cover">`
+                                : `<div class="w-full h-full flex items-center justify-center text-purple-900 font-black text-xl">IRIS</div>`}
+                        </div>
+                        <div class="flex-1 text-center sm:text-start space-y-1.5">
+                            <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-xs font-extrabold">
+                                عضو معتمد • APPROVED ✓
+                            </span>
+                            <h4 class="text-2xl font-black">${escapeAttr(row.full_name)}</h4>
+                            <p class="text-xs font-mono text-purple-300" dir="ltr">${escapeAttr(row.application_number || '')}</p>
+                            <p class="text-xs sm:text-sm text-sec">${escapeAttr(row.governorate || '')} — ${escapeAttr(row.district || '')} (${escapeAttr(row.landmark || '')})</p>
+                            <p class="text-xs text-mut">${escapeAttr(row.email || '')} | <span dir="ltr">${escapeAttr(row.phone || '')}</span></p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-thm text-xs">
+                        <div class="p-3 rounded-2xl theme-surface">
+                            <span class="text-mut block">العمر / الميلاد</span>
+                            <span class="font-extrabold">${escapeAttr(row.age || '-')} سنة (${escapeAttr(row.birth_day || '-')}/${escapeAttr(row.birth_month || '-')})</span>
+                        </div>
+                        <div class="p-3 rounded-2xl theme-surface">
+                            <span class="text-mut block">المرحلة الدراسية</span>
+                            <span class="font-extrabold">${escapeAttr(row.stage || '-')}</span>
+                        </div>
+                        <div class="p-3 rounded-2xl theme-surface">
+                            <span class="text-mut block">التفاصيل / المؤسسة</span>
+                            <span class="font-extrabold">${escapeAttr(row.school_detail || 'غير محدد')}</span>
+                        </div>
+                    </div>
+                </div>
+                ` : `
+                <div class="p-5 rounded-3xl theme-surface-alt flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+                    <div>
+                        <span class="font-black">${escapeAttr(row.full_name)}</span>
+                        <span class="text-mut mx-2">•</span>
+                        <span class="font-mono text-purple-300" dir="ltr">${escapeAttr(row.application_number || '')}</span>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-200 font-extrabold">
+                        الحالة الحالية: ${escapeAttr(row.status || 'pending')}
+                    </span>
+                </div>
+                `}
+            </div>
+            `;
+        }
+
+        function renderTrackSection() {
+            return `
+            <div class="theme-surface rounded-3xl p-6 sm:p-8 space-y-6 animate-view">
+                <div class="border-b border-thm pb-4">
+                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">IRIS • STATUS & MEMBER PROFILE</span>
+                    <h2 class="text-xl sm:text-2xl font-black mt-0.5">${t('trackHeading')}</h2>
+                    <p class="text-xs sm:text-sm text-sec mt-1">${t('trackSub')}</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" dir="ltr" value="${escapeAttr(appState.trackQuery)}" oninput="appState.trackQuery = this.value" placeholder="${t('trackInputPlaceholder')}" class="flex-1 px-4 py-3.5 rounded-2xl theme-input text-sm text-start">
+                    <button type="button" ${appState.isTracking ? 'disabled' : ''} onclick="lookupApplicationStatus(appState.trackQuery)" class="btn-iris-royal px-7 py-3.5 rounded-2xl text-sm font-extrabold shrink-0">
+                        ${appState.isTracking ? t('trackingBtn') : t('trackBtn')}
+                    </button>
+                </div>
+
+                ${appState.trackMessage ? `
+                    <div class="p-4 rounded-2xl bg-rose-500/15 border border-rose-400/40 text-rose-200 text-xs sm:text-sm font-bold">
+                        ${escapeAttr(appState.trackMessage)}
+                    </div>
+                ` : ''}
+
+                ${appState.trackedRow ? renderTrackedStatusAndProfileCard() : ''}
+            </div>
+            `;
+        }
+
         function renderJoinApp() {
             const root = document.getElementById('join-app-root');
             if (!root) return;
 
+            const isEn = appState.lang === 'en';
             const validation = validateAllSteps();
-            if (appState.submittedRecord && validation.allValid) {
-                root.innerHTML = renderSubmittedConfirmationView(appState.submittedRecord, validation);
+
+            const topSwitcherHtml = `
+            <div class="grid grid-cols-2 gap-3 mb-6">
+                <button type="button" onclick="switchMainTab('apply')" class="py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-black transition-all ${appState.activeTab === 'apply' ? 'btn-iris-royal' : 'theme-surface text-sec hover:border-purple-400'}">
+                    ${t('tabApply')}
+                </button>
+                <button type="button" onclick="switchMainTab('track')" class="py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-black transition-all ${appState.activeTab === 'track' ? 'btn-iris-royal' : 'theme-surface text-sec hover:border-purple-400'}">
+                    ${t('tabTrack')}
+                </button>
+            </div>
+            `;
+
+            if (appState.activeTab === 'track') {
+                root.innerHTML = `
+                <div class="max-w-4xl mx-auto animate-view">
+                    ${topSwitcherHtml}
+                    ${renderTrackSection()}
+                </div>
+                `;
                 return;
             }
 
-            const isEn = appState.lang === 'en';
+            if (appState.submittedRecord && validation.allValid) {
+                root.innerHTML = `
+                <div class="max-w-4xl mx-auto animate-view">
+                    ${topSwitcherHtml}
+                    ${renderSubmittedConfirmationView(appState.submittedRecord, validation)}
+                </div>
+                `;
+                return;
+            }
+
             const f = appState.form;
             const cur = appState.currentStep;
 
@@ -1098,6 +1348,8 @@
 
             root.innerHTML = `
             <div class="max-w-4xl mx-auto space-y-6 animate-view">
+                ${topSwitcherHtml}
+
                 <div class="theme-surface rounded-3xl p-6 sm:p-8 text-center">
                     <span class="inline-block px-3.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold mb-2">
                         ${t('heroBadge')}
@@ -1391,6 +1643,9 @@
             applyTheme();
             applyLanguage();
             renderJoinApp();
+            if (appState.activeTab === 'track' && appState.trackQuery.trim()) {
+                lookupApplicationStatus(appState.trackQuery.trim(), true);
+            }
         })();
     </script>
 </body>
