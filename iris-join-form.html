@@ -99,154 +99,61 @@
             cursor: not-allowed;
         }
 
-        /* ==================== 3D Flip Card Stage ==================== */
-        .id-stage {
-            perspective: 1400px;
+        /* ==================== Touch 3D Flip Canvas Container ==================== */
+        .id-flip-wrap {
             width: 100%;
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden;
-            padding: 6px 0;
+            perspective: 1600px;
+            padding: 4px 0;
         }
 
-        .id-scaler {
-            transform-origin: center center;
-            transition: transform 0.15s ease;
-        }
-
-        .id-flipper {
+        .id-flip-card {
             position: relative;
             transform-style: preserve-3d;
-            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
             cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .id-flipper.is-flipped {
+        .id-flip-card.is-landscape {
+            width: 100%;
+            max-width: 600px;
+            aspect-ratio: 1000 / 630;
+        }
+
+        .id-flip-card.is-portrait {
+            width: 100%;
+            max-width: 360px;
+            aspect-ratio: 680 / 1000;
+        }
+
+        .id-flip-card.flipped {
             transform: rotateY(180deg);
         }
 
-        .id-face {
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            position: relative;
-            overflow: hidden;
-            border-radius: 26px;
-            border: 3px solid #D9B057;
-            box-shadow:
-                0 16px 36px rgba(0, 0, 0, 0.55),
-                inset 0 0 0 2px rgba(255, 234, 173, 0.75);
-            background:
-                radial-gradient(circle at 78% 72%, rgba(88, 70, 112, 0.14), transparent 45%),
-                repeating-linear-gradient(
-                    -38deg,
-                    rgba(255, 255, 255, 0.18) 0px,
-                    rgba(255, 255, 255, 0.18) 14px,
-                    rgba(219, 210, 196, 0.14) 14px,
-                    rgba(219, 210, 196, 0.14) 28px
-                ),
-                linear-gradient(145deg, #FBF8F2 0%, #EFE9DD 55%, #E6DEC9 100%);
-            color: #1E0D38;
-        }
-
-        .id-face.back-face {
+        .id-flip-face {
             position: absolute;
             inset: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: clamp(16px, 3vw, 28px);
+            overflow: hidden;
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55);
+        }
+
+        .id-flip-face.back {
             transform: rotateY(180deg);
         }
 
-        /* Exact Fixed Dimensions so Landscape is ALWAYS Landscape on Mobile */
-        .id-flipper.orient-landscape,
-        .id-flipper.orient-landscape .id-face {
-            width: 540px;
-            height: 340px;
-        }
-
-        .id-flipper.orient-portrait,
-        .id-flipper.orient-portrait .id-face {
-            width: 340px;
-            height: 500px;
-        }
-
-        .corner-purple-top-left {
-            position: absolute;
-            top: -42px;
-            left: -42px;
-            width: 135px;
-            height: 135px;
-            background: linear-gradient(135deg, #3B1078 0%, #190638 72%);
-            border-right: 3px solid #E4BE66;
-            transform: rotate(45deg);
-            z-index: 2;
-        }
-
-        .corner-purple-bottom-right {
-            position: absolute;
-            bottom: -46px;
-            right: -46px;
-            width: 150px;
-            height: 150px;
-            background: linear-gradient(135deg, #270954 0%, #13042B 80%);
-            border-top: 3px solid #E4BE66;
-            transform: rotate(45deg);
-            z-index: 2;
-        }
-
-        .lanyard-clip {
-            position: relative;
-            z-index: 20;
-            width: 92px;
-            height: 44px;
-            margin: -4px auto -18px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .lanyard-strap {
-            width: 44px;
-            height: 22px;
-            background: linear-gradient(90deg, #2A0959, #581CA8, #2A0959);
-            border-left: 2px solid #DFB75E;
-            border-right: 2px solid #DFB75E;
-        }
-
-        .lanyard-clasp {
-            width: 74px;
-            height: 22px;
-            border-radius: 8px;
-            background: linear-gradient(180deg, #F6DC92 0%, #C89B3C 55%, #8F6719 100%);
-            border: 2px solid #4A2E06;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-        }
-
-        .banner-flag {
-            background: linear-gradient(180deg, #4A1494 0%, #200647 100%);
-            border-left: 2.5px solid #DFB75E;
-            border-right: 2.5px solid #DFB75E;
-            border-bottom: 2.5px solid #DFB75E;
-            box-shadow: 0 8px 16px rgba(24, 6, 54, 0.35);
-        }
-
-        .hex-bar {
-            background: linear-gradient(90deg, #21074A 0%, #45128A 50%, #21074A 100%);
-            border: 2px solid #DFB75E;
-            color: #FFFFFF;
-            box-shadow: 0 4px 12px rgba(33, 7, 74, 0.25);
-        }
-
-        .id-barcode {
-            height: 30px;
-            width: 105px;
-            background-image: repeating-linear-gradient(
-                90deg,
-                #1E0D38 0px, #1E0D38 2.5px,
-                transparent 2.5px, transparent 5px,
-                #1E0D38 5px, #1E0D38 6.5px,
-                transparent 6.5px, transparent 9.5px,
-                #1E0D38 9.5px, #1E0D38 12.5px,
-                transparent 12.5px, transparent 15px
-            );
+        .id-flip-face canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
         }
     </style>
 </head>
@@ -254,21 +161,21 @@
 
     <!-- ==================== Header ==================== -->
     <header class="sticky top-0 z-40 surface backdrop-blur-md">
-        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-                <a href="./index.html" class="h-10 px-3.5 rounded-xl surface-alt text-xs sm:text-sm font-extrabold flex items-center gap-1.5 hover:border-purple-400">
+        <div class="max-w-5xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <a href="./index.html" class="h-9 sm:h-10 px-3 rounded-xl surface-alt text-xs font-extrabold flex items-center gap-1 shrink-0 hover:border-purple-400">
                     <span>→</span>
                     <span>الرئيسية</span>
                 </a>
-                <span id="sun-header" class="w-8 h-8 text-purple-400 shrink-0"></span>
-                <span class="font-black text-sm sm:text-base">حركة إيرس الوطنية</span>
+                <span id="sun-header" class="w-7 h-7 sm:w-8 sm:h-8 text-purple-400 shrink-0"></span>
+                <span class="font-black text-xs sm:text-base truncate">حركة إيرس الوطنية</span>
             </div>
 
-            <div class="flex items-center gap-2">
-                <button type="button" onclick="switchMode('profile')" class="h-10 px-3.5 rounded-xl surface-alt text-xs sm:text-sm font-extrabold text-purple-300 hover:border-purple-400">
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button type="button" onclick="switchMode('profile')" class="h-9 sm:h-10 px-3 rounded-xl surface-alt text-xs font-extrabold text-purple-300 hover:border-purple-400">
                     ملفي الشخصي
                 </button>
-                <button type="button" onclick="toggleTheme()" aria-label="المظهر" class="w-10 h-10 rounded-xl surface-alt flex items-center justify-center text-amber-300">
+                <button type="button" onclick="toggleTheme()" aria-label="المظهر" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl surface-alt flex items-center justify-center text-amber-300">
                     <span id="theme-sym">☀</span>
                 </button>
             </div>
@@ -276,7 +183,7 @@
     </header>
 
     <!-- ==================== Main ==================== -->
-    <main id="app-root" class="flex-1 py-7 px-3 sm:px-6"></main>
+    <main id="app-root" class="flex-1 py-6 px-3 sm:px-6"></main>
 
     <!-- ==================== Toast ==================== -->
     <div id="toast" class="fixed bottom-5 left-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-2xl bg-purple-950 border border-purple-400/50 text-white text-xs sm:text-sm font-bold shadow-2xl">
@@ -288,7 +195,7 @@
         const SUPABASE_URL = 'https://rbvfzljzqvtrxdrarhjm.supabase.co';
         const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_bVX9l4vY71yV0Rk0tKkkEw_im5K7ViH';
         const TABLE_NAME = 'membership_applications';
-        const STORAGE_USER_KEY = 'iris_member_lookup_v1';
+        const STORAGE_SESSION_KEY = 'iris_member_session_v2';
 
         const db = window.supabase
             ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
@@ -311,7 +218,7 @@
             'أخرى'
         ];
 
-        function sunEmblemSvg(cls = 'w-10 h-10', stroke = 3.2) {
+        function sunSvg(cls = 'w-8 h-8', stroke = 3.2) {
             const rays = [];
             for (let i = 0; i < 8; i++) {
                 const a = i * 45;
@@ -322,14 +229,6 @@
                 }
             }
             return `<svg class="${cls}" viewBox="0 0 200 200" fill="none">${rays.join('')}<circle cx="100" cy="100" r="32" stroke="currentColor" stroke-width="${stroke + 0.7}"/><circle cx="100" cy="100" r="22" stroke="currentColor" stroke-width="${stroke * 0.85}"/></svg>`;
-        }
-
-        function zigguratBgSvg(cls = 'w-44 h-32 opacity-15') {
-            return `<svg class="${cls} pointer-events-none" viewBox="0 0 220 150" fill="#2A1447"><rect x="82" y="18" width="56" height="24" rx="2"/><rect x="60" y="42" width="100" height="26" rx="2"/><rect x="36" y="68" width="148" height="30" rx="2"/><rect x="12" y="98" width="196" height="40" rx="2"/><path d="M24 138 Q30 112 22 98 Q32 114 34 138 Z"/><path d="M44 138 Q50 108 42 92 Q52 110 54 138 Z"/><path d="M180 138 Q186 112 178 98 Q188 114 190 138 Z"/></svg>`;
-        }
-
-        function peopleIconSvg() {
-            return `<svg class="w-5 h-5 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>`;
         }
 
         function genCode() {
@@ -347,6 +246,12 @@
             return `IRIS-2026-${p1}-${p2}`;
         }
 
+        async function hashSecret(str) {
+            const data = new TextEncoder().encode(String(str || ''));
+            const buf = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
         function esc(v) {
             return String(v ?? '')
                 .replace(/&/g, '&amp;')
@@ -356,21 +261,25 @@
                 .replace(/>/g, '&gt;');
         }
 
-        const savedLookup = (function() {
-            try { return localStorage.getItem(STORAGE_USER_KEY) || ''; } catch (e) { return ''; }
+        const savedSession = (function() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_SESSION_KEY) || 'null'); } catch (e) { return null; }
         })();
 
         const state = {
             theme: (function() { try { return localStorage.getItem('iris_v7_theme') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } })(),
-            mode: savedLookup ? 'profile' : 'form',
+            mode: savedSession?.id ? 'profile' : 'form',
             step: 1,
             submitting: false,
             checkedErrors: false,
+            emailTaken: false,
+            checkingEmail: false,
             submittedData: null,
-            lookupInput: savedLookup,
+            loginId: savedSession?.id || '',
+            loginPass: '',
             loadingProfile: false,
             profileRow: null,
             profileMsg: '',
+            detailsOpen: false,
             cardFlipped: false,
             form: {
                 fullName: '',
@@ -423,29 +332,540 @@
         function switchMode(newMode) {
             state.mode = newMode;
             state.cardFlipped = false;
+            state.profileMsg = '';
             render();
-            if (newMode === 'profile' && state.lookupInput.trim()) {
-                fetchProfile(state.lookupInput.trim(), true);
+        }
+
+        /* ==================== High-Resolution Canvas Card Renderer ==================== */
+        function goldGrad(ctx, x0, y0, x1, y1) {
+            const g = ctx.createLinearGradient(x0, y0, x1, y1);
+            g.addColorStop(0, '#F6DC92');
+            g.addColorStop(0.45, '#D4A443');
+            g.addColorStop(1, '#8E6416');
+            return g;
+        }
+
+        function purpleGrad(ctx, x0, y0, x1, y1) {
+            const g = ctx.createLinearGradient(x0, y0, x1, y1);
+            g.addColorStop(0, '#4E169E');
+            g.addColorStop(0.55, '#2A0959');
+            g.addColorStop(1, '#14032E');
+            return g;
+        }
+
+        function drawSunEmblem(ctx, cx, cy, r) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            const g = goldGrad(ctx, -r, -r, r, r);
+            ctx.strokeStyle = g;
+            ctx.fillStyle = g;
+            ctx.lineWidth = Math.max(2.5, r * 0.08);
+            ctx.lineJoin = 'round';
+
+            for (let i = 0; i < 8; i++) {
+                ctx.save();
+                ctx.rotate((i * Math.PI) / 4);
+                if (i % 2 === 0) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, -r);
+                    ctx.lineTo(r * 0.16, -r * 0.42);
+                    ctx.lineTo(0, -r * 0.34);
+                    ctx.lineTo(-r * 0.16, -r * 0.42);
+                    ctx.closePath();
+                    ctx.stroke();
+                } else {
+                    ctx.beginPath();
+                    ctx.moveTo(0, -r * 0.38);
+                    ctx.bezierCurveTo(-r * 0.2, -r * 0.58, r * 0.18, -r * 0.75, -r * 0.04, -r * 0.92);
+                    ctx.bezierCurveTo(-r * 0.14, -r * 1.0, r * 0.12, -r * 1.02, r * 0.06, -r * 0.86);
+                    ctx.bezierCurveTo(r * 0.18, -r * 0.68, -r * 0.1, -r * 0.52, 0, -r * 0.38);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 0.34, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawZiggurat(ctx, x, y, w, h, alpha = 0.14) {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = '#2B1548';
+            const tiers = 4;
+            for (let t = 0; t < tiers; t++) {
+                const ratio = 0.34 + t * 0.22;
+                const tw = w * ratio;
+                const th = h / tiers;
+                const tx = x + (w - tw) / 2;
+                const ty = y + t * th;
+                ctx.fillRect(tx, ty, tw, th - 1);
+            }
+            // Palms
+            const palms = [x + 12, x + w - 26];
+            palms.forEach((px) => {
+                ctx.beginPath();
+                ctx.moveTo(px, y + h);
+                ctx.quadraticCurveTo(px - 6, y + h * 0.55, px + 2, y + h * 0.32);
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#2B1548';
+                ctx.stroke();
+            });
+            ctx.restore();
+        }
+
+        function drawBarcode(ctx, x, y, w, h) {
+            ctx.save();
+            ctx.fillStyle = '#1E0D38';
+            let cur = x;
+            const widths = [3, 2, 4, 2, 2, 5, 2, 3, 2, 4, 2, 2, 4, 3];
+            let idx = 0;
+            while (cur < x + w - 3) {
+                const bw = widths[idx % widths.length];
+                ctx.fillRect(cur, y, Math.min(bw, x + w - cur), h);
+                cur += bw + (idx % 2 === 0 ? 3 : 5);
+                idx++;
+            }
+            ctx.restore();
+        }
+
+        function drawRoundedRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.roundRect(x, y, w, h, r);
+        }
+
+        function drawHexBar(ctx, x, y, w, h) {
+            const cut = Math.min(18, h * 0.42);
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(x + cut, y);
+            ctx.lineTo(x + w - cut, y);
+            ctx.lineTo(x + w, y + h / 2);
+            ctx.lineTo(x + w - cut, y + h);
+            ctx.lineTo(x + cut, y + h);
+            ctx.lineTo(x, y + h / 2);
+            ctx.closePath();
+            ctx.fillStyle = purpleGrad(ctx, x, y, x + w, y + h);
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = goldGrad(ctx, x, y, x + w, y + h);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawBaseCardSurface(ctx, w, h, isPortrait) {
+            const bg = ctx.createLinearGradient(0, 0, w, h);
+            bg.addColorStop(0, '#FBF8F2');
+            bg.addColorStop(0.55, '#EFE9DD');
+            bg.addColorStop(1, '#E5DCC8');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, w, h);
+
+            // Subtle diagonal bands
+            ctx.save();
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.24)';
+            for (let i = -h; i < w + h; i += 64) {
+                ctx.beginPath();
+                ctx.moveTo(i, 0);
+                ctx.lineTo(i + 28, 0);
+                ctx.lineTo(i - h + 28, h);
+                ctx.lineTo(i - h, h);
+                ctx.closePath();
+                ctx.fill();
+            }
+            ctx.restore();
+
+            // Top-left royal purple accent
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(w * 0.26, 0);
+            ctx.lineTo(0, h * 0.34);
+            ctx.closePath();
+            ctx.fillStyle = purpleGrad(ctx, 0, 0, w * 0.25, h * 0.3);
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = goldGrad(ctx, 0, 0, w * 0.25, h * 0.3);
+            ctx.stroke();
+
+            // Bottom-right royal purple accent
+            ctx.beginPath();
+            ctx.moveTo(w, h);
+            ctx.lineTo(w * 0.7, h);
+            ctx.lineTo(w, h * 0.62);
+            ctx.closePath();
+            ctx.fillStyle = purpleGrad(ctx, w * 0.7, h * 0.6, w, h);
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = goldGrad(ctx, w * 0.7, h * 0.6, w, h);
+            ctx.stroke();
+            ctx.restore();
+
+            // Outer gold border
+            ctx.save();
+            drawRoundedRect(ctx, 6, 6, w - 12, h - 12, isPortrait ? 34 : 32);
+            ctx.lineWidth = 6;
+            ctx.strokeStyle = goldGrad(ctx, 0, 0, w, h);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawFrontLandscape(ctx, w, h, person, photoImg) {
+            drawBaseCardSurface(ctx, w, h, false);
+            drawZiggurat(ctx, w * 0.56, h * 0.52, w * 0.36, h * 0.38, 0.14);
+
+            // Photo frame on left
+            const px = 38, py = 46, pw = 250, ph = 340;
+            ctx.save();
+            drawRoundedRect(ctx, px, py, pw, ph, 24);
+            ctx.fillStyle = '#D7DCE2';
+            ctx.fill();
+            ctx.clip();
+            if (photoImg && photoImg.complete && photoImg.naturalWidth > 0) {
+                const ir = photoImg.naturalWidth / photoImg.naturalHeight;
+                const fr = pw / ph;
+                let dw = pw, dh = ph, dx = px, dy = py;
+                if (ir > fr) {
+                    dw = ph * ir;
+                    dx = px - (dw - pw) / 2;
+                } else {
+                    dh = pw / ir;
+                    dy = py - (dh - ph) / 2;
+                }
+                ctx.drawImage(photoImg, dx, dy, dw, dh);
+            } else {
+                ctx.fillStyle = '#4B5563';
+                ctx.beginPath();
+                ctx.arc(px + pw / 2, py + ph * 0.36, 48, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.ellipse(px + pw / 2, py + ph * 0.82, 86, 68, 0, Math.PI, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+
+            ctx.save();
+            drawRoundedRect(ctx, px, py, pw, ph, 24);
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = goldGrad(ctx, px, py, px + pw, py + ph);
+            ctx.stroke();
+            ctx.restore();
+
+            // Right banner flag
+            const bx = 735, by = 0, bw = 135, bh = 225;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(bx, by);
+            ctx.lineTo(bx + bw, by);
+            ctx.lineTo(bx + bw, bh - 34);
+            ctx.lineTo(bx + bw / 2, bh);
+            ctx.lineTo(bx, bh - 34);
+            ctx.closePath();
+            ctx.fillStyle = purpleGrad(ctx, bx, by, bx + bw, bh);
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = goldGrad(ctx, bx, by, bx + bw, bh);
+            ctx.stroke();
+            drawSunEmblem(ctx, bx + bw / 2, bh * 0.46, 46);
+            ctx.restore();
+
+            // Title
+            ctx.save();
+            ctx.fillStyle = '#1E0D38';
+            ctx.textAlign = 'center';
+            ctx.font = '900 40px Cairo, sans-serif';
+            ctx.fillText('حركة إيرس الوطنية', 525, 92);
+
+            ctx.fillStyle = '#3E2C5C';
+            ctx.font = '700 20px Inter, sans-serif';
+            ctx.fillText('— Iris National Movement —', 525, 126);
+            ctx.restore();
+
+            // Name bar
+            const nameStr = String(person.full_name || 'الاسم');
+            drawHexBar(ctx, 320, 165, 380, 74);
+            ctx.save();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'center';
+            ctx.font = '800 30px Cairo, sans-serif';
+            ctx.fillText(nameStr, 510, 203);
+            ctx.fillStyle = '#F3D27A';
+            ctx.font = '600 14px Inter, sans-serif';
+            ctx.fillText('Name in English', 510, 227);
+            ctx.restore();
+
+            // Role bar
+            const roleStr = String(person.role_title || 'الصفة');
+            drawHexBar(ctx, 320, 256, 380, 74);
+            ctx.save();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'right';
+            ctx.font = '800 26px Cairo, sans-serif';
+            ctx.fillText('الصفة : ' + roleStr, 675, 294);
+            ctx.fillStyle = '#F3D27A';
+            ctx.font = '600 13px Inter, sans-serif';
+            ctx.fillText('Position', 675, 316);
+            ctx.restore();
+
+            // Bottom ID box
+            const idStr = String(person.application_number || 'IRIS-2026-XXXX-XX');
+            ctx.save();
+            drawRoundedRect(ctx, 38, 422, 465, 76, 38);
+            ctx.fillStyle = '#FBF8F2';
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = goldGrad(ctx, 38, 422, 503, 498);
+            ctx.stroke();
+            drawBarcode(ctx, 64, 438, 145, 44);
+
+            ctx.fillStyle = '#1E0D38';
+            ctx.textAlign = 'right';
+            ctx.font = '800 22px Cairo, sans-serif';
+            ctx.fillText('رقم العضوية', 475, 454);
+            ctx.fillStyle = '#3E2C5C';
+            ctx.font = '800 17px monospace';
+            ctx.fillText(idStr, 475, 480);
+            ctx.restore();
+
+            // Bottom slogan pill
+            drawHexBar(ctx, 540, 428, 395, 64);
+            ctx.save();
+            ctx.fillStyle = '#F7DF94';
+            ctx.textAlign = 'center';
+            ctx.font = '800 24px Cairo, sans-serif';
+            ctx.fillText('— معاً .. لبناء وطن أقوى —', 737, 468);
+            ctx.restore();
+        }
+
+        function drawFrontPortrait(ctx, w, h, person, photoImg) {
+            drawBaseCardSurface(ctx, w, h, true);
+            drawZiggurat(ctx, w * 0.42, h * 0.68, w * 0.5, h * 0.24, 0.12);
+
+            // Top lanyard clasp
+            ctx.save();
+            drawRoundedRect(ctx, w * 0.34, 0, w * 0.32, 34, 12);
+            ctx.fillStyle = goldGrad(ctx, 0, 0, w, 40);
+            ctx.fill();
+            ctx.restore();
+
+            // Photo
+            const px = 42, py = 64, pw = 250, ph = 310;
+            ctx.save();
+            drawRoundedRect(ctx, px, py, pw, ph, 24);
+            ctx.fillStyle = '#D7DCE2';
+            ctx.fill();
+            ctx.clip();
+            if (photoImg && photoImg.complete && photoImg.naturalWidth > 0) {
+                const ir = photoImg.naturalWidth / photoImg.naturalHeight;
+                const fr = pw / ph;
+                let dw = pw, dh = ph, dx = px, dy = py;
+                if (ir > fr) {
+                    dw = ph * ir;
+                    dx = px - (dw - pw) / 2;
+                } else {
+                    dh = pw / ir;
+                    dy = py - (dh - ph) / 2;
+                }
+                ctx.drawImage(photoImg, dx, dy, dw, dh);
+            } else {
+                ctx.fillStyle = '#4B5563';
+                ctx.beginPath();
+                ctx.arc(px + pw / 2, py + ph * 0.36, 46, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.ellipse(px + pw / 2, py + ph * 0.82, 82, 64, 0, Math.PI, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+
+            ctx.save();
+            drawRoundedRect(ctx, px, py, pw, ph, 24);
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = goldGrad(ctx, px, py, px + pw, py + ph);
+            ctx.stroke();
+            ctx.restore();
+
+            // Right flag & movement title
+            const bx = 468, by = 0, bw = 135, bh = 225;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(bx, by);
+            ctx.lineTo(bx + bw, by);
+            ctx.lineTo(bx + bw, bh - 34);
+            ctx.lineTo(bx + bw / 2, bh);
+            ctx.lineTo(bx, bh - 34);
+            ctx.closePath();
+            ctx.fillStyle = purpleGrad(ctx, bx, by, bx + bw, bh);
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = goldGrad(ctx, bx, by, bx + bw, bh);
+            ctx.stroke();
+            drawSunEmblem(ctx, bx + bw / 2, bh * 0.46, 44);
+            ctx.restore();
+
+            ctx.save();
+            ctx.fillStyle = '#1E0D38';
+            ctx.textAlign = 'center';
+            ctx.font = '900 32px Cairo, sans-serif';
+            ctx.fillText('حركة إيرس الوطنية', 475, 272);
+            ctx.fillStyle = '#3E2C5C';
+            ctx.font = '700 17px Inter, sans-serif';
+            ctx.fillText('— Iris National Movement —', 475, 304);
+            ctx.restore();
+
+            // Name bar
+            const nameStr = String(person.full_name || 'الاسم');
+            drawHexBar(ctx, 42, 412, w - 84, 96);
+            ctx.save();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'center';
+            ctx.font = '900 38px Cairo, sans-serif';
+            ctx.fillText(nameStr, w / 2, 462);
+            ctx.fillStyle = '#F3D27A';
+            ctx.font = '600 16px Inter, sans-serif';
+            ctx.fillText('Name in English', w / 2, 492);
+            ctx.restore();
+
+            // Role bar
+            const roleStr = String(person.role_title || 'الصفة');
+            drawHexBar(ctx, 42, 535, w - 84, 86);
+            ctx.save();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'center';
+            ctx.font = '800 32px Cairo, sans-serif';
+            ctx.fillText('الصفة : ' + roleStr, w / 2, 588);
+            ctx.restore();
+
+            // ID box
+            const idStr = String(person.application_number || 'IRIS-2026-XXXX-XX');
+            ctx.save();
+            drawRoundedRect(ctx, 42, 665, w - 84, 110, 26);
+            ctx.fillStyle = '#FBF8F2';
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = goldGrad(ctx, 42, 665, w - 42, 775);
+            ctx.stroke();
+            drawBarcode(ctx, 72, 692, 160, 56);
+
+            ctx.fillStyle = '#1E0D38';
+            ctx.textAlign = 'right';
+            ctx.font = '900 28px Cairo, sans-serif';
+            ctx.fillText('رقم العضوية', w - 72, 712);
+            ctx.fillStyle = '#3E2C5C';
+            ctx.font = '800 20px monospace';
+            ctx.fillText(idStr, w - 72, 748);
+            ctx.restore();
+
+            // Slogan
+            ctx.save();
+            ctx.fillStyle = '#1E0D38';
+            ctx.textAlign = 'center';
+            ctx.font = '800 28px Cairo, sans-serif';
+            ctx.fillText('— معاً .. لبناء وطن أقوى —', w / 2, 855);
+            ctx.restore();
+        }
+
+        function drawBackSide(ctx, w, h, isPortrait) {
+            drawBaseCardSurface(ctx, w, h, isPortrait);
+            drawZiggurat(ctx, w * 0.08, h * 0.56, w * 0.36, h * 0.34, 0.16);
+
+            // Watermark emblem on right
+            ctx.save();
+            ctx.globalAlpha = 0.12;
+            drawSunEmblem(ctx, w * 0.82, h * 0.52, isPortrait ? 90 : 120);
+            ctx.restore();
+
+            // Main gold sun emblem
+            drawSunEmblem(ctx, w / 2, h * (isPortrait ? 0.24 : 0.27), isPortrait ? 76 : 72);
+
+            // Movement title
+            ctx.save();
+            ctx.fillStyle = '#1E0D38';
+            ctx.textAlign = 'center';
+            ctx.font = `900 ${isPortrait ? 46 : 52}px Cairo, sans-serif`;
+            ctx.fillText('حركة إيرس الوطنية', w / 2, h * (isPortrait ? 0.46 : 0.55));
+
+            ctx.fillStyle = '#2B1A48';
+            ctx.font = `700 ${isPortrait ? 24 : 26}px Inter, sans-serif`;
+            ctx.fillText('— Iris National Movement —', w / 2, h * (isPortrait ? 0.52 : 0.63));
+            ctx.restore();
+
+            // Slogan hex bar
+            const barW = isPortrait ? w - 90 : 540;
+            const barH = isPortrait ? 76 : 72;
+            const barX = (w - barW) / 2;
+            const barY = h * (isPortrait ? 0.78 : 0.72);
+            drawHexBar(ctx, barX, barY, barW, barH);
+
+            ctx.save();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'center';
+            ctx.font = `800 ${isPortrait ? 28 : 32}px Cairo, sans-serif`;
+            ctx.fillText('— معاً .. لبناء وطن أقوى —', w / 2, barY + barH * 0.64);
+            ctx.restore();
+        }
+
+        function mountCanvasCard(frontId, backId, person, orientation) {
+            const frontCanvas = document.getElementById(frontId);
+            const backCanvas = document.getElementById(backId);
+            if (!frontCanvas || !backCanvas) return;
+
+            const isPortrait = orientation === 'portrait';
+            const w = isPortrait ? 680 : 1000;
+            const h = isPortrait ? 1000 : 630;
+
+            [frontCanvas, backCanvas].forEach((c) => {
+                c.width = w;
+                c.height = h;
+            });
+
+            const fCtx = frontCanvas.getContext('2d');
+            const bCtx = backCanvas.getContext('2d');
+
+            const paint = (img) => {
+                if (isPortrait) {
+                    drawFrontPortrait(fCtx, w, h, person, img);
+                } else {
+                    drawFrontLandscape(fCtx, w, h, person, img);
+                }
+                drawBackSide(bCtx, w, h, isPortrait);
+            };
+
+            paint(null);
+
+            if (person.photo_path) {
+                const img = new Image();
+                img.onload = () => paint(img);
+                img.src = person.photo_path;
             }
         }
 
-        function updateCardScale() {
-            const stage = document.querySelector('.id-stage');
-            const scaler = document.querySelector('.id-scaler');
-            const flipper = document.querySelector('.id-flipper');
-            if (!stage || !scaler || !flipper) return;
+        let emailCheckTimer = null;
+        function onEmailInput(val) {
+            state.form.email = val;
+            state.emailTaken = false;
+            if (emailCheckTimer) clearTimeout(emailCheckTimer);
+            const clean = val.trim().toLowerCase();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(clean) || !db) return;
 
-            const baseW = flipper.classList.contains('orient-portrait') ? 340 : 540;
-            const baseH = flipper.classList.contains('orient-portrait') ? 500 : 340;
-            const availW = Math.max(240, stage.clientWidth - 12);
-            const scale = Math.min(1, availW / baseW);
-
-            scaler.style.width = `${baseW * scale}px`;
-            scaler.style.height = `${baseH * scale}px`;
-            flipper.style.transform = `scale(${scale}) ${state.cardFlipped ? 'rotateY(180deg)' : ''}`;
+            state.checkingEmail = true;
+            emailCheckTimer = setTimeout(async () => {
+                const { data } = await db
+                    .from(TABLE_NAME)
+                    .select('id')
+                    .ilike('email', clean)
+                    .limit(1);
+                state.checkingEmail = false;
+                state.emailTaken = Boolean(data && data.length > 0);
+                render();
+            }, 350);
         }
-
-        window.addEventListener('resize', updateCardScale);
 
         function handlePhoto(file) {
             if (!file || !file.type.startsWith('image/')) {
@@ -474,7 +894,11 @@
             if (!/^07[0-9]{9}$/.test(f.phone.trim())) e.phone = '11 رقم يبدأ بـ 07';
             if (!f.stage) e.stage = 'مطلوب';
             if (f.whyJoin.trim().length < 10) e.whyJoin = 'مطلوب';
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = 'بريد غير صالح';
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) {
+                e.email = 'بريد غير صالح';
+            } else if (state.emailTaken) {
+                e.email = 'هذا البريد مستخدم مسبقاً';
+            }
             if (!f.password || f.password.length < 6) e.password = '6 أحرف على الأقل';
             if (f.enteredCode.trim() !== f.autoCode) e.enteredCode = 'الرمز غير مطابق';
             if (!f.photoDataUrl) e.photoDataUrl = 'ارفع الصورة الشخصية';
@@ -484,6 +908,21 @@
         async function submitApplication() {
             if (state.submitting) return;
             state.checkedErrors = true;
+
+            if (db && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(state.form.email.trim())) {
+                const { data: existing } = await db
+                    .from(TABLE_NAME)
+                    .select('id')
+                    .ilike('email', state.form.email.trim().toLowerCase())
+                    .limit(1);
+                if (existing && existing.length > 0) {
+                    state.emailTaken = true;
+                    render();
+                    toast('هذا البريد الإلكتروني مستخدم مسبقاً');
+                    return;
+                }
+            }
+
             const check = validateForm();
             if (!check.ok) {
                 render();
@@ -499,11 +938,12 @@
             const appNo = genId();
             const ageNum = Number(f.age);
             const dayNum = Number(f.birthDay);
+            const passHash = await hashSecret(f.password);
 
             const payload = {
                 application_number: appNo,
                 full_name: f.fullName.trim(),
-                email: f.email.trim(),
+                email: f.email.trim().toLowerCase(),
                 phone: f.phone.trim(),
                 governorate: f.governorate,
                 district: f.area.trim(),
@@ -511,6 +951,7 @@
                 consent: true,
                 status: 'pending',
                 role_title: null,
+                password_hash: passHash,
                 age: ageNum,
                 birth_day: dayNum,
                 birth_month: f.birthMonth,
@@ -526,26 +967,28 @@
 
             if (error) {
                 render();
-                toast('فشل الإرسال: ' + error.message);
+                toast(error.code === '23505' ? 'هذا البريد مستخدم مسبقاً' : 'فشل الإرسال: ' + error.message);
                 return;
             }
 
             state.submittedData = { ...payload, id_orientation: f.idOrientation };
-            state.lookupInput = payload.email;
+            state.loginId = appNo;
             state.cardFlipped = false;
             try {
-                localStorage.setItem(STORAGE_USER_KEY, payload.email);
-                localStorage.setItem('iris_id_orientation_' + payload.email.toLowerCase(), f.idOrientation);
+                localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify({ id: appNo, hash: passHash }));
+                localStorage.setItem('iris_id_orientation_' + appNo, f.idOrientation);
             } catch (err) {}
 
             render();
             toast('تم إرسال الطلب بنجاح');
         }
 
-        async function fetchProfile(rawQuery, silent = false) {
-            const q = String(rawQuery || state.lookupInput || '').trim();
-            if (!q) {
-                if (!silent) toast('أدخل البريد أو رقم العضوية');
+        async function loginToProfile() {
+            const idVal = String(state.loginId || '').trim();
+            const passVal = String(state.loginPass || '');
+            if (!idVal || !passVal) {
+                state.profileMsg = 'أدخل رقم العضوية وكلمة السر';
+                render();
                 return;
             }
             if (!db) return;
@@ -554,36 +997,53 @@
             state.profileMsg = '';
             render();
 
-            let req = db.from(TABLE_NAME).select('*').order('created_at', { ascending: false }).limit(1);
-            req = q.includes('@') ? req.ilike('email', q) : req.eq('application_number', q);
+            const { data, error } = await db
+                .from(TABLE_NAME)
+                .select('*')
+                .eq('application_number', idVal)
+                .limit(1);
 
-            const { data, error } = await req;
             state.loadingProfile = false;
 
-            if (error) {
+            if (error || !data || !data.length) {
                 state.profileRow = null;
-                state.profileMsg = error.message;
-                render();
-                return;
-            }
-
-            if (!data || !data.length) {
-                state.profileRow = null;
-                state.profileMsg = 'لم يُعثر على سجل مطابق';
+                state.profileMsg = 'رقم العضوية غير صحيح';
                 render();
                 return;
             }
 
             const row = data[0];
+            const enteredHash = await hashSecret(passVal);
+
+            if (!row.password_hash || row.password_hash !== enteredHash) {
+                state.profileRow = null;
+                state.profileMsg = 'كلمة السر غير صحيحة';
+                render();
+                return;
+            }
+
             let orient = state.form.idOrientation;
             try {
-                const savedOrient = localStorage.getItem('iris_id_orientation_' + String(row.email || '').toLowerCase());
+                const savedOrient = localStorage.getItem('iris_id_orientation_' + idVal);
                 if (savedOrient === 'portrait' || savedOrient === 'landscape') orient = savedOrient;
             } catch (e) {}
 
             state.profileRow = { ...row, _orientation: orient };
             state.cardFlipped = false;
-            try { localStorage.setItem(STORAGE_USER_KEY, q); } catch (e) {}
+            state.detailsOpen = false;
+            try {
+                localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify({ id: idVal, hash: enteredHash }));
+            } catch (e) {}
+
+            render();
+        }
+
+        function logoutProfile() {
+            state.profileRow = null;
+            state.loginPass = '';
+            state.detailsOpen = false;
+            state.cardFlipped = false;
+            try { localStorage.removeItem(STORAGE_SESSION_KEY); } catch (e) {}
             render();
         }
 
@@ -621,149 +1081,16 @@
             toast('تم تنزيل معلوماتك');
         }
 
-        function renderBackCard(isPortrait) {
-            return `
-            <div class="id-face back-face p-5 flex flex-col items-center justify-between text-center">
-                <div class="corner-purple-top-left"></div>
-                <div class="corner-purple-bottom-right"></div>
-                <div class="ziggurat-bg-layer" style="position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:10px;z-index:1;">
-                    ${zigguratBgSvg(isPortrait ? 'w-44 h-32 opacity-20' : 'w-48 h-36 opacity-20')}
-                </div>
-
-                <div class="relative z-10 text-amber-400 pt-1">
-                    ${sunEmblemSvg(isPortrait ? 'w-20 h-20' : 'w-16 h-16', 3.4)}
-                </div>
-
-                <div class="relative z-10 space-y-1">
-                    <div class="${isPortrait ? 'text-2xl' : 'text-2xl'} font-black text-[#1E0D38]">حركة إيرس الوطنية</div>
-                    <div class="text-xs font-bold tracking-wider text-[#4C3B69]">— Iris National Movement —</div>
-                </div>
-
-                <div class="relative z-10 w-full max-w-[340px] hex-bar rounded-2xl py-2 px-4 text-sm font-black">
-                    — معاً .. لبناء وطن أقوى —
-                </div>
-            </div>
-            `;
-        }
-
-        function renderIdCard(person, orientation = 'landscape') {
+        function renderIdCardBlock(frontId, backId, orientation = 'landscape') {
             const isPortrait = orientation === 'portrait';
-            const nameVal = esc(person.full_name || 'الاسم');
-            const roleVal = esc(person.role_title || 'الصفة');
-            const idVal = esc(person.application_number || 'IRIS-2026-0000-00');
-            const photoEl = person.photo_path
-                ? `<img src="${person.photo_path}" alt="${nameVal}" class="w-full h-full object-cover">`
-                : `<div class="w-full h-full bg-gradient-to-b from-slate-200 to-slate-300 flex items-center justify-center text-slate-600 text-xs font-black">صورة</div>`;
-
-            if (isPortrait) {
-                return `
-                <div class="id-stage">
-                    <div class="id-scaler">
-                        <div onclick="state.cardFlipped = !state.cardFlipped; updateCardScale();" class="id-flipper orient-portrait ${state.cardFlipped ? 'is-flipped' : ''}">
-                            <div class="id-face p-4 flex flex-col justify-between">
-                                <div class="corner-purple-top-left"></div>
-                                <div class="corner-purple-bottom-right"></div>
-                                <div class="lanyard-clip">
-                                    <div class="lanyard-strap"></div>
-                                    <div class="lanyard-clasp"></div>
-                                </div>
-
-                                <div class="relative z-10 flex items-start justify-between gap-2.5 pt-2">
-                                    <div class="w-32 h-36 rounded-2xl border-2 border-[#D9B057] bg-white overflow-hidden shadow-md shrink-0">
-                                        ${photoEl}
-                                    </div>
-                                    <div class="flex flex-col items-center text-center flex-1">
-                                        <div class="banner-flag px-3 py-2.5 rounded-b-2xl text-amber-300">
-                                            ${sunEmblemSvg('w-12 h-12', 3.4)}
-                                        </div>
-                                        <div class="text-base font-black text-[#1E0D38] mt-1.5 leading-tight">حركة إيرس الوطنية</div>
-                                        <div class="text-[10px] font-bold text-[#4C3B69]">Iris National Movement</div>
-                                    </div>
-                                </div>
-
-                                <div class="relative z-10 hex-bar rounded-2xl py-2 px-3 text-center">
-                                    <div class="text-lg font-black leading-tight">${nameVal}</div>
-                                    <div class="text-[10px] text-amber-300/90 font-semibold">Name in English</div>
-                                </div>
-
-                                <div class="relative z-10 hex-bar rounded-2xl py-2 px-3.5 flex items-center justify-between gap-2">
-                                    <div class="flex items-center gap-1.5">
-                                        ${peopleIconSvg()}
-                                        <span class="text-xs text-amber-300 font-bold">الصفة / Position</span>
-                                    </div>
-                                    <span class="text-sm font-black">${roleVal}</span>
-                                </div>
-
-                                <div class="relative z-10 rounded-2xl bg-[#FBF8F2]/95 border-2 border-[#D9B057] px-3 py-2 flex items-center justify-between gap-2">
-                                    <div class="id-barcode"></div>
-                                    <div class="border-r-2 border-[#D9B057] pr-2 text-end" dir="ltr">
-                                        <div class="text-[10px] font-bold text-[#4C3B69]">رقم العضوية • ID No.</div>
-                                        <div class="text-xs font-black font-mono text-[#1E0D38]">${idVal}</div>
-                                    </div>
-                                </div>
-                            </div>
-                            ${renderBackCard(true)}
-                        </div>
-                    </div>
-                </div>
-                `;
-            }
-
             return `
-            <div class="id-stage">
-                <div class="id-scaler">
-                    <div onclick="state.cardFlipped = !state.cardFlipped; updateCardScale();" class="id-flipper orient-landscape ${state.cardFlipped ? 'is-flipped' : ''}">
-                        <div class="id-face p-4 flex items-center gap-3.5">
-                            <div class="corner-purple-top-left"></div>
-                            <div class="corner-purple-bottom-right"></div>
-                            <div style="position:absolute;bottom:8px;right:12px;z-index:1;">
-                                ${zigguratBgSvg('w-40 h-28 opacity-15')}
-                            </div>
-
-                            <div class="relative z-10 w-36 h-44 rounded-2xl border-2 border-[#D9B057] bg-white overflow-hidden shadow-md shrink-0">
-                                ${photoEl}
-                            </div>
-
-                            <div class="relative z-10 flex-1 h-full flex flex-col justify-between py-0.5">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div class="pt-1">
-                                        <div class="text-lg font-black text-[#1E0D38] leading-tight">حركة إيرس الوطنية</div>
-                                        <div class="text-[11px] font-bold text-[#4C3B69]">— Iris National Movement —</div>
-                                    </div>
-                                    <div class="banner-flag px-2.5 py-2 rounded-b-2xl text-amber-300 -mt-4 shrink-0">
-                                        ${sunEmblemSvg('w-10 h-10', 3.4)}
-                                    </div>
-                                </div>
-
-                                <div class="hex-bar rounded-xl py-1.5 px-3">
-                                    <div class="text-base font-black leading-tight">${nameVal}</div>
-                                    <div class="text-[10px] text-amber-300/90">Name in English</div>
-                                </div>
-
-                                <div class="hex-bar rounded-xl py-1.5 px-3 flex items-center justify-between gap-2">
-                                    <div class="flex items-center gap-1.5">
-                                        ${peopleIconSvg()}
-                                        <span class="text-xs text-amber-300 font-bold">الصفة</span>
-                                    </div>
-                                    <span class="text-sm font-black">${roleVal}</span>
-                                </div>
-
-                                <div class="flex items-center justify-between gap-2">
-                                    <div class="rounded-xl bg-[#FBF8F2]/95 border-2 border-[#D9B057] px-2.5 py-1 flex items-center gap-2">
-                                        <div class="id-barcode" style="width:76px;height:24px;"></div>
-                                        <div class="text-end" dir="ltr">
-                                            <div class="text-[9px] font-bold text-[#4C3B69]">ID No.</div>
-                                            <div class="text-[11px] font-black font-mono text-[#1E0D38]">${idVal}</div>
-                                        </div>
-                                    </div>
-
-                                    <div class="hex-bar rounded-xl px-2.5 py-1.5 text-[11px] font-black text-amber-300">
-                                        معاً .. لبناء وطن أقوى
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        ${renderBackCard(false)}
+            <div class="id-flip-wrap">
+                <div onclick="state.cardFlipped = !state.cardFlipped; this.classList.toggle('flipped', state.cardFlipped);" class="id-flip-card ${isPortrait ? 'is-portrait' : 'is-landscape'} ${state.cardFlipped ? 'flipped' : ''}">
+                    <div class="id-flip-face front">
+                        <canvas id="${frontId}"></canvas>
+                    </div>
+                    <div class="id-flip-face back">
+                        <canvas id="${backId}"></canvas>
                     </div>
                 </div>
             </div>
@@ -772,91 +1099,106 @@
 
         function renderProfileView() {
             const row = state.profileRow;
-            const st = String(row?.status || '').toLowerCase();
-            const isApproved = st === 'approved' || st === 'accepted';
-            const isRejected = st === 'rejected';
 
-            return `
-            <div class="max-w-3xl mx-auto space-y-5">
-                <div class="surface rounded-3xl p-5 sm:p-6 space-y-3.5">
+            if (!row) {
+                return `
+                <div class="max-w-md mx-auto surface rounded-3xl p-5 sm:p-7 space-y-4">
                     <div class="flex items-center justify-between gap-2">
                         <h1 class="text-lg font-black">ملفي الشخصي</h1>
-                        <button type="button" onclick="switchMode('form')" class="px-3.5 py-1.5 rounded-xl surface-alt text-xs font-extrabold">
+                        <button type="button" onclick="switchMode('form')" class="px-3 py-1.5 rounded-xl surface-alt text-xs font-extrabold">
                             الاستمارة
                         </button>
                     </div>
 
-                    <div class="flex flex-col sm:flex-row gap-2.5">
-                        <input type="text" dir="ltr" value="${esc(state.lookupInput)}" oninput="state.lookupInput = this.value" placeholder="البريد الإلكتروني أو رقم العضوية" class="flex-1 px-4 py-3 rounded-2xl field text-sm text-start">
-                        <button type="button" ${state.loadingProfile ? 'disabled' : ''} onclick="fetchProfile(state.lookupInput)" class="btn-royal px-6 py-3 rounded-2xl text-sm font-extrabold">
-                            ${state.loadingProfile ? 'جاري الفحص...' : 'دخول'}
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1">رقم العضوية</label>
+                            <input type="text" dir="ltr" value="${esc(state.loginId)}" oninput="state.loginId = this.value" placeholder="IRIS-2026-XXXX-XX" class="w-full px-4 py-3 rounded-2xl field text-sm font-mono text-start">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1">كلمة السر</label>
+                            <input type="password" dir="ltr" value="${esc(state.loginPass)}" oninput="state.loginPass = this.value" class="w-full px-4 py-3 rounded-2xl field text-sm text-start">
+                        </div>
+                        <button type="button" ${state.loadingProfile ? 'disabled' : ''} onclick="loginToProfile()" class="btn-royal w-full py-3 rounded-2xl text-sm font-black">
+                            ${state.loadingProfile ? 'جاري الدخول...' : 'دخول'}
                         </button>
                     </div>
 
-                    ${state.profileMsg ? `<p class="text-xs text-rose-400 font-bold">${esc(state.profileMsg)}</p>` : ''}
+                    ${state.profileMsg ? `<p class="text-xs text-rose-400 font-bold text-center">${esc(state.profileMsg)}</p>` : ''}
                 </div>
+                `;
+            }
 
-                ${row ? `
-                <div class="surface rounded-3xl p-5 sm:p-7 space-y-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-color)] pb-3.5">
-                        <div>
-                            <div class="text-lg font-black">${esc(row.full_name)}</div>
-                            <div class="text-xs text-[var(--text-muted)]" dir="ltr">${esc(row.email)} • ${esc(row.application_number)}</div>
-                        </div>
+            const st = String(row.status || '').toLowerCase();
+            const isApproved = st === 'approved' || st === 'accepted';
+            const isRejected = st === 'rejected';
+
+            return `
+            <div class="max-w-3xl mx-auto surface rounded-3xl p-4 sm:p-7 space-y-5">
+                <div class="flex items-center justify-between gap-2 border-b border-[var(--border-color)] pb-3.5">
+                    <div>
+                        <div class="text-lg font-black">${esc(row.full_name)}</div>
+                        <div class="text-xs font-mono text-[var(--text-muted)]" dir="ltr">${esc(row.application_number)}</div>
+                    </div>
+                    <div class="flex items-center gap-2">
                         <span class="px-3 py-1 rounded-xl text-xs font-black ${isApproved ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : isRejected ? 'bg-rose-500/20 text-rose-300 border border-rose-400/40' : 'bg-amber-500/20 text-amber-200 border border-amber-400/40'}">
                             ${isApproved ? 'مقبول ✓' : isRejected ? 'مرفوض' : 'قيد المراجعة'}
                         </span>
+                        <button type="button" onclick="logoutProfile()" class="px-3 py-1 rounded-xl surface-alt text-xs font-bold text-rose-300">
+                            خروج
+                        </button>
                     </div>
+                </div>
 
-                    ${isApproved ? `
-                        <div class="space-y-3">
-                            <div class="flex flex-wrap items-center justify-center gap-2">
-                                <button type="button" onclick="state.profileRow._orientation = 'landscape'; render();" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${row._orientation !== 'portrait' ? 'btn-royal' : 'surface-alt'}">بالعرض</button>
-                                <button type="button" onclick="state.profileRow._orientation = 'portrait'; render();" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${row._orientation === 'portrait' ? 'btn-royal' : 'surface-alt'}">عامودي</button>
-                                <button type="button" onclick="state.cardFlipped = !state.cardFlipped; updateCardScale();" class="px-3.5 py-1.5 rounded-xl surface-alt text-xs font-extrabold text-amber-300">↻ قلب الهوية</button>
-                            </div>
-                            ${renderIdCard(row, row._orientation || 'landscape')}
-                        </div>
-                    ` : `
-                        <div class="p-4 rounded-2xl surface-alt text-xs sm:text-sm text-[var(--text-secondary)] text-center">
-                            ${isRejected ? 'لم يتم قبول الطلب.' : 'طلبك قيد المراجعة، وستظهر هويتك فور القبول.'}
-                        </div>
-                    `}
+                ${isApproved ? `
+                    ${renderIdCardBlock('prof-front-cv', 'prof-back-cv', row._orientation || 'landscape')}
+                ` : `
+                    <div class="p-4 rounded-2xl surface-alt text-xs sm:text-sm text-[var(--text-secondary)] text-center">
+                        ${isRejected ? 'لم يتم قبول الطلب.' : 'طلبك قيد المراجعة، وستظهر هويتك فور القبول.'}
+                    </div>
+                `}
 
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
-                        <div class="p-3 rounded-2xl surface-alt">
+                <div class="rounded-2xl surface-alt overflow-hidden">
+                    <button type="button" onclick="state.detailsOpen = !state.detailsOpen; render();" class="w-full px-4 py-3.5 flex items-center justify-between text-xs sm:text-sm font-black">
+                        <span>المعلومات</span>
+                        <span>${state.detailsOpen ? '▲' : '▼'}</span>
+                    </button>
+
+                    ${state.detailsOpen ? `
+                    <div class="px-4 pb-4 pt-1 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-xs border-t border-[var(--border-color)]">
+                        <div class="p-3 rounded-xl surface">
                             <span class="text-[var(--text-muted)] block">المحافظة</span>
                             <span class="font-extrabold">${esc(row.governorate || '-')}</span>
                         </div>
-                        <div class="p-3 rounded-2xl surface-alt">
+                        <div class="p-3 rounded-xl surface">
                             <span class="text-[var(--text-muted)] block">المنطقة</span>
                             <span class="font-extrabold">${esc(row.district || '-')}</span>
                         </div>
-                        <div class="p-3 rounded-2xl surface-alt">
+                        <div class="p-3 rounded-xl surface">
                             <span class="text-[var(--text-muted)] block">الهاتف</span>
                             <span class="font-extrabold" dir="ltr">${esc(row.phone || '-')}</span>
                         </div>
-                        <div class="p-3 rounded-2xl surface-alt">
+                        <div class="p-3 rounded-xl surface">
                             <span class="text-[var(--text-muted)] block">العمر</span>
                             <span class="font-extrabold">${esc(row.age || '-')}</span>
                         </div>
-                        <div class="p-3 rounded-2xl surface-alt">
+                        <div class="p-3 rounded-xl surface">
                             <span class="text-[var(--text-muted)] block">المرحلة</span>
                             <span class="font-extrabold">${esc(row.stage || '-')}</span>
                         </div>
-                        <div class="p-3 rounded-2xl surface-alt">
+                        <div class="p-3 rounded-xl surface">
                             <span class="text-[var(--text-muted)] block">الصفة</span>
                             <span class="font-extrabold">${esc(row.role_title || 'عضو')}</span>
                         </div>
                     </div>
-
-                    <div class="pt-1">
-                        <button type="button" onclick='downloadMemberInfo(${JSON.stringify(row).replace(/'/g, "&#39;")})' class="btn-royal px-6 py-3 rounded-2xl text-xs sm:text-sm font-black">
-                            ↓ تنزيل معلوماتي
-                        </button>
-                    </div>
+                    ` : ''}
                 </div>
-                ` : ''}
+
+                <div>
+                    <button type="button" onclick='downloadMemberInfo(${JSON.stringify(row).replace(/'/g, "&#39;")})' class="btn-royal px-6 py-3 rounded-2xl text-xs sm:text-sm font-black">
+                        ↓ تنزيل معلوماتي
+                    </button>
+                </div>
             </div>
             `;
         }
@@ -864,26 +1206,20 @@
         function renderSubmittedView() {
             const d = state.submittedData;
             return `
-            <div class="max-w-3xl mx-auto surface rounded-3xl p-6 sm:p-8 space-y-5 text-center">
+            <div class="max-w-3xl mx-auto surface rounded-3xl p-5 sm:p-8 space-y-5 text-center">
                 <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-black">
                     تم إرسال الطلب ✓
                 </span>
-                <h1 class="text-2xl font-black">${esc(d.full_name)}</h1>
+                <h1 class="text-xl sm:text-2xl font-black">${esc(d.full_name)}</h1>
 
                 <div class="p-3.5 rounded-2xl surface-alt space-y-0.5">
                     <span class="text-xs text-[var(--text-muted)] block">رقم العضوية</span>
-                    <div dir="ltr" class="text-2xl font-black font-mono text-purple-300 select-all">
+                    <div dir="ltr" class="text-xl sm:text-2xl font-black font-mono text-purple-300 select-all">
                         ${esc(d.application_number)}
                     </div>
                 </div>
 
-                <div class="flex justify-center gap-2">
-                    <button type="button" onclick="state.cardFlipped = !state.cardFlipped; updateCardScale();" class="px-3.5 py-1.5 rounded-xl surface-alt text-xs font-extrabold text-amber-300">
-                        ↻ قلب الهوية
-                    </button>
-                </div>
-
-                ${renderIdCard(d, d.id_orientation || 'landscape')}
+                ${renderIdCardBlock('sub-front-cv', 'sub-back-cv', d.id_orientation || 'landscape')}
 
                 <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
                     <button type="button" onclick="switchMode('profile')" class="btn-royal px-7 py-3 rounded-2xl text-sm font-black">
@@ -911,20 +1247,20 @@
             }
 
             return `
-            <div class="max-w-3xl mx-auto space-y-5">
-                <div class="grid grid-cols-3 gap-2.5">
-                    <button type="button" onclick="state.step = 1; render();" class="py-3 px-3 rounded-2xl text-xs sm:text-sm font-black ${state.step === 1 ? 'btn-royal' : 'surface'}">
+            <div class="max-w-3xl mx-auto space-y-4">
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="state.step = 1; render();" class="py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-black ${state.step === 1 ? 'btn-royal' : 'surface'}">
                         1. البيانات
                     </button>
-                    <button type="button" onclick="state.step = 2; render();" class="py-3 px-3 rounded-2xl text-xs sm:text-sm font-black ${state.step === 2 ? 'btn-royal' : 'surface'}">
+                    <button type="button" onclick="state.step = 2; render();" class="py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-black ${state.step === 2 ? 'btn-royal' : 'surface'}">
                         2. الحساب
                     </button>
-                    <button type="button" onclick="state.step = 3; render();" class="py-3 px-3 rounded-2xl text-xs sm:text-sm font-black ${state.step === 3 ? 'btn-royal' : 'surface'}">
+                    <button type="button" onclick="state.step = 3; render();" class="py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-black ${state.step === 3 ? 'btn-royal' : 'surface'}">
                         3. الصورة والهوية
                     </button>
                 </div>
 
-                <div class="surface rounded-3xl p-5 sm:p-7 space-y-5">
+                <div class="surface rounded-3xl p-4 sm:p-7 space-y-5">
                     ${state.step === 1 ? `
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="sm:col-span-2">
@@ -1007,7 +1343,9 @@
                     <div class="space-y-4">
                         <div>
                             <label class="block text-xs font-extrabold mb-1.5">البريد الإلكتروني</label>
-                            <input type="email" dir="ltr" value="${esc(f.email)}" oninput="state.form.email = this.value" class="w-full px-4 py-3 rounded-2xl field text-sm text-start ${e.email ? 'err' : ''}">
+                            <input type="email" dir="ltr" value="${esc(f.email)}" oninput="onEmailInput(this.value)" class="w-full px-4 py-3 rounded-2xl field text-sm text-start ${(e.email || state.emailTaken) ? 'err' : ''}">
+                            ${state.checkingEmail ? `<span class="text-[11px] text-[var(--text-muted)] block mt-1">جاري التحقق...</span>` : ''}
+                            ${state.emailTaken ? `<span class="text-xs text-rose-400 font-bold block mt-1">هذا البريد الإلكتروني مستخدم مسبقاً</span>` : ''}
                         </div>
 
                         <div>
@@ -1045,20 +1383,14 @@
                             </button>
 
                             <div class="flex items-center gap-1.5">
-                                <button type="button" onclick="state.form.idOrientation = 'landscape'; state.cardFlipped = false; render();" class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${f.idOrientation === 'landscape' ? 'btn-royal' : 'surface'}">بالعرض</button>
-                                <button type="button" onclick="state.form.idOrientation = 'portrait'; state.cardFlipped = false; render();" class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${f.idOrientation === 'portrait' ? 'btn-royal' : 'surface'}">عامودي</button>
-                                <button type="button" onclick="state.cardFlipped = !state.cardFlipped; updateCardScale();" class="px-3 py-1.5 rounded-xl surface text-xs font-extrabold text-amber-300">↻ الضهر</button>
+                                <button type="button" onclick="state.form.idOrientation = 'landscape'; state.cardFlipped = false; render();" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${f.idOrientation === 'landscape' ? 'btn-royal' : 'surface'}">بالعرض</button>
+                                <button type="button" onclick="state.form.idOrientation = 'portrait'; state.cardFlipped = false; render();" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${f.idOrientation === 'portrait' ? 'btn-royal' : 'surface'}">عامودي</button>
                             </div>
                         </div>
 
                         ${e.photoDataUrl ? `<p class="text-xs text-rose-400 font-bold text-center">${esc(e.photoDataUrl)}</p>` : ''}
 
-                        ${renderIdCard({
-                            full_name: f.fullName.trim() || 'الاسم',
-                            role_title: 'الصفة',
-                            application_number: 'IRIS-2026-XXXX-XX',
-                            photo_path: f.photoDataUrl
-                        }, f.idOrientation)}
+                        ${renderIdCardBlock('prev-front-cv', 'prev-back-cv', f.idOrientation)}
                     </div>
 
                     <div class="flex items-center justify-between pt-3">
@@ -1073,21 +1405,36 @@
             `;
         }
 
+        function afterRenderPaintCanvases() {
+            if (state.mode === 'profile' && state.profileRow) {
+                const st = String(state.profileRow.status || '').toLowerCase();
+                if (st === 'approved' || st === 'accepted') {
+                    mountCanvasCard('prof-front-cv', 'prof-back-cv', state.profileRow, state.profileRow._orientation || 'landscape');
+                }
+            } else if (state.submittedData) {
+                mountCanvasCard('sub-front-cv', 'sub-back-cv', state.submittedData, state.submittedData.id_orientation || 'landscape');
+            } else if (state.step === 3) {
+                mountCanvasCard('prev-front-cv', 'prev-back-cv', {
+                    full_name: state.form.fullName.trim() || 'الاسم',
+                    role_title: 'الصفة',
+                    application_number: 'IRIS-2026-XXXX-XX',
+                    photo_path: state.form.photoDataUrl
+                }, state.form.idOrientation);
+            }
+        }
+
         function render() {
             const root = document.getElementById('app-root');
             if (!root) return;
             root.innerHTML = state.mode === 'profile' ? renderProfileView() : renderFormView();
-            requestAnimationFrame(updateCardScale);
+            requestAnimationFrame(afterRenderPaintCanvases);
         }
 
         (function init() {
             const sun = document.getElementById('sun-header');
-            if (sun) sun.innerHTML = sunEmblemSvg('w-8 h-8', 3.2);
+            if (sun) sun.innerHTML = sunSvg('w-8 h-8', 3.2);
             applyTheme();
             render();
-            if (state.mode === 'profile' && state.lookupInput.trim()) {
-                fetchProfile(state.lookupInput.trim(), true);
-            }
         })();
     </script>
 </body>
