@@ -3,16 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>طلبات الانضمام والملف الشخصي | حركة إيرس الوطنية (IRIS National Movement)</title>
-    <meta name="description" content="استمارة طلب الانضمام وتتبع حالة الطلب وعرض الملف الشخصي للأعضاء المقبولين في حركة إيرس الوطنية.">
+    <title>حركة إيرس الوطنية | الانضمام والهوية</title>
     <meta name="theme-color" content="#7C3AED">
 
-    <!-- Google Fonts: Cairo, Tajawal & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         if (window.tailwind) {
@@ -21,7 +18,7 @@
                 theme: {
                     extend: {
                         fontFamily: {
-                            sans: ['Cairo', 'Tajawal', 'Inter', 'sans-serif']
+                            sans: ['Cairo', 'Inter', 'sans-serif']
                         }
                     }
                 }
@@ -29,409 +26,249 @@
         }
     </script>
 
-    <!-- Supabase JS v2 -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
-        /* ==================== Royal Iris Theme Tokens ==================== */
         :root,
         [data-theme="light"] {
             --bg-main: #FAF8FF;
             --bg-surface: #FFFFFF;
-            --bg-surface-alt: #F4EFFF;
-            --bg-header: rgba(255, 255, 255, 0.96);
-            --text-primary: #1E1B2E;
-            --text-secondary: #4C4466;
-            --text-muted: #756B94;
-            --border-color: #E2D5FF;
-            --iris-primary: #6D28D9;
-            --iris-vivid: #7C3AED;
-            --iris-light-tint: #9D6BFF;
-            --shadow-card: 0 10px 26px -10px rgba(109, 40, 217, 0.12);
-            --hero-bg: radial-gradient(circle at 50% 18%, rgba(157, 107, 255, 0.16) 0%, rgba(124, 58, 237, 0.06) 52%, #FAF8FF 82%);
+            --bg-surface-alt: #F3EEFF;
+            --text-primary: #1A1429;
+            --text-secondary: #4B406A;
+            --text-muted: #726596;
+            --border-color: #DFD1FF;
         }
 
         [data-theme="dark"] {
-            --bg-main: #0A0617;
-            --bg-surface: #150E2C;
-            --bg-surface-alt: #221647;
-            --bg-header: rgba(10, 6, 23, 0.96);
+            --bg-main: #090514;
+            --bg-surface: #140C29;
+            --bg-surface-alt: #201342;
             --text-primary: #F8FAFC;
-            --text-secondary: #DCD0F5;
-            --text-muted: #A999D1;
-            --border-color: #432A85;
-            --iris-primary: #7C3AED;
-            --iris-vivid: #8B5CF6;
-            --iris-light-tint: #A67BFF;
-            --shadow-card: 0 12px 32px -10px rgba(124, 58, 237, 0.28);
-            --hero-bg: radial-gradient(circle at 50% 18%, rgba(166, 123, 255, 0.24) 0%, rgba(124, 58, 237, 0.14) 52%, #0A0617 82%);
+            --text-secondary: #D8CBF5;
+            --text-muted: #A492CE;
+            --border-color: #3E267C;
         }
 
         body {
-            font-family: 'Cairo', 'Tajawal', 'Inter', sans-serif;
+            font-family: 'Cairo', 'Inter', sans-serif;
             background-color: var(--bg-main);
             color: var(--text-primary);
-            transition: background-color 0.18s ease, color 0.18s ease;
             overflow-x: hidden;
         }
 
-        .theme-header {
-            background-color: var(--bg-header);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .theme-surface {
+        .surface {
             background-color: var(--bg-surface);
             border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-card);
         }
 
-        .theme-surface-alt {
+        .surface-alt {
             background-color: var(--bg-surface-alt);
             border: 1px solid var(--border-color);
         }
 
-        .theme-input {
+        .field {
             background-color: var(--bg-main);
             border: 1px solid var(--border-color);
             color: var(--text-primary);
-            transition: border-color 0.14s ease, box-shadow 0.14s ease;
         }
 
-        .theme-input:focus {
+        .field:focus {
             outline: none;
-            border-color: var(--iris-light-tint);
-            box-shadow: 0 0 0 3px rgba(166, 123, 255, 0.2);
+            border-color: #9D6BFF;
+            box-shadow: 0 0 0 3px rgba(157, 107, 255, 0.2);
         }
 
-        .theme-input.input-error {
+        .field.err {
             border-color: #EF4444;
-            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
         }
 
-        .text-sec { color: var(--text-secondary); }
-        .text-mut { color: var(--text-muted); }
-        .border-thm { border-color: var(--border-color); }
-        .hero-backdrop { background: var(--hero-bg); }
-
-        .btn-iris-royal {
-            background: linear-gradient(135deg, #6D28D9 0%, #8B5CF6 55%, #A67BFF 100%);
+        .btn-royal {
+            background: linear-gradient(135deg, #6D28D9 0%, #8B5CF6 60%, #A67BFF 100%);
             color: #FFFFFF;
-            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.28);
             transition: transform 0.12s ease, filter 0.12s ease;
         }
 
-        .btn-iris-royal:hover:not(:disabled) {
+        .btn-royal:hover:not(:disabled) {
             filter: brightness(1.07);
             transform: translateY(-1px);
         }
 
-        .btn-iris-royal:disabled {
-            opacity: 0.65;
+        .btn-royal:disabled {
+            opacity: 0.6;
             cursor: not-allowed;
         }
 
-        .btn-iris-royal:active:not(:disabled) {
-            transform: translateY(0);
+        /* ==================== Iris Royal Gold & Purple ID Card ==================== */
+        .iris-id-card {
+            position: relative;
+            background:
+                radial-gradient(circle at 82% 76%, rgba(92, 74, 114, 0.16), transparent 46%),
+                linear-gradient(135deg, #F8F4EC 0%, #EFE9DD 55%, #E7DFD1 100%);
+            color: #1E1035;
+            border: 3px solid #D8B15A;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 0 0 1.5px rgba(255, 236, 179, 0.65);
+            overflow: hidden;
         }
 
-        @keyframes fadeUpFast {
-            from { opacity: 0.7; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
+        .iris-id-card::before {
+            content: "";
+            position: absolute;
+            top: -18px;
+            left: -18px;
+            width: 110px;
+            height: 110px;
+            background: linear-gradient(135deg, #3B1278 0%, #1B073B 70%);
+            transform: rotate(45deg);
+            border-right: 3px solid #E2BC65;
+            z-index: 1;
         }
 
-        .animate-view {
-            animation: fadeUpFast 0.16s ease-out both;
+        .iris-id-card::after {
+            content: "";
+            position: absolute;
+            bottom: -24px;
+            right: -24px;
+            width: 130px;
+            height: 130px;
+            background: linear-gradient(135deg, #2A0B5A 0%, #14052E 80%);
+            transform: rotate(45deg);
+            border-top: 3px solid #E2BC65;
+            z-index: 1;
         }
 
-        .captcha-pattern {
-            background-image:
-                radial-gradient(circle at 18% 25%, rgba(166, 123, 255, 0.25) 0%, transparent 45%),
-                radial-gradient(circle at 82% 75%, rgba(109, 40, 217, 0.3) 0%, transparent 50%),
-                repeating-linear-gradient(-25deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 2px, transparent 2px, transparent 8px);
+        .ziggurat-watermark {
+            position: absolute;
+            bottom: 10px;
+            right: 14px;
+            width: 150px;
+            height: 115px;
+            opacity: 0.14;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .card-ribbon {
+            background: linear-gradient(180deg, #4B1696 0%, #24084F 100%);
+            border: 2px solid #DFB75E;
+            box-shadow: 0 8px 18px rgba(27, 7, 59, 0.35);
+        }
+
+        .card-pill {
+            background: linear-gradient(90deg, #270A54 0%, #46148C 55%, #270A54 100%);
+            border: 2px solid #DFB75E;
+            color: #FFFFFF;
+        }
+
+        .barcode-bars {
+            height: 34px;
+            background-image: repeating-linear-gradient(
+                90deg,
+                #1E1035 0px, #1E1035 2.5px,
+                transparent 2.5px, transparent 5px,
+                #1E1035 5px, #1E1035 6.5px,
+                transparent 6.5px, transparent 10px,
+                #1E1035 10px, #1E1035 13px,
+                transparent 13px, transparent 15.5px
+            );
         }
     </style>
 </head>
-<body class="antialiased selection:bg-purple-600 selection:text-white min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col antialiased selection:bg-purple-600 selection:text-white">
 
-    <!-- ==================== Top Navigation Header ==================== -->
-    <header class="sticky top-0 z-40 theme-header backdrop-blur-md">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <a href="./index.html" class="h-11 px-3.5 sm:px-4 rounded-2xl theme-surface hover:border-purple-400 flex items-center gap-2 text-xs sm:text-sm font-extrabold text-purple-700 dark:text-purple-200 transition-all">
-                    <span id="back-arrow">→</span>
-                    <span id="back-home-label">العودة للرئيسية</span>
+    <!-- ==================== Header ==================== -->
+    <header class="sticky top-0 z-40 surface backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <a href="./index.html" class="h-10 px-3.5 rounded-xl surface-alt text-xs sm:text-sm font-extrabold flex items-center gap-1.5 hover:border-purple-400">
+                    <span>→</span>
+                    <span>الرئيسية</span>
                 </a>
-
-                <div class="flex items-center gap-2.5">
-                    <span id="header-sun-host" class="w-9 h-9 flex items-center justify-center text-purple-700 dark:text-white shrink-0"></span>
-                    <div class="hidden sm:flex flex-col">
-                        <span id="header-brand-title" class="text-sm sm:text-base font-black leading-none">حركة إيرس الوطنية</span>
-                        <span id="header-sub-title" class="text-[11px] font-semibold text-purple-600 dark:text-purple-300 mt-1">بوابة طلبات الانضمام</span>
-                    </div>
-                </div>
+                <span id="sun-header" class="w-8 h-8 text-purple-400 shrink-0"></span>
+                <span class="font-black text-sm sm:text-base">حركة إيرس الوطنية</span>
             </div>
 
             <div class="flex items-center gap-2">
-                <button type="button" onclick="toggleLanguage()" aria-label="تبديل اللغة" class="h-11 px-3.5 rounded-2xl theme-surface hover:border-purple-400 flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-purple-700 dark:text-purple-200 transition-all">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
-                    </svg>
-                    <span id="lang-btn-label">EN</span>
+                <button type="button" onclick="switchMode('profile')" class="h-10 px-3.5 rounded-xl surface-alt text-xs sm:text-sm font-extrabold text-purple-300 hover:border-purple-400">
+                    ملفي الشخصي
                 </button>
-
-                <button type="button" onclick="toggleTheme()" aria-label="تبديل المظهر" class="w-11 h-11 rounded-2xl theme-surface hover:border-purple-400 flex items-center justify-center text-purple-700 dark:text-amber-300 transition-all">
-                    <svg id="theme-icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-                    </svg>
-                    <svg id="theme-icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-                    </svg>
+                <button type="button" onclick="toggleTheme()" aria-label="المظهر" class="w-10 h-10 rounded-xl surface-alt flex items-center justify-center text-amber-300">
+                    <span id="theme-sym">☀</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- ==================== Main Application Container ==================== -->
-    <main id="join-app-root" class="flex-1 hero-backdrop py-8 sm:py-12 px-4 sm:px-6 lg:px-8"></main>
+    <!-- ==================== Main ==================== -->
+    <main id="app-root" class="flex-1 py-7 px-4 sm:px-6"></main>
 
-    <!-- ==================== Footer ==================== -->
-    <footer class="theme-surface border-t border-thm py-7 mt-12">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mut text-center">
-            <span class="font-bold text-purple-700 dark:text-purple-300">حركة إيرس الوطنية — بوابة طلبات الانضمام المستقلة</span>
-            <span>لِتَبْقَى الحُرِّيَّةُ إِرْثاً لَا حُلْماً لِلْأَجْيَالِ</span>
-        </div>
-    </footer>
-
-    <!-- ==================== Toast Notification ==================== -->
-    <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-purple-950 border border-purple-400/40 text-white text-xs sm:text-sm font-bold shadow-2xl">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-        <span id="toast-text"></span>
+    <!-- ==================== Toast ==================== -->
+    <div id="toast" class="fixed bottom-5 left-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-2xl bg-purple-950 border border-purple-400/50 text-white text-xs sm:text-sm font-bold shadow-2xl">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="toast-msg"></span>
     </div>
 
     <script>
-        /**
-         * =====================================================================
-         * 0. Supabase Connection Configuration
-         * =====================================================================
-         */
         const SUPABASE_URL = 'https://rbvfzljzqvtrxdrarhjm.supabase.co';
         const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_bVX9l4vY71yV0Rk0tKkkEw_im5K7ViH';
-        const JOIN_TABLE_NAME = 'membership_applications';
+        const TABLE_NAME = 'membership_applications';
+        const STORAGE_USER_KEY = 'iris_member_lookup_v1';
 
-        const irisSupabase = window.supabase
+        const db = window.supabase
             ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
             : null;
 
-        /**
-         * =====================================================================
-         * 1. Constants & Bilingual Dictionary (Arabic / English)
-         * =====================================================================
-         */
-        const STORAGE_APPLICATIONS_KEY = 'iris_join_applications_v1';
-        const STORAGE_TRACKED_KEY = 'iris_tracked_application_v1';
-
-        const IRAQ_GOVERNORATES = [
+        const GOVERNORATES = [
             'بغداد', 'البصرة', 'نينوى', 'أربيل', 'النجف الأشرف', 'كربلاء المقدسة',
             'السليمانية', 'الأنبار', 'بابل', 'ديالى', 'ذي قار', 'صلاح الدين',
             'واسط', 'المثنى', 'القادسية', 'ميسان', 'كركوك', 'دهوك'
         ];
 
-        const MONTHS_LIST = [
-            { value: '1', ar: '1 - كانون الثاني (يناير)', en: '1 - January' },
-            { value: '2', ar: '2 - شباط (فبراير)', en: '2 - February' },
-            { value: '3', ar: '3 - آذار (مارس)', en: '3 - March' },
-            { value: '4', ar: '4 - نيسان (أبريل)', en: '4 - April' },
-            { value: '5', ar: '5 - أيار (مايو)', en: '5 - May' },
-            { value: '6', ar: '6 - حزيران (يونيو)', en: '6 - June' },
-            { value: '7', ar: '7 - تموز (يوليو)', en: '7 - July' },
-            { value: '8', ar: '8 - آب (أغسطس)', en: '8 - August' },
-            { value: '9', ar: '9 - أيلول (سبتمبر)', en: '9 - September' },
-            { value: '10', ar: '10 - تشرين الأول (أكتوبر)', en: '10 - October' },
-            { value: '11', ar: '11 - تشرين الثاني (نوفمبر)', en: '11 - November' },
-            { value: '12', ar: '12 - كانون الأول (ديسمبر)', en: '12 - December' }
+        const STAGES = [
+            'المرحلة الإعدادية',
+            'طالب جامعي - أولى',
+            'طالب جامعي - ثانية',
+            'طالب جامعي - ثالثة',
+            'طالب جامعي - رابعة أو أعلى',
+            'خريج معهد أو بكالوريوس',
+            'دراسات عليا',
+            'أخرى'
         ];
 
-        const EDUCATION_STAGES = [
-            { value: 'المرحلة الإعدادية (الرابع / الخامس / السادس الإعدادي)', ar: 'المرحلة الإعدادية (الرابع / الخامس / السادس الإعدادي)', en: 'Preparatory / High School (Grades 10–12)' },
-            { value: 'طالب جامعي - المرحلة الأولى', ar: 'طالب جامعي - المرحلة الأولى', en: 'University Student - 1st Year' },
-            { value: 'طالب جامعي - المرحلة الثانية', ar: 'طالب جامعي - المرحلة الثانية', en: 'University Student - 2nd Year' },
-            { value: 'طالب جامعي - المرحلة الثالثة', ar: 'طالب جامعي - المرحلة الثالثة', en: 'University Student - 3rd Year' },
-            { value: 'طالب جامعي - المرحلة الرابعة أو أعلى', ar: 'طالب جامعي - المرحلة الرابعة أو أعلى', en: 'University Student - 4th Year or Higher' },
-            { value: 'خريج معهد أو بكالوريوس', ar: 'خريج معهد أو بكالوريوس', en: 'Institute / Bachelor Graduate' },
-            { value: 'دراسات عليا (ماجستير / دكتوراه)', ar: 'دراسات عليا (ماجستير / دكتوراه)', en: 'Postgraduate (Master / PhD)' },
-            { value: 'أخرى (تُكتب في التفاصيل)', ar: 'أخرى (تُكتب في التفاصيل)', en: 'Other (Specify below)' }
-        ];
-
-        const I18N = {
-            ar: {
-                brandName: 'حركة إيرس الوطنية',
-                portalTitle: 'بوابة طلبات الانضمام',
-                backHome: 'العودة للرئيسية',
-                langBtn: 'EN',
-                heroBadge: 'IRIS • MEMBERSHIP APPLICATION & PROFILE',
-                heroHeading: 'استمارة طلب الانضمام والملف الشخصي',
-                heroSub: 'أكمل الخطوات الثلاث لتقديم طلب انضمام جديد، أو استخدم قسم «تتبع الطلب / الملف الشخصي» بالبريد الإلكتروني أو الرقم التعريفي لمعرفة حالة قبولك.',
-                tabApply: 'تقديم طلب جديد',
-                tabTrack: 'تتبع الطلب / الملف الشخصي',
-                step1Short: 'الخطوة الأولى',
-                step1Title: 'استمارة التقديم والبيانات الشخصية',
-                step2Short: 'الخطوة الثانية',
-                step2Title: 'الحساب ورمز التحقق التلقائي',
-                step3Short: 'الخطوة الثالثة',
-                step3Title: 'الصورة الشخصية بخلفية بيضاء',
-                statusComplete: 'مكتملة ✓',
-                statusIncomplete: 'غير مكتملة',
-                statusPending: 'بانتظار الإكمال',
-                fullNameLabel: 'الاسم الكامل (الثلاثي أو الرباعي)',
-                fullNamePlaceholder: 'اكتب اسمك الكامل هنا...',
-                ageLabel: 'العمر (بالسنوات)',
-                agePlaceholder: 'مثال: 22',
-                birthMonthLabel: 'شهر الميلاد',
-                birthMonthPlaceholder: 'اختر الشهر...',
-                birthDayLabel: 'يوم الميلاد',
-                birthDayPlaceholder: 'اختر اليوم...',
-                govLabel: 'المحافظة',
-                govPlaceholder: 'اختر المحافظة...',
-                areaLabel: 'المنطقة / القضاء / الحي',
-                areaPlaceholder: 'اكتب اسم المنطقة...',
-                landmarkLabel: 'أقرب نقطة دالة',
-                landmarkPlaceholder: 'مثال: قرب جامع / مدرسة / تقاطع...',
-                phoneLabel: 'رقم الهاتف العراقي (11 رقماً)',
-                phonePlaceholder: '07XXXXXXXXX',
-                stageLabel: 'المرحلة الدراسية أو الإعدادية',
-                stagePlaceholder: 'اختر المرحلة الدراسية أو الإعدادية...',
-                schoolDetailLabel: 'اسم الإعدادية / الكلية أو التخصص (اختياري)',
-                schoolDetailPlaceholder: 'مثال: إعدادية بغداد / كلية القانون...',
-                whyJoinLabel: 'لماذا تريد الانضمام إلى حركة إيرس الوطنية؟',
-                whyJoinPlaceholder: 'اكتب دوافعك وأهدافك من الانضمام إلى الحركة (15 حرفاً على الأقل)...',
-                emailLabel: 'البريد الإلكتروني',
-                emailPlaceholder: 'name@example.com',
-                passwordLabel: 'كلمة السر',
-                passwordPlaceholder: 'أدخل كلمة سر لا تقل عن 6 أحرف أو أرقام...',
-                captchaBoxTitle: 'رمز التحقق التلقائي',
-                captchaNewBtn: 'توليد رمز جديد',
-                captchaFillBtn: 'إدخال تلقائي',
-                captchaInputLabel: 'أدخل رمز التحقق التلقائي الظاهر أعلاه',
-                captchaInputPlaceholder: 'أدخل الأرقام الستة...',
-                photoRuleTitle: 'شروط الصورة الشخصية المطلوبة',
-                photoRuleDesc: 'يرجى رفع صورة شخصية رسمية حديثة بخلفية بيضاء واضحة ووجه ظاهر بدون فلاتر أو كتابات.',
-                photoUploadBtn: 'اختر صورة شخصية من جهازك',
-                photoDropHint: 'أو اسحب الصورة وأفلتها داخل هذا الإطار (PNG, JPG, WEBP)',
-                photoReplaceBtn: 'تغيير الصورة',
-                photoRemoveBtn: 'حذف الصورة',
-                photoSampleBtn: 'توليد صورة تجريبية بخلفية بيضاء',
-                photoBgOk: 'تم التحقق: الخلفية البيضاء واضحة ومطابقة للمواصفات ✓',
-                photoBgWarn: 'تنبيه: قد لا تكون خلفية الصورة بيضاء بالكامل — يُفضّل رفع صورة بخلفية بيضاء أو تأكيدها أدناه.',
-                photoConfirmWhiteLabel: 'أؤكد أن الصورة المرفوعة هي صورتي الشخصية بخلفية بيضاء واضحة',
-                prevStepBtn: 'الخطوة السابقة',
-                nextStepBtn: 'الخطوة التالية',
-                submitAppBtn: 'إرسال الطلب',
-                submittingBtn: 'جاري الإرسال إلى قاعدة البيانات...',
-                trackerTitle: 'حالة التحقق من خطوات الطلب الثلاث',
-                trackerAllValidBanner: 'تم إرسال طلب الانضمام وحفظه بنجاح! جميع الخطوات الثلاث مكتملة وموثّقة.',
-                trackerHasErrorsBanner: 'تعذّر إتمام الإرسال: توجد خطوة أو أكثر غير مكتملة. راجع الحالة أدناه وأكمل الحقول الناقصة.',
-                goFixStepBtn: 'الانتقال لإكمال هذه الخطوة',
-                randomIdLabel: 'الرقم التعريفي العشوائي للطلب (Application ID)',
-                copyIdBtn: 'نسخ الآيدي',
-                copiedToast: 'تم نسخ الرقم التعريفي (ID) بنجاح!',
-                newAppBtn: 'تقديم طلب جديد',
-                trackHeading: 'تتبع حالة الطلب والملف الشخصي',
-                trackSub: 'أدخل البريد الإلكتروني أو الرقم التعريفي (مثل IRIS-2026-...) للتحقق من حالة طلبك في قاعدة البيانات وفتح ملفك الشخصي عند القبول.',
-                trackInputPlaceholder: 'أدخل البريد الإلكتروني أو رقم الطلب (مثال: name@example.com أو IRIS-2026-...)',
-                trackBtn: 'فحص حالة الطلب',
-                trackingBtn: 'جاري الفحص...',
-                trackRefreshBtn: 'تحديث الحالة الآن',
-                trackClearBtn: 'مسح / خروج'
-            },
-            en: {
-                brandName: 'Iris National Movement',
-                portalTitle: 'Membership Applications',
-                backHome: 'Back to Home',
-                langBtn: 'عربي',
-                heroBadge: 'IRIS • MEMBERSHIP APPLICATION & PROFILE',
-                heroHeading: 'Membership Application & Member Profile',
-                heroSub: 'Complete the 3 steps to submit a new application, or use "Track Application / Profile" by email or Application ID to check approval and view your profile.',
-                tabApply: 'New Application',
-                tabTrack: 'Track Application / Profile',
-                step1Short: 'Step 1',
-                step1Title: 'Application Form & Personal Info',
-                step2Short: 'Step 2',
-                step2Title: 'Account & Automatic Verification',
-                step3Short: 'Step 3',
-                step3Title: 'White-Background Personal Photo',
-                statusComplete: 'Completed ✓',
-                statusIncomplete: 'Incomplete',
-                statusPending: 'Pending',
-                fullNameLabel: 'Full Name',
-                fullNamePlaceholder: 'Enter your full name...',
-                ageLabel: 'Age (Years)',
-                agePlaceholder: 'e.g. 22',
-                birthMonthLabel: 'Birth Month',
-                birthMonthPlaceholder: 'Select month...',
-                birthDayLabel: 'Birth Day',
-                birthDayPlaceholder: 'Select day...',
-                govLabel: 'Governorate',
-                govPlaceholder: 'Select governorate...',
-                areaLabel: 'Area / District',
-                areaPlaceholder: 'Enter district or neighborhood...',
-                landmarkLabel: 'Nearest Landmark',
-                landmarkPlaceholder: 'e.g. Near mosque / school / square...',
-                phoneLabel: 'Phone Number (11 digits)',
-                phonePlaceholder: '07XXXXXXXXX',
-                stageLabel: 'Academic / High School Stage',
-                stagePlaceholder: 'Select academic or high school stage...',
-                schoolDetailLabel: 'School / College Name (Optional)',
-                schoolDetailPlaceholder: 'e.g. Baghdad High School / Law College...',
-                whyJoinLabel: 'Why do you want to join Iris National Movement?',
-                whyJoinPlaceholder: 'Write your motivation for joining (at least 15 characters)...',
-                emailLabel: 'Email Address',
-                emailPlaceholder: 'name@example.com',
-                passwordLabel: 'Password',
-                passwordPlaceholder: 'Minimum 6 characters...',
-                captchaBoxTitle: 'Automatic Verification Code',
-                captchaNewBtn: 'New Code',
-                captchaFillBtn: 'Auto-Fill',
-                captchaInputLabel: 'Enter the automatic verification code shown above',
-                captchaInputPlaceholder: 'Enter the 6-digit code...',
-                photoRuleTitle: 'Personal Photo Requirements',
-                photoRuleDesc: 'Please upload a clear portrait photo with a solid white background.',
-                photoUploadBtn: 'Choose Personal Photo',
-                photoDropHint: 'Or drag and drop an image file here (PNG, JPG, WEBP)',
-                photoReplaceBtn: 'Replace Photo',
-                photoRemoveBtn: 'Remove Photo',
-                photoSampleBtn: 'Generate Sample White-Background Portrait',
-                photoBgOk: 'Verified: White background detected and approved ✓',
-                photoBgWarn: 'Notice: Background brightness is below pure white — please upload a white-background photo or confirm below.',
-                photoConfirmWhiteLabel: 'I confirm this is my personal photo with a clear white background',
-                prevStepBtn: 'Previous Step',
-                nextStepBtn: 'Next Step',
-                submitAppBtn: 'Submit Application',
-                submittingBtn: 'Submitting to database...',
-                trackerTitle: '3-Step Application Verification Status',
-                trackerAllValidBanner: 'Application submitted and saved! All 3 steps are verified and complete.',
-                trackerHasErrorsBanner: 'Submission incomplete: One or more steps still have missing or invalid details. Please complete them below.',
-                goFixStepBtn: 'Go Complete This Step',
-                randomIdLabel: 'Random Application ID',
-                copyIdBtn: 'Copy ID',
-                copiedToast: 'Application ID copied to clipboard!',
-                newAppBtn: 'Start New Application',
-                trackHeading: 'Track Application & Member Profile',
-                trackSub: 'Enter your email address or Application ID (e.g. IRIS-2026-...) to check your status in the database and open your profile once approved.',
-                trackInputPlaceholder: 'Enter email or Application ID (e.g. name@example.com or IRIS-2026-...)',
-                trackBtn: 'Check Status',
-                trackingBtn: 'Checking...',
-                trackRefreshBtn: 'Refresh Status',
-                trackClearBtn: 'Clear'
+        function sunSvg(cls = 'w-8 h-8', stroke = 3.2) {
+            const rays = [];
+            for (let i = 0; i < 8; i++) {
+                const a = i * 45;
+                if (i % 2 === 0) {
+                    rays.push(`<g transform="rotate(${a} 100 100)"><path d="M100 8 L108 66 L100 72 L92 66 Z M100 24 L104 64 L96 64 Z" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linejoin="round"/></g>`);
+                } else {
+                    rays.push(`<g transform="rotate(${a} 100 100)"><path d="M100 68 C92 56, 108 44, 98 32 C93 26, 98 20, 102 18 C99 26, 107 34, 103 46 C100 54, 106 60, 100 68 Z" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linejoin="round"/></g>`);
+                }
             }
-        };
-
-        function t(key) {
-            return (I18N[appState.lang] || I18N.ar)[key] || I18N.ar[key] || key;
+            return `<svg class="${cls}" viewBox="0 0 200 200" fill="none">${rays.join('')}<circle cx="100" cy="100" r="32" stroke="currentColor" stroke-width="${stroke + 0.7}"/><circle cx="100" cy="100" r="22" stroke="currentColor" stroke-width="${stroke * 0.85}"/></svg>`;
         }
 
-        function escapeAttr(str) {
-            return String(str ?? '')
+        function zigguratSvg() {
+            return `<svg class="ziggurat-watermark" viewBox="0 0 200 140" fill="#2A1447"><rect x="72" y="20" width="56" height="22" rx="2"/><rect x="52" y="42" width="96" height="24" rx="2"/><rect x="30" y="66" width="140" height="28" rx="2"/><rect x="10" y="94" width="180" height="36" rx="2"/></svg>`;
+        }
+
+        function genCode() {
+            return String(Math.floor(100000 + Math.random() * 900000));
+        }
+
+        function genId() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let p1 = '';
+            let p2 = '';
+            for (let i = 0; i < 4; i++) {
+                p1 += chars.charAt(Math.floor(Math.random() * chars.length));
+                p2 += Math.floor(Math.random() * 10);
+            }
+            return `IRIS-2026-${p1}-${p2}`;
+        }
+
+        function esc(v) {
+            return String(v ?? '')
                 .replace(/&/g, '&amp;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;')
@@ -439,71 +276,21 @@
                 .replace(/>/g, '&gt;');
         }
 
-        /**
-         * =====================================================================
-         * 2. Sun Star Emblem SVG & Random Code / ID Generators
-         * =====================================================================
-         */
-        function buildSunStarSvg(className = 'w-9 h-9', strokeWidth = 3.4) {
-            const rays = [];
-            for (let i = 0; i < 8; i++) {
-                const angle = i * 45;
-                if (i % 2 === 0) {
-                    rays.push(`<g transform="rotate(${angle} 100 100)"><path d="M100 8 L108 66 L100 72 L92 66 Z M100 24 L104 64 L96 64 Z" fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linejoin="round" stroke-linecap="round"/></g>`);
-                } else {
-                    rays.push(`<g transform="rotate(${angle} 100 100)"><path d="M100 68 C92 56, 108 44, 98 32 C93 26, 98 20, 102 18 C99 26, 107 34, 103 46 C100 54, 106 60, 100 68 Z" fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linejoin="round" stroke-linecap="round"/></g>`);
-                }
-            }
-            return `<svg class="${className} select-none" viewBox="0 0 200 200" fill="none" aria-label="Iris Sun Emblem">${rays.join('')}<circle cx="100" cy="100" r="32" stroke="currentColor" stroke-width="${strokeWidth + 0.8}"/><circle cx="100" cy="100" r="22" stroke="currentColor" stroke-width="${strokeWidth * 0.85}"/></svg>`;
-        }
-
-        function generateAutoVerificationCode() {
-            const num = Math.floor(100000 + Math.random() * 900000);
-            return String(num);
-        }
-
-        function generateRandomApplicantId() {
-            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-            let part1 = '';
-            let part2 = '';
-            for (let i = 0; i < 4; i++) {
-                part1 += chars.charAt(Math.floor(Math.random() * chars.length));
-                part2 += Math.floor(Math.random() * 10);
-            }
-            return `IRIS-2026-${part1}-${part2}`;
-        }
-
-        /**
-         * =====================================================================
-         * 3. Application State
-         * =====================================================================
-         */
-        const initialCaptcha = generateAutoVerificationCode();
-        const savedTrackedQuery = (function() {
-            try { return localStorage.getItem(STORAGE_TRACKED_KEY) || ''; } catch (e) { return ''; }
+        const savedLookup = (function() {
+            try { return localStorage.getItem(STORAGE_USER_KEY) || ''; } catch (e) { return ''; }
         })();
 
-        const appState = {
-            lang: (function() { try { return localStorage.getItem('iris_v7_lang') === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; } })(),
+        const state = {
             theme: (function() { try { return localStorage.getItem('iris_v7_theme') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } })(),
-            activeTab: (function() {
-                try {
-                    const params = new URLSearchParams(window.location.search);
-                    if (params.get('mode') === 'profile' || params.get('mode') === 'track' || savedTrackedQuery) {
-                        return 'track';
-                    }
-                } catch (e) {}
-                return 'apply';
-            })(),
-            currentStep: 1,
-            showPassword: false,
-            submitAttempted: false,
-            isSubmitting: false,
-            submittedRecord: null,
-            trackQuery: savedTrackedQuery,
-            isTracking: false,
-            trackedRow: null,
-            trackMessage: '',
+            mode: savedLookup ? 'profile' : 'form',
+            step: 1,
+            submitting: false,
+            checkedErrors: false,
+            submittedData: null,
+            lookupInput: savedLookup,
+            loadingProfile: false,
+            profileRow: null,
+            profileMsg: '',
             form: {
                 fullName: '',
                 age: '',
@@ -518,1115 +305,609 @@
                 whyJoin: '',
                 email: '',
                 password: '',
-                autoCode: initialCaptcha,
+                autoCode: genCode(),
                 enteredCode: '',
                 photoDataUrl: '',
-                photoFileName: '',
-                photoWhiteScore: 0,
-                photoWhiteConfirmed: false
+                idOrientation: 'landscape' // 'landscape' | 'portrait'
             }
         };
 
         let toastTimer = null;
-        function showToast(msg) {
-            const box = document.getElementById('toast-box');
-            const txt = document.getElementById('toast-text');
-            if (!box || !txt) return;
-            txt.textContent = msg;
-            box.classList.remove('hidden');
-            box.classList.add('flex');
+        function toast(msg) {
+            const el = document.getElementById('toast');
+            const tx = document.getElementById('toast-msg');
+            if (!el || !tx) return;
+            tx.textContent = msg;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
             if (toastTimer) clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
-                box.classList.add('hidden');
-                box.classList.remove('flex');
-            }, 3800);
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            }, 3400);
         }
 
-        function switchMainTab(tabName) {
-            appState.activeTab = tabName;
-            renderJoinApp();
-            if (tabName === 'track' && appState.trackQuery.trim()) {
-                lookupApplicationStatus(appState.trackQuery.trim(), true);
+        function applyTheme() {
+            document.documentElement.setAttribute('data-theme', state.theme);
+            const sym = document.getElementById('theme-sym');
+            if (sym) sym.textContent = state.theme === 'dark' ? '☀' : '☾';
+        }
+
+        function toggleTheme() {
+            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+            try { localStorage.setItem('iris_v7_theme', state.theme); } catch (e) {}
+            applyTheme();
+        }
+
+        function switchMode(newMode) {
+            state.mode = newMode;
+            render();
+            if (newMode === 'profile' && state.lookupInput.trim()) {
+                fetchProfile(state.lookupInput.trim(), true);
             }
         }
 
-        /**
-         * =====================================================================
-         * 4. Validation Logic for All 3 Steps
-         * =====================================================================
-         */
-        function validateStep1() {
-            const f = appState.form;
-            const isEn = appState.lang === 'en';
-            const errors = {};
-
-            const cleanName = f.fullName.trim().replace(/\s+/g, ' ');
-            if (cleanName.length < 5) {
-                errors.fullName = isEn ? 'Please enter your full name (at least 5 characters).' : 'يرجى إدخال الاسم الكامل (5 أحرف على الأقل).';
-            }
-
-            const ageNum = Number(f.age);
-            if (!f.age || Number.isNaN(ageNum) || ageNum < 15 || ageNum > 85) {
-                errors.age = isEn ? 'Please enter a valid age between 15 and 85.' : 'يرجى إدخال عمر صحيح بين 15 و 85 سنة.';
-            }
-
-            if (!f.birthMonth) {
-                errors.birthMonth = isEn ? 'Please select birth month.' : 'يرجى اختيار شهر الميلاد.';
-            }
-
-            if (!f.birthDay) {
-                errors.birthDay = isEn ? 'Please select birth day.' : 'يرجى اختيار يوم الميلاد.';
-            }
-
-            if (!f.governorate) {
-                errors.governorate = isEn ? 'Please select your governorate.' : 'يرجى اختيار المحافظة من القائمة.';
-            }
-
-            if (f.area.trim().length < 2) {
-                errors.area = isEn ? 'Please enter your area or district.' : 'يرجى إدخال اسم المنطقة.';
-            }
-
-            if (f.landmark.trim().length < 3) {
-                errors.landmark = isEn ? 'Please enter the nearest landmark.' : 'يرجى إدخال أقرب نقطة دالة.';
-            }
-
-            const normalizedPhone = f.phone.trim().replace(/[\s-]/g, '');
-            if (!/^07[0-9]{9}$/.test(normalizedPhone)) {
-                errors.phone = isEn ? 'Enter a valid 11-digit Iraqi phone starting with 07.' : 'يرجى إدخال رقم هاتف صحيح مكوّن من 11 رقماً ويبدأ بـ 07.';
-            }
-
-            if (!f.stage) {
-                errors.stage = isEn ? 'Please select your academic or high school stage.' : 'يرجى اختيار المرحلة الدراسية أو الإعدادية.';
-            }
-
-            if (f.whyJoin.trim().length < 15) {
-                errors.whyJoin = isEn ? 'Please write why you want to join (at least 15 characters).' : 'يرجى كتابة سبب الرغبة بالانضمام (15 حرفاً على الأقل).';
-            }
-
-            return {
-                valid: Object.keys(errors).length === 0,
-                errors
-            };
-        }
-
-        function validateStep2() {
-            const f = appState.form;
-            const isEn = appState.lang === 'en';
-            const errors = {};
-
-            const emailVal = f.email.trim();
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
-                errors.email = isEn ? 'Please enter a valid email address.' : 'يرجى إدخال بريد إلكتروني صحيح.';
-            }
-
-            if (!f.password || f.password.length < 6) {
-                errors.password = isEn ? 'Password must be at least 6 characters.' : 'يجب أن تتكون كلمة السر من 6 أحرف أو أرقام على الأقل.';
-            }
-
-            if (!f.enteredCode || f.enteredCode.trim() !== f.autoCode) {
-                errors.enteredCode = isEn ? 'Verification code does not match the automatic code.' : 'رمز التحقق المدخل غير مطابق للرمز التلقائي أعلاه.';
-            }
-
-            return {
-                valid: Object.keys(errors).length === 0,
-                errors
-            };
-        }
-
-        function validateStep3() {
-            const f = appState.form;
-            const isEn = appState.lang === 'en';
-            const errors = {};
-
-            if (!f.photoDataUrl) {
-                errors.photo = isEn ? 'Please upload a personal photo with a white background.' : 'يرجى رفع الصورة الشخصية ذات الخلفية البيضاء.';
-            } else if (f.photoWhiteScore < 195 && !f.photoWhiteConfirmed) {
-                errors.photoConfirm = isEn ? 'Please upload a white-background photo or check the confirmation box.' : 'يرجى رفع صورة بخلفية بيضاء أو تأكيد أن خلفية الصورة بيضاء.';
-            }
-
-            return {
-                valid: Object.keys(errors).length === 0,
-                errors
-            };
-        }
-
-        function validateAllSteps() {
-            const s1 = validateStep1();
-            const s2 = validateStep2();
-            const s3 = validateStep3();
-            return {
-                step1: s1,
-                step2: s2,
-                step3: s3,
-                allValid: s1.valid && s2.valid && s3.valid
-            };
-        }
-
-        /**
-         * =====================================================================
-         * 5. Photo Processing & White Background Brightness Analysis
-         * =====================================================================
-         */
-        function analyzeImageWhiteBackground(dataUrl, callback) {
-            const img = new Image();
-            img.onload = function() {
-                try {
-                    const canvas = document.createElement('canvas');
-                    const size = 96;
-                    canvas.width = size;
-                    canvas.height = size;
-                    const ctx = canvas.getContext('2d');
-                    ctx.fillStyle = '#FFFFFF';
-                    ctx.fillRect(0, 0, size, size);
-                    ctx.drawImage(img, 0, 0, size, size);
-
-                    const data = ctx.getImageData(0, 0, size, size).data;
-                    let totalLuminance = 0;
-                    let borderPixels = 0;
-
-                    for (let y = 0; y < size; y++) {
-                        for (let x = 0; x < size; x++) {
-                            const isBorder = y < 12 || x < 10 || x >= size - 10;
-                            if (isBorder) {
-                                const idx = (y * size + x) * 4;
-                                const r = data[idx];
-                                const g = data[idx + 1];
-                                const b = data[idx + 2];
-                                const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-                                totalLuminance += lum;
-                                borderPixels++;
-                            }
-                        }
-                    }
-                    const avgLum = borderPixels > 0 ? Math.round(totalLuminance / borderPixels) : 255;
-                    callback(avgLum);
-                } catch (err) {
-                    callback(230);
-                }
-            };
-            img.onerror = function() {
-                callback(230);
-            };
-            img.src = dataUrl;
-        }
-
-        function handlePhotoFileSelection(file) {
-            if (!file) return;
-            if (!file.type.startsWith('image/')) {
-                showToast(appState.lang === 'en' ? 'Please select a valid image file.' : 'يرجى اختيار ملف صورة صالح.');
+        function handlePhoto(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                toast('اختر صورة صالحة');
                 return;
             }
             const reader = new FileReader();
-            reader.onload = function(ev) {
-                const rawUrl = ev.target.result;
-                analyzeImageWhiteBackground(rawUrl, (whiteScore) => {
-                    appState.form.photoDataUrl = rawUrl;
-                    appState.form.photoFileName = file.name;
-                    appState.form.photoWhiteScore = whiteScore;
-                    appState.form.photoWhiteConfirmed = whiteScore >= 195;
-                    renderJoinApp();
-                });
+            reader.onload = (ev) => {
+                state.form.photoDataUrl = ev.target.result;
+                render();
             };
             reader.readAsDataURL(file);
         }
 
-        function generateSampleWhiteBackgroundPhoto() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 400;
-            canvas.height = 480;
-            const ctx = canvas.getContext('2d');
-
-            ctx.fillStyle = '#FFFFFF';
-            ctx.fillRect(0, 0, 400, 480);
-
-            ctx.strokeStyle = '#E5E7EB';
-            ctx.lineWidth = 4;
-            ctx.strokeRect(2, 2, 396, 476);
-
-            ctx.fillStyle = '#1E1B4B';
-            ctx.beginPath();
-            ctx.arc(200, 175, 62, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#312E81';
-            ctx.beginPath();
-            ctx.moveTo(95, 440);
-            ctx.quadraticCurveTo(95, 290, 200, 290);
-            ctx.quadraticCurveTo(305, 290, 305, 440);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.fillStyle = '#FFFFFF';
-            ctx.beginPath();
-            ctx.moveTo(175, 292);
-            ctx.lineTo(200, 345);
-            ctx.lineTo(225, 292);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.fillStyle = '#6D28D9';
-            ctx.font = 'bold 16px Cairo, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('IRIS • WHITE BACKGROUND PORTRAIT', 200, 462);
-
-            appState.form.photoDataUrl = canvas.toDataURL('image/png');
-            appState.form.photoFileName = 'iris-white-portrait.png';
-            appState.form.photoWhiteScore = 255;
-            appState.form.photoWhiteConfirmed = true;
-            renderJoinApp();
-            showToast(appState.lang === 'en' ? 'Sample white-background portrait generated.' : 'تم توليد صورة تجريبية بخلفية بيضاء.');
+        function validateForm() {
+            const f = state.form;
+            const e = {};
+            if (f.fullName.trim().length < 4) e.fullName = 'مطلوب';
+            const age = Number(f.age);
+            if (!f.age || Number.isNaN(age) || age < 15 || age > 85) e.age = 'مطلوب';
+            if (!f.birthMonth) e.birthMonth = 'مطلوب';
+            if (!f.birthDay) e.birthDay = 'مطلوب';
+            if (!f.governorate) e.governorate = 'مطلوب';
+            if (f.area.trim().length < 2) e.area = 'مطلوب';
+            if (f.landmark.trim().length < 2) e.landmark = 'مطلوب';
+            if (!/^07[0-9]{9}$/.test(f.phone.trim())) e.phone = '11 رقم يبدأ بـ 07';
+            if (!f.stage) e.stage = 'مطلوب';
+            if (f.whyJoin.trim().length < 10) e.whyJoin = 'مطلوب';
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = 'بريد غير صالح';
+            if (!f.password || f.password.length < 6) e.password = '6 أحرف على الأقل';
+            if (f.enteredCode.trim() !== f.autoCode) e.enteredCode = 'الرمز غير مطابق';
+            if (!f.photoDataUrl) e.photoDataUrl = 'ارفع الصورة الشخصية';
+            return { ok: Object.keys(e).length === 0, errors: e };
         }
 
-        function removeUploadedPhoto() {
-            appState.form.photoDataUrl = '';
-            appState.form.photoFileName = '';
-            appState.form.photoWhiteScore = 0;
-            appState.form.photoWhiteConfirmed = false;
-            renderJoinApp();
-        }
-
-        /**
-         * =====================================================================
-         * 6. Supabase Insert & Status / Profile Lookup
-         * =====================================================================
-         */
-        async function submitApplicationToSupabase(record) {
-            if (!irisSupabase) {
-                return { ok: false, message: 'مكتبة Supabase غير مهيأة.' };
+        async function submitApplication() {
+            if (state.submitting) return;
+            state.checkedErrors = true;
+            const check = validateForm();
+            if (!check.ok) {
+                render();
+                toast('أكمل الحقول المطلوبة');
+                return;
             }
 
-            const ageNum = Number(record.age);
-            const birthDayNum = Number(record.birthDay);
+            if (!db) {
+                toast('خطأ في الاتصال بقاعدة البيانات');
+                return;
+            }
+
+            state.submitting = true;
+            render();
+
+            const f = state.form;
+            const appNo = genId();
+            const ageNum = Number(f.age);
+            const dayNum = Number(f.birthDay);
 
             const payload = {
-                application_number: record.id,
-                full_name: record.fullName,
-                email: record.email,
-                phone: record.phone,
-                governorate: record.governorate,
-                district: record.area,
-                adult_eligible: !Number.isNaN(ageNum) ? ageNum >= 18 : true,
+                application_number: appNo,
+                full_name: f.fullName.trim(),
+                email: f.email.trim(),
+                phone: f.phone.trim(),
+                governorate: f.governorate,
+                district: f.area.trim(),
+                adult_eligible: ageNum >= 18,
                 consent: true,
                 status: 'pending',
-                age: !Number.isNaN(ageNum) ? ageNum : null,
-                birth_day: !Number.isNaN(birthDayNum) ? birthDayNum : null,
-                birth_month: record.birthMonth,
-                landmark: record.landmark,
-                stage: record.stage,
-                school_detail: record.schoolDetail || null,
-                why_join: record.whyJoin,
-                photo_path: record.photoDataUrl || null
+                role_title: null,
+                age: ageNum,
+                birth_day: dayNum,
+                birth_month: f.birthMonth,
+                landmark: f.landmark.trim(),
+                stage: f.stage,
+                school_detail: f.schoolDetail.trim() || null,
+                why_join: f.whyJoin.trim(),
+                photo_path: f.photoDataUrl
             };
 
-            const { error } = await irisSupabase
-                .from(JOIN_TABLE_NAME)
-                .insert([payload]);
+            const { error } = await db.from(TABLE_NAME).insert([payload]);
+            state.submitting = false;
 
             if (error) {
-                return { ok: false, message: error.message };
-            }
-
-            return { ok: true };
-        }
-
-        async function lookupApplicationStatus(rawInput, silent = false) {
-            const cleanInput = String(rawInput || appState.trackQuery || '').trim();
-            if (!cleanInput) {
-                if (!silent) {
-                    showToast('يرجى إدخال البريد الإلكتروني أو الرقم التعريفي للطلب.');
-                }
+                render();
+                toast('فشل الإرسال: ' + error.message);
                 return;
             }
 
-            if (!irisSupabase) {
-                appState.trackMessage = 'مكتبة Supabase غير مهيأة.';
-                renderJoinApp();
-                return;
-            }
-
-            appState.isTracking = true;
-            appState.trackMessage = '';
-            renderJoinApp();
-
-            const isEmail = cleanInput.includes('@');
-            let queryBuilder = irisSupabase
-                .from(JOIN_TABLE_NAME)
-                .select('*')
-                .order('created_at', { ascending: false })
-                .limit(1);
-
-            if (isEmail) {
-                queryBuilder = queryBuilder.ilike('email', cleanInput);
-            } else {
-                queryBuilder = queryBuilder.eq('application_number', cleanInput);
-            }
-
-            const { data, error } = await queryBuilder;
-            appState.isTracking = false;
-
-            if (error) {
-                appState.trackedRow = null;
-                appState.trackMessage = 'تعذّر قراءة الحالة من Supabase: ' + error.message;
-                renderJoinApp();
-                return;
-            }
-
-            if (!data || data.length === 0) {
-                appState.trackedRow = null;
-                appState.trackMessage = 'لم يتم العثور على طلب مطابق لهذا البريد أو الرقم التعريفي.';
-                renderJoinApp();
-                return;
-            }
-
-            appState.trackedRow = data[0];
-            appState.trackMessage = '';
-            try {
-                localStorage.setItem(STORAGE_TRACKED_KEY, cleanInput);
-            } catch (e) {}
-            renderJoinApp();
-        }
-
-        function clearTrackedSession() {
-            appState.trackedRow = null;
-            appState.trackQuery = '';
-            appState.trackMessage = '';
-            try { localStorage.removeItem(STORAGE_TRACKED_KEY); } catch (e) {}
-            renderJoinApp();
-        }
-
-        function goToStep(stepNum) {
-            appState.currentStep = stepNum;
-            renderJoinApp();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function regenerateAutoCode() {
-            appState.form.autoCode = generateAutoVerificationCode();
-            appState.form.enteredCode = '';
-            renderJoinApp();
-        }
-
-        function autoFillVerificationCode() {
-            appState.form.enteredCode = appState.form.autoCode;
-            renderJoinApp();
-        }
-
-        async function handleFinalSubmit() {
-            if (appState.isSubmitting) return;
-
-            appState.submitAttempted = true;
-            const validation = validateAllSteps();
-
-            if (!validation.allValid) {
-                appState.submittedRecord = null;
-                renderJoinApp();
-                const trackerEl = document.getElementById('steps-status-tracker');
-                if (trackerEl) {
-                    trackerEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-                showToast(t('trackerHasErrorsBanner'));
-                return;
-            }
-
-            const randomId = generateRandomApplicantId();
-            const monthObj = MONTHS_LIST.find(m => m.value === appState.form.birthMonth);
-            const record = {
-                id: randomId,
-                submittedAt: new Date().toLocaleString('ar-IQ'),
-                fullName: appState.form.fullName.trim(),
-                age: appState.form.age.trim(),
-                birthMonth: monthObj ? monthObj.ar : appState.form.birthMonth,
-                birthDay: appState.form.birthDay,
-                governorate: appState.form.governorate,
-                area: appState.form.area.trim(),
-                landmark: appState.form.landmark.trim(),
-                phone: appState.form.phone.trim(),
-                stage: appState.form.stage,
-                schoolDetail: appState.form.schoolDetail.trim(),
-                whyJoin: appState.form.whyJoin.trim(),
-                email: appState.form.email.trim(),
-                photoDataUrl: appState.form.photoDataUrl
+            const savedRecord = {
+                ...payload,
+                id_orientation: f.idOrientation
             };
 
-            appState.isSubmitting = true;
-            renderJoinApp();
-
-            const dbResult = await submitApplicationToSupabase(record);
-            appState.isSubmitting = false;
-
-            if (!dbResult.ok) {
-                renderJoinApp();
-                showToast('خطأ في حفظ الطلب بـ Supabase: ' + dbResult.message);
-                return;
-            }
-
+            state.submittedData = savedRecord;
+            state.lookupInput = payload.email;
             try {
-                const existing = JSON.parse(localStorage.getItem(STORAGE_APPLICATIONS_KEY) || '[]');
-                existing.unshift(record);
-                localStorage.setItem(STORAGE_APPLICATIONS_KEY, JSON.stringify(existing.slice(0, 20)));
-                localStorage.setItem(STORAGE_TRACKED_KEY, record.email);
+                localStorage.setItem(STORAGE_USER_KEY, payload.email);
+                localStorage.setItem('iris_id_orientation_' + payload.email.toLowerCase(), f.idOrientation);
             } catch (err) {}
 
-            appState.trackQuery = record.email;
-            appState.submittedRecord = record;
-            renderJoinApp();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            showToast(t('trackerAllValidBanner'));
+            render();
+            toast('تم إرسال الطلب بنجاح');
         }
 
-        function copyGeneratedId(idText) {
+        async function fetchProfile(rawQuery, silent = false) {
+            const q = String(rawQuery || state.lookupInput || '').trim();
+            if (!q) {
+                if (!silent) toast('أدخل البريد أو رقم العضوية');
+                return;
+            }
+            if (!db) return;
+
+            state.loadingProfile = true;
+            state.profileMsg = '';
+            render();
+
+            let req = db.from(TABLE_NAME).select('*').order('created_at', { ascending: false }).limit(1);
+            if (q.includes('@')) {
+                req = req.ilike('email', q);
+            } else {
+                req = req.eq('application_number', q);
+            }
+
+            const { data, error } = await req;
+            state.loadingProfile = false;
+
+            if (error) {
+                state.profileRow = null;
+                state.profileMsg = error.message;
+                render();
+                return;
+            }
+
+            if (!data || !data.length) {
+                state.profileRow = null;
+                state.profileMsg = 'لم يُعثر على سجل مطابق';
+                render();
+                return;
+            }
+
+            const row = data[0];
+            let orient = state.form.idOrientation;
             try {
-                const ta = document.createElement('textarea');
-                ta.value = idText;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-                showToast(t('copiedToast'));
-            } catch (e) {
-                showToast(idText);
-            }
-        }
-
-        function resetForNewApplication() {
-            appState.currentStep = 1;
-            appState.submitAttempted = false;
-            appState.isSubmitting = false;
-            appState.submittedRecord = null;
-            appState.form = {
-                fullName: '',
-                age: '',
-                birthMonth: '',
-                birthDay: '',
-                governorate: '',
-                area: '',
-                landmark: '',
-                phone: '',
-                stage: '',
-                schoolDetail: '',
-                whyJoin: '',
-                email: '',
-                password: '',
-                autoCode: generateAutoVerificationCode(),
-                enteredCode: '',
-                photoDataUrl: '',
-                photoFileName: '',
-                photoWhiteScore: 0,
-                photoWhiteConfirmed: false
-            };
-            renderJoinApp();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        /**
-         * =====================================================================
-         * 7. Theme & Language Toggles
-         * =====================================================================
-         */
-        function applyTheme() {
-            document.documentElement.setAttribute('data-theme', appState.theme);
-            const moon = document.getElementById('theme-icon-moon');
-            const sun = document.getElementById('theme-icon-sun');
-            if (moon && sun) {
-                if (appState.theme === 'dark') {
-                    moon.classList.remove('hidden');
-                    sun.classList.add('hidden');
-                } else {
-                    moon.classList.add('hidden');
-                    sun.classList.remove('hidden');
+                const savedOrient = localStorage.getItem('iris_id_orientation_' + String(row.email || '').toLowerCase());
+                if (savedOrient === 'portrait' || savedOrient === 'landscape') {
+                    orient = savedOrient;
                 }
+            } catch (e) {}
+
+            state.profileRow = { ...row, _orientation: orient };
+            try { localStorage.setItem(STORAGE_USER_KEY, q); } catch (e) {}
+            render();
+        }
+
+        function downloadMemberInfo(person) {
+            const infoText = [
+                '=========================================',
+                'حركة إيرس الوطنية - معلومات التسجيل والعضوية',
+                '=========================================',
+                `الاسم الكامل: ${person.full_name || ''}`,
+                `رقم العضوية (ID): ${person.application_number || ''}`,
+                `الحالة: ${person.status || 'pending'}`,
+                `الصفة: ${person.role_title || 'عضو'}`,
+                `البريد الإلكتروني: ${person.email || ''}`,
+                `رقم الهاتف: ${person.phone || ''}`,
+                `العمر: ${person.age || ''}`,
+                `تاريخ الميلاد: ${person.birth_day || ''} / ${person.birth_month || ''}`,
+                `المحافظة: ${person.governorate || ''}`,
+                `المنطقة: ${person.district || ''}`,
+                `أقرب نقطة دالة: ${person.landmark || ''}`,
+                `المرحلة الدراسية: ${person.stage || ''}`,
+                `التفاصيل: ${person.school_detail || ''}`,
+                `سبب الانضمام: ${person.why_join || ''}`
+            ].join('\n');
+
+            const blob = new Blob([infoText], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const safeName = (person.full_name || 'member').replace(/\s+/g, '_');
+            a.href = url;
+            a.download = `IRIS_${safeName}_info.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            toast('تم تنزيل معلوماتك');
+        }
+
+        function renderIdCard(person, orientation = 'landscape') {
+            const isPortrait = orientation === 'portrait';
+            const displayName = esc(person.full_name || 'الاسم');
+            const displayRole = esc(person.role_title || 'عضو');
+            const displayId = esc(person.application_number || 'IRIS-2026-0000-00');
+            const photoHtml = person.photo_path
+                ? `<img src="${person.photo_path}" alt="${displayName}" class="w-full h-full object-cover">`
+                : `<div class="w-full h-full bg-slate-200 flex items-center justify-center text-slate-600 font-black">PHOTO</div>`;
+
+            if (isPortrait) {
+                return `
+                <div class="iris-id-card rounded-3xl w-full max-w-[360px] mx-auto p-5 flex flex-col items-center gap-3.5 relative">
+                    ${zigguratSvg()}
+                    <div class="relative z-10 w-full flex items-start justify-between gap-2">
+                        <div class="w-28 h-32 rounded-2xl border-2 border-[#D8B15A] bg-white overflow-hidden shadow-md shrink-0">
+                            ${photoHtml}
+                        </div>
+                        <div class="card-ribbon rounded-b-2xl px-3 py-2.5 flex flex-col items-center text-amber-300 shrink-0">
+                            ${sunSvg('w-10 h-10', 3.4)}
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 text-center">
+                        <div class="text-lg font-black text-[#1D0C38] leading-tight">حركة إيرس الوطنية</div>
+                        <div class="text-[11px] font-bold tracking-wider text-[#5A477A]">Iris National Movement</div>
+                    </div>
+
+                    <div class="relative z-10 w-full card-pill rounded-2xl py-2 px-3 text-center">
+                        <div class="text-base font-black leading-snug">${displayName}</div>
+                    </div>
+
+                    <div class="relative z-10 w-full card-pill rounded-2xl py-1.5 px-3 flex items-center justify-between gap-2">
+                        <span class="text-[11px] text-amber-300 font-bold">الصفة</span>
+                        <span class="text-sm font-black">${displayRole}</span>
+                    </div>
+
+                    <div class="relative z-10 w-full rounded-2xl bg-[#FBF8F2]/95 border-2 border-[#D8B15A] px-3 py-2 flex items-center justify-between gap-2">
+                        <div class="barcode-bars w-20 shrink-0"></div>
+                        <div class="text-end" dir="ltr">
+                            <div class="text-[10px] font-bold text-[#5A477A]">ID No.</div>
+                            <div class="text-xs font-black font-mono text-[#1D0C38]">${displayId}</div>
+                        </div>
+                    </div>
+                </div>
+                `;
             }
-        }
-
-        function toggleTheme() {
-            appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
-            try { localStorage.setItem('iris_v7_theme', appState.theme); } catch (e) {}
-            applyTheme();
-        }
-
-        function applyLanguage() {
-            const isEn = appState.lang === 'en';
-            document.documentElement.lang = isEn ? 'en' : 'ar';
-            document.documentElement.dir = isEn ? 'ltr' : 'rtl';
-
-            document.getElementById('lang-btn-label').textContent = t('langBtn');
-            document.getElementById('back-home-label').textContent = t('backHome');
-            document.getElementById('back-arrow').textContent = isEn ? '←' : '→';
-            document.getElementById('header-brand-title').textContent = t('brandName');
-            document.getElementById('header-sub-title').textContent = t('portalTitle');
-        }
-
-        function toggleLanguage() {
-            appState.lang = appState.lang === 'ar' ? 'en' : 'ar';
-            try { localStorage.setItem('iris_v7_lang', appState.lang); } catch (e) {}
-            applyLanguage();
-            renderJoinApp();
-        }
-
-        /**
-         * =====================================================================
-         * 8. Main UI Renderer (Apply Form, Status Tracker & Approved Profile)
-         * =====================================================================
-         */
-        function renderStepStatusBadge(isValid) {
-            if (isValid) {
-                return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-400/30 text-[11px] font-extrabold">${t('statusComplete')}</span>`;
-            }
-            if (appState.submitAttempted) {
-                return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-400/30 text-[11px] font-extrabold">✕ ${t('statusIncomplete')}</span>`;
-            }
-            return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full theme-surface-alt text-mut text-[11px] font-bold">${t('statusPending')}</span>`;
-        }
-
-        function renderThreeStepsStatusCard(validation, isSubmittedSuccess = false) {
-            const stepsMeta = [
-                { num: 1, short: t('step1Short'), title: t('step1Title'), res: validation.step1 },
-                { num: 2, short: t('step2Short'), title: t('step2Title'), res: validation.step2 },
-                { num: 3, short: t('step3Short'), title: t('step3Title'), res: validation.step3 }
-            ];
 
             return `
-            <div id="steps-status-tracker" class="theme-surface rounded-3xl p-5 sm:p-7 space-y-5 border-2 ${isSubmittedSuccess ? 'border-emerald-400/60' : 'border-rose-400/60'} animate-view">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-thm pb-4">
-                    <div>
-                        <span class="text-xs font-extrabold ${isSubmittedSuccess ? 'text-emerald-400' : 'text-rose-400'}">
-                            ${isSubmittedSuccess ? 'IRIS • VERIFIED APPLICATION' : 'IRIS • VERIFICATION CHECK'}
-                        </span>
-                        <h2 class="text-lg sm:text-xl font-black mt-0.5">${t('trackerTitle')}</h2>
-                    </div>
-                    <span class="px-3.5 py-1.5 rounded-2xl text-xs font-extrabold ${isSubmittedSuccess ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30' : 'bg-rose-500/15 text-rose-300 border border-rose-400/30'}">
-                        ${isSubmittedSuccess ? t('trackerAllValidBanner') : t('trackerHasErrorsBanner')}
-                    </span>
+            <div class="iris-id-card rounded-3xl w-full max-w-[560px] mx-auto p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4 relative">
+                ${zigguratSvg()}
+                <div class="relative z-10 w-32 h-36 sm:w-36 sm:h-40 rounded-2xl border-2 border-[#D8B15A] bg-white overflow-hidden shadow-md shrink-0">
+                    ${photoHtml}
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-                    ${stepsMeta.map(st => {
-                        const ok = st.res.valid;
-                        const errList = Object.values(st.res.errors || {});
-                        return `
-                        <div class="p-4 rounded-2xl ${ok ? 'bg-emerald-500/10 border border-emerald-400/40' : 'bg-rose-500/10 border border-rose-400/40'} flex flex-col justify-between gap-3">
-                            <div>
-                                <div class="flex items-center justify-between gap-2 mb-2">
-                                    <span class="text-xs font-black ${ok ? 'text-emerald-300' : 'text-rose-300'}">${st.short}</span>
-                                    <span class="w-7 h-7 rounded-full flex items-center justify-center text-sm font-black ${ok ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}">
-                                        ${ok ? '✓' : '✕'}
-                                    </span>
-                                </div>
-                                <h3 class="text-sm font-black leading-snug">${st.title}</h3>
-                                <p class="text-xs font-extrabold mt-1 ${ok ? 'text-emerald-400' : 'text-rose-400'}">
-                                    ${ok ? t('statusComplete') : t('statusIncomplete')}
-                                </p>
-                                ${!ok && errList.length > 0 ? `
-                                    <ul class="mt-2.5 space-y-1 text-[11px] text-sec list-disc list-inside">
-                                        ${errList.map(e => `<li>${escapeAttr(e)}</li>`).join('')}
-                                    </ul>
-                                ` : ''}
+                <div class="relative z-10 flex-1 w-full space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="text-lg sm:text-xl font-black text-[#1D0C38] leading-tight">حركة إيرس الوطنية</div>
+                            <div class="text-[11px] font-bold tracking-wider text-[#5A477A]">Iris National Movement</div>
+                        </div>
+                        <div class="card-ribbon rounded-b-xl px-2.5 py-2 text-amber-300 shrink-0">
+                            ${sunSvg('w-8 h-8', 3.4)}
+                        </div>
+                    </div>
+
+                    <div class="card-pill rounded-2xl py-1.5 px-3.5 text-center">
+                        <div class="text-base sm:text-lg font-black leading-snug">${displayName}</div>
+                    </div>
+
+                    <div class="card-pill rounded-2xl py-1.5 px-3.5 flex items-center justify-between gap-2">
+                        <span class="text-xs text-amber-300 font-bold">الصفة</span>
+                        <span class="text-sm font-black">${displayRole}</span>
+                    </div>
+
+                    <div class="rounded-2xl bg-[#FBF8F2]/95 border-2 border-[#D8B15A] px-3 py-1.5 flex items-center justify-between gap-2">
+                        <div class="barcode-bars w-24 shrink-0"></div>
+                        <div class="text-end" dir="ltr">
+                            <div class="text-[10px] font-bold text-[#5A477A]">ID No.</div>
+                            <div class="text-xs sm:text-sm font-black font-mono text-[#1D0C38]">${displayId}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function renderProfileView() {
+            const row = state.profileRow;
+            const st = String(row?.status || '').toLowerCase();
+            const isApproved = st === 'approved' || st === 'accepted';
+            const isRejected = st === 'rejected';
+
+            return `
+            <div class="max-w-3xl mx-auto space-y-5">
+                <div class="surface rounded-3xl p-5 sm:p-7 space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <h1 class="text-xl font-black">ملفي الشخصي</h1>
+                        <button type="button" onclick="switchMode('form')" class="px-3.5 py-2 rounded-xl surface-alt text-xs font-extrabold">
+                            الاستمارة
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <input type="text" dir="ltr" value="${esc(state.lookupInput)}" oninput="state.lookupInput = this.value" placeholder="البريد الإلكتروني أو رقم العضوية" class="flex-1 px-4 py-3 rounded-2xl field text-sm text-start">
+                        <button type="button" ${state.loadingProfile ? 'disabled' : ''} onclick="fetchProfile(state.lookupInput)" class="btn-royal px-6 py-3 rounded-2xl text-sm font-extrabold">
+                            ${state.loadingProfile ? 'جاري الفحص...' : 'دخول'}
+                        </button>
+                    </div>
+
+                    ${state.profileMsg ? `<p class="text-xs text-rose-400 font-bold">${esc(state.profileMsg)}</p>` : ''}
+                </div>
+
+                ${row ? `
+                <div class="surface rounded-3xl p-5 sm:p-7 space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-color)] pb-4">
+                        <div>
+                            <div class="text-lg font-black">${esc(row.full_name)}</div>
+                            <div class="text-xs text-[var(--text-muted)]" dir="ltr">${esc(row.email)} • ${esc(row.application_number)}</div>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs font-black ${isApproved ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : isRejected ? 'bg-rose-500/20 text-rose-300 border border-rose-400/40' : 'bg-amber-500/20 text-amber-200 border border-amber-400/40'}">
+                            ${isApproved ? 'مقبول ✓' : isRejected ? 'مرفوض' : 'قيد المراجعة'}
+                        </span>
+                    </div>
+
+                    ${isApproved ? `
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-center gap-2">
+                                <button type="button" onclick="state.profileRow._orientation = 'landscape'; render();" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${row._orientation !== 'portrait' ? 'btn-royal' : 'surface-alt'}">بالعرض</button>
+                                <button type="button" onclick="state.profileRow._orientation = 'portrait'; render();" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${row._orientation === 'portrait' ? 'btn-royal' : 'surface-alt'}">عامودي</button>
                             </div>
-                            ${!ok ? `
-                                <button type="button" onclick="goToStep(${st.num})" class="w-full py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition-colors">
-                                    ${t('goFixStepBtn')}
-                                </button>
-                            ` : ''}
+                            ${renderIdCard(row, row._orientation || 'landscape')}
                         </div>
-                        `;
-                    }).join('')}
-                </div>
-            </div>
-            `;
-        }
-
-        function renderSubmittedConfirmationView(record, validation) {
-            const isEn = appState.lang === 'en';
-            return `
-            <div class="max-w-4xl mx-auto space-y-6 animate-view">
-                ${renderThreeStepsStatusCard(validation, true)}
-
-                <div class="theme-surface rounded-3xl p-6 sm:p-9 space-y-6">
-                    <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-l from-purple-900/60 via-purple-800/45 to-indigo-900/60 border border-purple-400/40 text-center space-y-3">
-                        <span class="text-xs font-extrabold text-purple-200 block">${t('randomIdLabel')}</span>
-                        <div dir="ltr" class="text-2xl sm:text-4xl font-black tracking-wider text-white font-mono select-all">
-                            ${escapeAttr(record.id)}
+                    ` : `
+                        <div class="p-4 rounded-2xl surface-alt text-xs sm:text-sm text-[var(--text-secondary)]">
+                            ${isRejected ? 'لم يتم قبول الطلب.' : 'طلبك قيد المراجعة، وستظهر هويتك فور القبول.'}
                         </div>
-                        <div class="pt-1 flex flex-wrap items-center justify-center gap-2.5">
-                            <button type="button" onclick="copyGeneratedId('${escapeAttr(record.id)}')" class="btn-iris-royal px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold">
-                                ${t('copyIdBtn')}
-                            </button>
-                            <button type="button" onclick="switchMainTab('track')" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold transition-colors">
-                                ${isEn ? 'Track Status / Profile' : 'متابعة حالة الطلب / الملف الشخصي'}
-                            </button>
-                            <button type="button" onclick="resetForNewApplication()" class="px-5 py-2.5 rounded-2xl theme-surface text-xs sm:text-sm font-extrabold text-sec hover:border-purple-400">
-                                ${t('newAppBtn')}
-                            </button>
+                    `}
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+                        <div class="p-3 rounded-2xl surface-alt">
+                            <span class="text-[var(--text-muted)] block">المحافظة</span>
+                            <span class="font-extrabold">${esc(row.governorate || '-')}</span>
+                        </div>
+                        <div class="p-3 rounded-2xl surface-alt">
+                            <span class="text-[var(--text-muted)] block">المنطقة</span>
+                            <span class="font-extrabold">${esc(row.district || '-')}</span>
+                        </div>
+                        <div class="p-3 rounded-2xl surface-alt">
+                            <span class="text-[var(--text-muted)] block">الهاتف</span>
+                            <span class="font-extrabold" dir="ltr">${esc(row.phone || '-')}</span>
+                        </div>
+                        <div class="p-3 rounded-2xl surface-alt">
+                            <span class="text-[var(--text-muted)] block">العمر</span>
+                            <span class="font-extrabold">${esc(row.age || '-')}</span>
+                        </div>
+                        <div class="p-3 rounded-2xl surface-alt">
+                            <span class="text-[var(--text-muted)] block">المرحلة</span>
+                            <span class="font-extrabold">${esc(row.stage || '-')}</span>
+                        </div>
+                        <div class="p-3 rounded-2xl surface-alt">
+                            <span class="text-[var(--text-muted)] block">الصفة</span>
+                            <span class="font-extrabold">${esc(row.role_title || 'عضو')}</span>
                         </div>
                     </div>
 
-                    <div class="flex flex-col sm:flex-row items-center gap-6 p-5 rounded-3xl theme-surface-alt">
-                        <div class="w-28 h-32 rounded-2xl bg-white border-2 border-purple-400 overflow-hidden shrink-0 shadow-md">
-                            <img src="${record.photoDataUrl}" alt="${escapeAttr(record.fullName)}" class="w-full h-full object-cover">
-                        </div>
-                        <div class="flex-1 text-center sm:text-start space-y-1.5">
-                            <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-extrabold">
-                                ${isEn ? 'All 3 Steps Verified ✓' : 'تم التحقق من الخطوات الثلاث بنجاح ✓'}
-                            </span>
-                            <h3 class="text-xl sm:text-2xl font-black">${escapeAttr(record.fullName)}</h3>
-                            <p class="text-xs sm:text-sm text-sec">${escapeAttr(record.governorate)} — ${escapeAttr(record.area)} (${escapeAttr(record.landmark)})</p>
-                            <p class="text-xs text-mut">${isEn ? 'Age:' : 'العمر:'} ${escapeAttr(record.age)} | ${isEn ? 'Birth:' : 'الميلاد:'} ${escapeAttr(record.birthDay)} / ${escapeAttr(record.birthMonth)}</p>
-                            <p class="text-xs text-mut">${isEn ? 'Phone:' : 'الهاتف:'} <span dir="ltr">${escapeAttr(record.phone)}</span> | ${escapeAttr(record.email)}</p>
-                            <p class="text-xs font-bold text-purple-700 dark:text-purple-200">${escapeAttr(record.stage)}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            `;
-        }
-
-        function renderTrackedStatusAndProfileCard() {
-            const row = appState.trackedRow;
-            const statusVal = String(row.status || 'pending').toLowerCase();
-            const isApproved = statusVal === 'approved' || statusVal === 'accepted';
-            const isRejected = statusVal === 'rejected';
-
-            return `
-            <div class="space-y-5 pt-2 animate-view">
-                <div class="p-5 sm:p-6 rounded-3xl ${isApproved ? 'bg-emerald-500/15 border-2 border-emerald-400/60' : isRejected ? 'bg-rose-500/15 border-2 border-rose-400/60' : 'bg-amber-500/15 border-2 border-amber-400/60'} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="space-y-1">
-                        <span class="text-xs font-black uppercase ${isApproved ? 'text-emerald-300' : isRejected ? 'text-rose-300' : 'text-amber-200'}">
-                            ${isApproved ? 'APPROVED MEMBER PROFILE' : isRejected ? 'APPLICATION STATUS: REJECTED' : 'APPLICATION STATUS: PENDING'}
-                        </span>
-                        <h3 class="text-xl sm:text-2xl font-black ${isApproved ? 'text-emerald-300' : isRejected ? 'text-rose-300' : 'text-amber-200'}">
-                            ${isApproved ? 'تم قبول طلبك بنجاح! أهلاً بك في حركة إيرس الوطنية' : isRejected ? 'نعتذر، لم يتم قبول طلب الانضمام حالياً' : 'طلبك قيد المراجعة حالياً'}
-                        </h3>
-                        <p class="text-xs sm:text-sm text-sec">
-                            ${isApproved
-                                ? 'تم اعتماد عضويتك في قاعدة البيانات وتفعيل بطاقة ملفك الشخصي أدناه.'
-                                : isRejected
-                                    ? 'يمكنك التواصل مع الإدارة أو مراجعة البيانات المسجلة.'
-                                    : 'بمجرد اعتماد الطلب وتحديث الحالة إلى approved من قبل الإدارة، سيظهر ملفك الشخصي المعتمد هنا.'}
-                        </p>
-                    </div>
-
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button type="button" onclick="lookupApplicationStatus(appState.trackQuery)" class="px-4 py-2.5 rounded-2xl theme-surface hover:border-purple-400 text-xs font-extrabold text-purple-700 dark:text-purple-200">
-                            ↻ ${t('trackRefreshBtn')}
-                        </button>
-                        <button type="button" onclick="clearTrackedSession()" class="px-3.5 py-2.5 rounded-2xl theme-surface-alt text-xs font-bold text-mut">
-                            ${t('trackClearBtn')}
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <button type="button" onclick='downloadMemberInfo(${JSON.stringify(row).replace(/'/g, "&#39;")})' class="btn-royal px-5 py-3 rounded-2xl text-xs sm:text-sm font-black">
+                            ↓ تنزيل معلوماتي
                         </button>
                     </div>
                 </div>
-
-                ${isApproved ? `
-                <div class="p-6 rounded-3xl theme-surface-alt border border-emerald-400/40 space-y-5">
-                    <div class="flex flex-col sm:flex-row items-center gap-6">
-                        <div class="w-28 h-32 rounded-2xl bg-white border-2 border-emerald-400 overflow-hidden shrink-0 shadow-lg">
-                            ${row.photo_path
-                                ? `<img src="${row.photo_path}" alt="${escapeAttr(row.full_name)}" class="w-full h-full object-cover">`
-                                : `<div class="w-full h-full flex items-center justify-center text-purple-900 font-black text-xl">IRIS</div>`}
-                        </div>
-                        <div class="flex-1 text-center sm:text-start space-y-1.5">
-                            <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-xs font-extrabold">
-                                عضو معتمد • APPROVED ✓
-                            </span>
-                            <h4 class="text-2xl font-black">${escapeAttr(row.full_name)}</h4>
-                            <p class="text-xs font-mono text-purple-300" dir="ltr">${escapeAttr(row.application_number || '')}</p>
-                            <p class="text-xs sm:text-sm text-sec">${escapeAttr(row.governorate || '')} — ${escapeAttr(row.district || '')} (${escapeAttr(row.landmark || '')})</p>
-                            <p class="text-xs text-mut">${escapeAttr(row.email || '')} | <span dir="ltr">${escapeAttr(row.phone || '')}</span></p>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-thm text-xs">
-                        <div class="p-3 rounded-2xl theme-surface">
-                            <span class="text-mut block">العمر / الميلاد</span>
-                            <span class="font-extrabold">${escapeAttr(row.age || '-')} سنة (${escapeAttr(row.birth_day || '-')}/${escapeAttr(row.birth_month || '-')})</span>
-                        </div>
-                        <div class="p-3 rounded-2xl theme-surface">
-                            <span class="text-mut block">المرحلة الدراسية</span>
-                            <span class="font-extrabold">${escapeAttr(row.stage || '-')}</span>
-                        </div>
-                        <div class="p-3 rounded-2xl theme-surface">
-                            <span class="text-mut block">التفاصيل / المؤسسة</span>
-                            <span class="font-extrabold">${escapeAttr(row.school_detail || 'غير محدد')}</span>
-                        </div>
-                    </div>
-                </div>
-                ` : `
-                <div class="p-5 rounded-3xl theme-surface-alt flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
-                    <div>
-                        <span class="font-black">${escapeAttr(row.full_name)}</span>
-                        <span class="text-mut mx-2">•</span>
-                        <span class="font-mono text-purple-300" dir="ltr">${escapeAttr(row.application_number || '')}</span>
-                    </div>
-                    <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-200 font-extrabold">
-                        الحالة الحالية: ${escapeAttr(row.status || 'pending')}
-                    </span>
-                </div>
-                `}
+                ` : ''}
             </div>
             `;
         }
 
-        function renderTrackSection() {
+        function renderSubmittedView() {
+            const d = state.submittedData;
             return `
-            <div class="theme-surface rounded-3xl p-6 sm:p-8 space-y-6 animate-view">
-                <div class="border-b border-thm pb-4">
-                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">IRIS • STATUS & MEMBER PROFILE</span>
-                    <h2 class="text-xl sm:text-2xl font-black mt-0.5">${t('trackHeading')}</h2>
-                    <p class="text-xs sm:text-sm text-sec mt-1">${t('trackSub')}</p>
+            <div class="max-w-3xl mx-auto surface rounded-3xl p-6 sm:p-8 space-y-6 text-center">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-black">
+                    تم إرسال الطلب ✓
+                </span>
+                <h1 class="text-2xl font-black">${esc(d.full_name)}</h1>
+
+                <div class="p-4 rounded-2xl surface-alt space-y-1">
+                    <span class="text-xs text-[var(--text-muted)] block">رقم العضوية</span>
+                    <div dir="ltr" class="text-2xl sm:text-3xl font-black font-mono text-purple-300 select-all">
+                        ${esc(d.application_number)}
+                    </div>
                 </div>
 
-                <div class="flex flex-col sm:flex-row gap-3">
-                    <input type="text" dir="ltr" value="${escapeAttr(appState.trackQuery)}" oninput="appState.trackQuery = this.value" placeholder="${t('trackInputPlaceholder')}" class="flex-1 px-4 py-3.5 rounded-2xl theme-input text-sm text-start">
-                    <button type="button" ${appState.isTracking ? 'disabled' : ''} onclick="lookupApplicationStatus(appState.trackQuery)" class="btn-iris-royal px-7 py-3.5 rounded-2xl text-sm font-extrabold shrink-0">
-                        ${appState.isTracking ? t('trackingBtn') : t('trackBtn')}
+                ${renderIdCard(d, d.id_orientation || 'landscape')}
+
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button type="button" onclick="switchMode('profile')" class="btn-royal px-7 py-3 rounded-2xl text-sm font-black">
+                        ملفي الشخصي
+                    </button>
+                    <button type="button" onclick='downloadMemberInfo(${JSON.stringify(d).replace(/'/g, "&#39;")})' class="px-6 py-3 rounded-2xl surface-alt text-sm font-extrabold">
+                        ↓ تنزيل معلوماتي
+                    </button>
+                </div>
+            </div>
+            `;
+        }
+
+        function renderFormView() {
+            if (state.submittedData) {
+                return renderSubmittedView();
+            }
+
+            const f = state.form;
+            const e = state.checkedErrors ? validateForm().errors : {};
+
+            const days = [];
+            for (let i = 1; i <= 31; i++) {
+                days.push(`<option value="${i}" ${String(f.birthDay) === String(i) ? 'selected' : ''}>${i}</option>`);
+            }
+
+            return `
+            <div class="max-w-3xl mx-auto space-y-5">
+                <div class="grid grid-cols-3 gap-2.5">
+                    <button type="button" onclick="state.step = 1; render();" class="py-3 px-3 rounded-2xl text-xs sm:text-sm font-black ${state.step === 1 ? 'btn-royal' : 'surface'}">
+                        1. البيانات
+                    </button>
+                    <button type="button" onclick="state.step = 2; render();" class="py-3 px-3 rounded-2xl text-xs sm:text-sm font-black ${state.step === 2 ? 'btn-royal' : 'surface'}">
+                        2. الحساب والتحقق
+                    </button>
+                    <button type="button" onclick="state.step = 3; render();" class="py-3 px-3 rounded-2xl text-xs sm:text-sm font-black ${state.step === 3 ? 'btn-royal' : 'surface'}">
+                        3. الصورة والهوية
                     </button>
                 </div>
 
-                ${appState.trackMessage ? `
-                    <div class="p-4 rounded-2xl bg-rose-500/15 border border-rose-400/40 text-rose-200 text-xs sm:text-sm font-bold">
-                        ${escapeAttr(appState.trackMessage)}
-                    </div>
-                ` : ''}
-
-                ${appState.trackedRow ? renderTrackedStatusAndProfileCard() : ''}
-            </div>
-            `;
-        }
-
-        function renderJoinApp() {
-            const root = document.getElementById('join-app-root');
-            if (!root) return;
-
-            const isEn = appState.lang === 'en';
-            const validation = validateAllSteps();
-
-            const topSwitcherHtml = `
-            <div class="grid grid-cols-2 gap-3 mb-6">
-                <button type="button" onclick="switchMainTab('apply')" class="py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-black transition-all ${appState.activeTab === 'apply' ? 'btn-iris-royal' : 'theme-surface text-sec hover:border-purple-400'}">
-                    ${t('tabApply')}
-                </button>
-                <button type="button" onclick="switchMainTab('track')" class="py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-black transition-all ${appState.activeTab === 'track' ? 'btn-iris-royal' : 'theme-surface text-sec hover:border-purple-400'}">
-                    ${t('tabTrack')}
-                </button>
-            </div>
-            `;
-
-            if (appState.activeTab === 'track') {
-                root.innerHTML = `
-                <div class="max-w-4xl mx-auto animate-view">
-                    ${topSwitcherHtml}
-                    ${renderTrackSection()}
-                </div>
-                `;
-                return;
-            }
-
-            if (appState.submittedRecord && validation.allValid) {
-                root.innerHTML = `
-                <div class="max-w-4xl mx-auto animate-view">
-                    ${topSwitcherHtml}
-                    ${renderSubmittedConfirmationView(appState.submittedRecord, validation)}
-                </div>
-                `;
-                return;
-            }
-
-            const f = appState.form;
-            const cur = appState.currentStep;
-
-            const stepCards = [
-                { num: 1, short: t('step1Short'), title: t('step1Title'), valid: validation.step1.valid },
-                { num: 2, short: t('step2Short'), title: t('step2Title'), valid: validation.step2.valid },
-                { num: 3, short: t('step3Short'), title: t('step3Title'), valid: validation.step3.valid }
-            ];
-
-            const daysOptions = [];
-            for (let d = 1; d <= 31; d++) {
-                daysOptions.push(`<option value="${d}" ${String(f.birthDay) === String(d) ? 'selected' : ''}>${d}</option>`);
-            }
-
-            root.innerHTML = `
-            <div class="max-w-4xl mx-auto space-y-6 animate-view">
-                ${topSwitcherHtml}
-
-                <div class="theme-surface rounded-3xl p-6 sm:p-8 text-center">
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold mb-2">
-                        ${t('heroBadge')}
-                    </span>
-                    <h1 class="text-2xl sm:text-4xl font-black">${t('heroHeading')}</h1>
-                    <p class="text-xs sm:text-sm text-sec mt-2 max-w-2xl mx-auto leading-relaxed">
-                        ${t('heroSub')}
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    ${stepCards.map(sc => {
-                        const isCurrent = cur === sc.num;
-                        return `
-                        <button type="button" onclick="goToStep(${sc.num})" class="p-4 rounded-2xl text-start transition-all flex flex-col justify-between gap-2 ${isCurrent ? 'btn-iris-royal shadow-lg ring-2 ring-purple-300/60' : 'theme-surface hover:border-purple-400'}">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-xs font-black ${isCurrent ? 'text-white' : 'text-purple-700 dark:text-purple-200'}">${sc.short}</span>
-                                ${isCurrent
-                                    ? `<span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-extrabold">${sc.valid ? '✓' : `${sc.num} / 3`}</span>`
-                                    : renderStepStatusBadge(sc.valid)}
-                            </div>
-                            <span class="text-xs sm:text-sm font-extrabold leading-snug ${isCurrent ? 'text-white' : ''}">${sc.title}</span>
-                        </button>
-                        `;
-                    }).join('')}
-                </div>
-
-                ${appState.submitAttempted && !validation.allValid ? renderThreeStepsStatusCard(validation, false) : ''}
-
-                <div class="theme-surface rounded-3xl p-6 sm:p-8 space-y-6">
-                    ${cur === 1 ? `
-                    <div class="border-b border-thm pb-4 flex items-center justify-between gap-3">
-                        <div>
-                            <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">${t('step1Short')}</span>
-                            <h2 class="text-xl sm:text-2xl font-black mt-0.5">${t('step1Title')}</h2>
-                        </div>
-                        ${renderStepStatusBadge(validation.step1.valid)}
-                    </div>
-
+                <div class="surface rounded-3xl p-5 sm:p-7 space-y-5">
+                    ${state.step === 1 ? `
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-extrabold mb-1.5">${t('fullNameLabel')} <span class="text-rose-400">*</span></label>
-                            <input type="text" value="${escapeAttr(f.fullName)}" oninput="appState.form.fullName = this.value" placeholder="${t('fullNamePlaceholder')}" class="w-full px-4 py-3 rounded-2xl theme-input text-sm ${appState.submitAttempted && validation.step1.errors.fullName ? 'input-error' : ''}">
-                            ${appState.submitAttempted && validation.step1.errors.fullName ? `<p class="text-xs text-rose-400 font-bold mt-1">${escapeAttr(validation.step1.errors.fullName)}</p>` : ''}
+                            <label class="block text-xs font-extrabold mb-1.5">الاسم الكامل</label>
+                            <input type="text" value="${esc(f.fullName)}" oninput="state.form.fullName = this.value" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.fullName ? 'err' : ''}">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-extrabold mb-1.5">${t('ageLabel')} <span class="text-rose-400">*</span></label>
-                            <input type="number" min="15" max="85" value="${escapeAttr(f.age)}" oninput="appState.form.age = this.value" placeholder="${t('agePlaceholder')}" class="w-full px-4 py-3 rounded-2xl theme-input text-sm ${appState.submitAttempted && validation.step1.errors.age ? 'input-error' : ''}">
-                            ${appState.submitAttempted && validation.step1.errors.age ? `<p class="text-xs text-rose-400 font-bold mt-1">${escapeAttr(validation.step1.errors.age)}</p>` : ''}
+                            <label class="block text-xs font-extrabold mb-1.5">العمر</label>
+                            <input type="number" min="15" max="85" value="${esc(f.age)}" oninput="state.form.age = this.value" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.age ? 'err' : ''}">
                         </div>
 
-                        <div class="grid grid-cols-2 gap-2.5">
+                        <div class="grid grid-cols-2 gap-2">
                             <div>
-                                <label class="block text-xs font-extrabold mb-1.5">${t('birthMonthLabel')} <span class="text-rose-400">*</span></label>
-                                <select onchange="appState.form.birthMonth = this.value; renderJoinApp();" class="w-full px-3 py-3 rounded-2xl theme-input text-xs sm:text-sm ${appState.submitAttempted && validation.step1.errors.birthMonth ? 'input-error' : ''}">
-                                    <option value="">${t('birthMonthPlaceholder')}</option>
-                                    ${MONTHS_LIST.map(m => `<option value="${m.value}" ${f.birthMonth === m.value ? 'selected' : ''}>${isEn ? m.en : m.ar}</option>`).join('')}
+                                <label class="block text-xs font-extrabold mb-1.5">شهر الميلاد</label>
+                                <select onchange="state.form.birthMonth = this.value; render();" class="w-full px-3 py-3 rounded-2xl field text-sm ${e.birthMonth ? 'err' : ''}">
+                                    <option value="">اختر</option>
+                                    ${[1,2,3,4,5,6,7,8,9,10,11,12].map(m => `<option value="${m}" ${String(f.birthMonth) === String(m) ? 'selected' : ''}>${m}</option>`).join('')}
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-extrabold mb-1.5">${t('birthDayLabel')} <span class="text-rose-400">*</span></label>
-                                <select onchange="appState.form.birthDay = this.value; renderJoinApp();" class="w-full px-3 py-3 rounded-2xl theme-input text-xs sm:text-sm ${appState.submitAttempted && validation.step1.errors.birthDay ? 'input-error' : ''}">
-                                    <option value="">${t('birthDayPlaceholder')}</option>
-                                    ${daysOptions.join('')}
+                                <label class="block text-xs font-extrabold mb-1.5">يوم الميلاد</label>
+                                <select onchange="state.form.birthDay = this.value; render();" class="w-full px-3 py-3 rounded-2xl field text-sm ${e.birthDay ? 'err' : ''}">
+                                    <option value="">اختر</option>
+                                    ${days.join('')}
                                 </select>
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-extrabold mb-1.5">${t('govLabel')} <span class="text-rose-400">*</span></label>
-                            <select onchange="appState.form.governorate = this.value; renderJoinApp();" class="w-full px-4 py-3 rounded-2xl theme-input text-sm ${appState.submitAttempted && validation.step1.errors.governorate ? 'input-error' : ''}">
-                                <option value="">${t('govPlaceholder')}</option>
-                                ${IRAQ_GOVERNORATES.map(g => `<option value="${escapeAttr(g)}" ${f.governorate === g ? 'selected' : ''}>${escapeAttr(g)}</option>`).join('')}
+                            <label class="block text-xs font-extrabold mb-1.5">المحافظة</label>
+                            <select onchange="state.form.governorate = this.value; render();" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.governorate ? 'err' : ''}">
+                                <option value="">اختر المحافظة</option>
+                                ${GOVERNORATES.map(g => `<option value="${esc(g)}" ${f.governorate === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}
                             </select>
-                            ${appState.submitAttempted && validation.step1.errors.governorate ? `<p class="text-xs text-rose-400 font-bold mt-1">${escapeAttr(validation.step1.errors.governorate)}</p>` : ''}
                         </div>
 
                         <div>
-                            <label class="block text-xs font-extrabold mb-1.5">${t('areaLabel')} <span class="text-rose-400">*</span></label>
-                            <input type="text" value="${escapeAttr(f.area)}" oninput="appState.form.area = this.value" placeholder="${t('areaPlaceholder')}" class="w-full px-4 py-3 rounded-2xl theme-input text-sm ${appState.submitAttempted && validation.step1.errors.area ? 'input-error' : ''}">
-                            ${appState.submitAttempted && validation.step1.errors.area ? `<p class="text-xs text-rose-400 font-bold mt-1">${escapeAttr(validation.step1.errors.area)}</p>` : ''}
+                            <label class="block text-xs font-extrabold mb-1.5">المنطقة</label>
+                            <input type="text" value="${esc(f.area)}" oninput="state.form.area = this.value" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.area ? 'err' : ''}">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-extrabold mb-1.5">${t('landmarkLabel')} <span class="text-rose-400">*</span></label>
-                            <input type="text" value="${escapeAttr(f.landmark)}" oninput="appState.form.landmark = this.value" placeholder="${t('landmarkPlaceholder')}" class="w-full px-4 py-3 rounded-2xl theme-input text-sm ${appState.submitAttempted && validation.step1.errors.landmark ? 'input-error' : ''}">
-                            ${appState.submitAttempted && validation.step1.errors.landmark ? `<p class="text-xs text-rose-400 font-bold mt-1">${escapeAttr(validation.step1.errors.landmark)}</p>` : ''}
+                            <label class="block text-xs font-extrabold mb-1.5">أقرب نقطة دالة</label>
+                            <input type="text" value="${esc(f.landmark)}" oninput="state.form.landmark = this.value" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.landmark ? 'err' : ''}">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-extrabold mb-1.5">${t('phoneLabel')} <span class="text-rose-400">*</span></label>
-                            <input type="tel" dir="ltr" maxlength="11" value="${escapeAttr(f.phone)}" oninput="appState.form.phone = this.value" placeholder="${t('phonePlaceholder')}" class="w-full px-4 py-3 rounded-2xl theme-input text-sm text-start ${appState.submitAttempted && validation.step1.errors.phone ? 'input-error' : ''}">
-                            ${appState.submitAttempted && validation.step1.errors.phone ? `<p class="text-xs text-rose-400 font-bold mt-1">${escapeAttr(validation.step1.errors.phone)}</p>` : ''}
+                            <label class="block text-xs font-extrabold mb-1.5">رقم الهاتف</label>
+                            <input type="tel" dir="ltr" maxlength="11" value="${esc(f.phone)}" oninput="state.form.phone = this.value" placeholder="07XXXXXXXXX" class="w-full px-4 py-3 rounded-2xl field text-sm text-start ${e.phone ? 'err' : ''}">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-extrabold mb-1.5">${t('stageLabel')} <span class="text-rose-400">*</span></label>
-                            <select onchange="appState.form.stage = this.value; renderJoinApp();" class="w-full px-4 py-3 rounded-2xl theme-input text-xs sm:text-sm ${appState.submitAttempted && validation.step1.errors.stage ? 'input-error' : ''}">
-                                <option value="">${t('stagePlaceholder')}</option>
-                                ${EDUCATION_STAGES.map(st => `<option value="${escapeAttr(st.value)}" ${f.stage === st.value ? 'selected' : ''}>${isEn ? st.en : st.ar}</option>`).join('')}
+                            <label class="block text-xs font-extrabold mb-1.5">المرحلة الدراسية</label>
+                            <select onchange="state.form.stage = this.value; render();" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.stage ? 'err' : ''}">
+                                <option value="">اختر المرحلة</option>
+                                ${STAGES.map(s => `<option value="${esc(s)}" ${f.stage === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
                             </select>
-                            ${appState.submitAttempted && validation.step1.errors.stage ? `<p class="text-xs text-rose-400 font-bold mt-1">${escapeAttr(validation.step1.errors.stage)}</p>` : ''}
                         </div>
 
                         <div>
-                            <label class="block text-xs font-extrabold mb-1.5">${t('schoolDetailLabel')}</label>
-                            <input type="text" value="${escapeAttr(f.schoolDetail)}" oninput="appState.form.schoolDetail = this.value" placeholder="${t('schoolDetailPlaceholder')}" class="w-full px-4 py-3 rounded-2xl theme-input text-sm">
+                            <label class="block text-xs font-extrabold mb-1.5">الكلية / الإعدادية (اختياري)</label>
+                            <input type="text" value="${esc(f.schoolDetail)}" oninput="state.form.schoolDetail = this.value" class="w-full px-4 py-3 rounded-2xl field text-sm">
                         </div>
 
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-extrabold mb-1.5">${t('whyJoinLabel')} <span class="text-rose-400">*</span></label>
-                            <textarea rows="3" oninput="appState.form.whyJoin = this.value" placeholder="${t('whyJoinPlaceholder')}" class="w-full px-4 py-3 rounded-2xl theme-input text-sm leading-relaxed ${appState.submitAttempted && validation.step1.errors.whyJoin ? 'input-error' : ''}">${escapeAttr(f.whyJoin)}</textarea>
-                            ${appState.submitAttempted && validation.step1.errors.whyJoin ? `<p class="text-xs text-rose-400 font-bold mt-1">${escapeAttr(validation.step1.errors.whyJoin)}</p>` : ''}
+                            <label class="block text-xs font-extrabold mb-1.5">سبب الانضمام</label>
+                            <textarea rows="3" oninput="state.form.whyJoin = this.value" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.whyJoin ? 'err' : ''}">${esc(f.whyJoin)}</textarea>
                         </div>
                     </div>
 
-                    <div class="pt-4 border-t border-thm flex items-center justify-end">
-                        <button type="button" onclick="goToStep(2)" class="btn-iris-royal px-7 py-3 rounded-2xl text-sm font-extrabold flex items-center gap-2">
-                            <span>${t('nextStepBtn')}</span>
-                            <span>${isEn ? '→' : '←'}</span>
+                    <div class="flex justify-end pt-2">
+                        <button type="button" onclick="state.step = 2; render();" class="btn-royal px-7 py-3 rounded-2xl text-sm font-black">
+                            التالي ←
                         </button>
                     </div>
                     ` : ''}
 
-                    ${cur === 2 ? `
-                    <div class="border-b border-thm pb-4 flex items-center justify-between gap-3">
+                    ${state.step === 2 ? `
+                    <div class="space-y-4">
                         <div>
-                            <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">${t('step2Short')}</span>
-                            <h2 class="text-xl sm:text-2xl font-black mt-0.5">${t('step2Title')}</h2>
-                        </div>
-                        ${renderStepStatusBadge(validation.step2.valid)}
-                    </div>
-
-                    <div class="space-y-5">
-                        <div>
-                            <label class="block text-xs font-extrabold mb-1.5">${t('emailLabel')} <span class="text-rose-400">*</span></label>
-                            <input type="email" dir="ltr" value="${escapeAttr(f.email)}" oninput="appState.form.email = this.value" placeholder="${t('emailPlaceholder')}" class="w-full px-4 py-3 rounded-2xl theme-input text-sm text-start ${appState.submitAttempted && validation.step2.errors.email ? 'input-error' : ''}">
-                            ${appState.submitAttempted && validation.step2.errors.email ? `<p class="text-xs text-rose-400 font-bold mt-1">${escapeAttr(validation.step2.errors.email)}</p>` : ''}
+                            <label class="block text-xs font-extrabold mb-1.5">البريد الإلكتروني</label>
+                            <input type="email" dir="ltr" value="${esc(f.email)}" oninput="state.form.email = this.value" class="w-full px-4 py-3 rounded-2xl field text-sm text-start ${e.email ? 'err' : ''}">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-extrabold mb-1.5">${t('passwordLabel')} <span class="text-rose-400">*</span></label>
-                            <div class="relative">
-                                <input type="${appState.showPassword ? 'text' : 'password'}" dir="ltr" value="${escapeAttr(f.password)}" oninput="appState.form.password = this.value" placeholder="${t('passwordPlaceholder')}" class="w-full px-4 py-3 rounded-2xl theme-input text-sm text-start ${appState.submitAttempted && validation.step2.errors.password ? 'input-error' : ''}">
-                                <button type="button" onclick="appState.showPassword = !appState.showPassword; renderJoinApp();" class="absolute top-1/2 -translate-y-1/2 ${isEn ? 'right-3' : 'left-3'} px-2.5 py-1 rounded-xl theme-surface-alt text-xs font-bold text-purple-700 dark:text-purple-200">
-                                    ${appState.showPassword ? (isEn ? 'Hide' : 'إخفاء') : (isEn ? 'Show' : 'إظهار')}
-                                </button>
-                            </div>
-                            ${appState.submitAttempted && validation.step2.errors.password ? `<p class="text-xs text-rose-400 font-bold mt-1">${escapeAttr(validation.step2.errors.password)}</p>` : ''}
+                            <label class="block text-xs font-extrabold mb-1.5">كلمة السر</label>
+                            <input type="password" dir="ltr" value="${esc(f.password)}" oninput="state.form.password = this.value" class="w-full px-4 py-3 rounded-2xl field text-sm text-start ${e.password ? 'err' : ''}">
                         </div>
 
-                        <div class="p-5 rounded-3xl theme-surface-alt space-y-4">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="text-xs font-extrabold text-purple-700 dark:text-purple-200">${t('captchaBoxTitle')}</span>
-                                <div class="flex items-center gap-2">
-                                    <button type="button" onclick="autoFillVerificationCode()" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-400/30 text-xs font-extrabold">
-                                        ${t('captchaFillBtn')}
-                                    </button>
-                                    <button type="button" onclick="regenerateAutoCode()" class="px-3 py-1.5 rounded-xl theme-surface hover:border-purple-400 text-xs font-extrabold text-purple-700 dark:text-purple-200">
-                                        ↻ ${t('captchaNewBtn')}
-                                    </button>
+                        <div class="p-4 rounded-2xl surface-alt space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-extrabold">رمز التحقق</span>
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="state.form.enteredCode = state.form.autoCode; render();" class="px-3 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 text-xs font-extrabold">إدخال</button>
+                                    <button type="button" onclick="state.form.autoCode = genCode(); state.form.enteredCode = ''; render();" class="px-3 py-1 rounded-xl surface text-xs font-extrabold">تغيير</button>
                                 </div>
                             </div>
-
-                            <div dir="ltr" class="captcha-pattern py-4 px-6 rounded-2xl bg-purple-950/80 border border-purple-400/40 text-center select-none">
-                                <span class="text-3xl sm:text-4xl font-black tracking-[0.42em] text-white font-mono">
-                                    ${escapeAttr(f.autoCode)}
-                                </span>
+                            <div dir="ltr" class="py-3 rounded-xl bg-purple-950/90 text-center text-2xl font-black font-mono tracking-[0.35em] text-white">
+                                ${esc(f.autoCode)}
                             </div>
-
-                            <div>
-                                <label class="block text-xs font-extrabold mb-1.5">${t('captchaInputLabel')} <span class="text-rose-400">*</span></label>
-                                <input type="text" dir="ltr" maxlength="6" value="${escapeAttr(f.enteredCode)}" oninput="appState.form.enteredCode = this.value" placeholder="${t('captchaInputPlaceholder')}" class="w-full px-4 py-3 rounded-2xl theme-input text-base font-mono tracking-widest text-center ${appState.submitAttempted && validation.step2.errors.enteredCode ? 'input-error' : ''}">
-                                ${appState.submitAttempted && validation.step2.errors.enteredCode ? `<p class="text-xs text-rose-400 font-bold mt-1">${escapeAttr(validation.step2.errors.enteredCode)}</p>` : ''}
-                            </div>
+                            <input type="text" dir="ltr" maxlength="6" value="${esc(f.enteredCode)}" oninput="state.form.enteredCode = this.value" class="w-full px-4 py-3 rounded-2xl field text-center font-mono text-base ${e.enteredCode ? 'err' : ''}">
                         </div>
                     </div>
 
-                    <div class="pt-4 border-t border-thm flex items-center justify-between gap-3">
-                        <button type="button" onclick="goToStep(1)" class="px-5 py-3 rounded-2xl theme-surface-alt hover:border-purple-400 text-xs sm:text-sm font-extrabold text-sec flex items-center gap-2">
-                            <span>${isEn ? '←' : '→'}</span>
-                            <span>${t('prevStepBtn')}</span>
-                        </button>
-                        <button type="button" onclick="goToStep(3)" class="btn-iris-royal px-7 py-3 rounded-2xl text-sm font-extrabold flex items-center gap-2">
-                            <span>${t('nextStepBtn')}</span>
-                            <span>${isEn ? '→' : '←'}</span>
-                        </button>
+                    <div class="flex items-center justify-between pt-2">
+                        <button type="button" onclick="state.step = 1; render();" class="px-5 py-3 rounded-2xl surface-alt text-xs sm:text-sm font-extrabold">→ السابق</button>
+                        <button type="button" onclick="state.step = 3; render();" class="btn-royal px-7 py-3 rounded-2xl text-sm font-black">التالي ←</button>
                     </div>
                     ` : ''}
 
-                    ${cur === 3 ? `
-                    <div class="border-b border-thm pb-4 flex items-center justify-between gap-3">
-                        <div>
-                            <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">${t('step3Short')}</span>
-                            <h2 class="text-xl sm:text-2xl font-black mt-0.5">${t('step3Title')}</h2>
-                        </div>
-                        ${renderStepStatusBadge(validation.step3.valid)}
-                    </div>
-
+                    ${state.step === 3 ? `
                     <div class="space-y-5">
-                        <div class="p-4 rounded-2xl theme-surface-alt flex items-start gap-3">
-                            <span class="w-8 h-8 rounded-xl bg-white text-purple-900 font-black text-sm flex items-center justify-center shrink-0 shadow">ID</span>
-                            <div>
-                                <h3 class="text-sm font-black text-purple-700 dark:text-purple-200">${t('photoRuleTitle')}</h3>
-                                <p class="text-xs sm:text-sm text-sec mt-0.5 leading-relaxed">${t('photoRuleDesc')}</p>
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-2xl surface-alt">
+                            <input id="photo-file" type="file" accept="image/*" onchange="handlePhoto(this.files[0])" class="hidden">
+                            <button type="button" onclick="document.getElementById('photo-file').click()" class="btn-royal px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold">
+                                ${f.photoDataUrl ? 'تغيير الصورة الشخصية' : 'رفع الصورة الشخصية'}
+                            </button>
+
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold">شكل الهوية:</span>
+                                <button type="button" onclick="state.form.idOrientation = 'landscape'; render();" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${f.idOrientation === 'landscape' ? 'btn-royal' : 'surface'}">بالعرض</button>
+                                <button type="button" onclick="state.form.idOrientation = 'portrait'; render();" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${f.idOrientation === 'portrait' ? 'btn-royal' : 'surface'}">عامودي</button>
                             </div>
                         </div>
 
-                        <input id="personal-photo-input" type="file" accept="image/*" onchange="handlePhotoFileSelection(this.files[0])" class="hidden">
+                        ${e.photoDataUrl ? `<p class="text-xs text-rose-400 font-bold text-center">${esc(e.photoDataUrl)}</p>` : ''}
 
-                        ${!f.photoDataUrl ? `
-                        <div ondragover="event.preventDefault()" ondrop="event.preventDefault(); handlePhotoFileSelection(event.dataTransfer.files[0]);" class="border-2 border-dashed border-purple-400/60 rounded-3xl p-8 text-center space-y-4 hover:border-purple-400 transition-colors">
-                            <div class="w-20 h-24 mx-auto rounded-2xl bg-white border-2 border-purple-300 flex flex-col items-center justify-center text-purple-900 shadow-md">
-                                <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 3.134-7 7v1h14v-1c0-3.866-3.134-7-7-7z"/>
-                                </svg>
-                                <span class="text-[9px] font-black mt-1">WHITE BG</span>
-                            </div>
-                            <p class="text-xs sm:text-sm text-sec">${t('photoDropHint')}</p>
-                            <div class="flex flex-wrap items-center justify-center gap-2.5">
-                                <button type="button" onclick="document.getElementById('personal-photo-input').click()" class="btn-iris-royal px-6 py-3 rounded-2xl text-xs sm:text-sm font-extrabold">
-                                    ${t('photoUploadBtn')}
-                                </button>
-                                <button type="button" onclick="generateSampleWhiteBackgroundPhoto()" class="px-4 py-3 rounded-2xl theme-surface-alt hover:border-purple-400 text-xs font-extrabold text-purple-700 dark:text-purple-200">
-                                    ${t('photoSampleBtn')}
-                                </button>
-                            </div>
-                        </div>
-                        ` : `
-                        <div class="p-6 rounded-3xl theme-surface-alt flex flex-col items-center text-center space-y-4">
-                            <div class="w-40 h-48 rounded-2xl bg-white p-1.5 border-2 border-purple-400 shadow-xl overflow-hidden">
-                                <img src="${f.photoDataUrl}" alt="Personal Portrait" class="w-full h-full object-cover rounded-xl">
-                            </div>
-
-                            <span class="text-xs font-bold text-mut">${escapeAttr(f.photoFileName)}</span>
-
-                            ${f.photoWhiteScore >= 195 ? `
-                                <div class="px-4 py-2 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-extrabold">
-                                    ${t('photoBgOk')}
-                                </div>
-                            ` : `
-                                <div class="max-w-md p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs space-y-2.5">
-                                    <p class="font-bold leading-relaxed">${t('photoBgWarn')}</p>
-                                    <label class="flex items-center justify-center gap-2 cursor-pointer font-extrabold text-white">
-                                        <input type="checkbox" ${f.photoWhiteConfirmed ? 'checked' : ''} onchange="appState.form.photoWhiteConfirmed = this.checked; renderJoinApp();" class="w-4 h-4 accent-purple-500">
-                                        <span>${t('photoConfirmWhiteLabel')}</span>
-                                    </label>
-                                </div>
-                            `}
-
-                            <div class="flex flex-wrap items-center justify-center gap-2.5">
-                                <button type="button" onclick="document.getElementById('personal-photo-input').click()" class="px-4 py-2.5 rounded-2xl theme-surface hover:border-purple-400 text-xs font-extrabold text-purple-700 dark:text-purple-200">
-                                    ${t('photoReplaceBtn')}
-                                </button>
-                                <button type="button" onclick="removeUploadedPhoto()" class="px-4 py-2.5 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/30 text-xs font-extrabold">
-                                    ${t('photoRemoveBtn')}
-                                </button>
-                            </div>
-                        </div>
-                        `}
-
-                        ${appState.submitAttempted && (validation.step3.errors.photo || validation.step3.errors.photoConfirm) ? `
-                            <p class="text-xs text-rose-400 font-bold text-center">
-                                ${escapeAttr(validation.step3.errors.photo || validation.step3.errors.photoConfirm)}
-                            </p>
-                        ` : ''}
+                        ${renderIdCard({
+                            full_name: f.fullName.trim() || 'الاسم الكامل',
+                            role_title: 'الصفة (تُحدد عند القبول)',
+                            application_number: 'IRIS-2026-XXXX-XX',
+                            photo_path: f.photoDataUrl
+                        }, f.idOrientation)}
                     </div>
 
-                    <div class="pt-5 border-t border-thm flex flex-col sm:flex-row items-center justify-between gap-3">
-                        <button type="button" onclick="goToStep(2)" class="w-full sm:w-auto px-5 py-3 rounded-2xl theme-surface-alt hover:border-purple-400 text-xs sm:text-sm font-extrabold text-sec flex items-center justify-center gap-2">
-                            <span>${isEn ? '←' : '→'}</span>
-                            <span>${t('prevStepBtn')}</span>
-                        </button>
-
-                        <button type="button" ${appState.isSubmitting ? 'disabled' : ''} onclick="handleFinalSubmit()" class="w-full sm:w-auto btn-iris-royal px-9 py-3.5 rounded-2xl text-sm sm:text-base font-black shadow-xl">
-                            ${appState.isSubmitting ? t('submittingBtn') : `✓ ${t('submitAppBtn')}`}
+                    <div class="flex items-center justify-between pt-3">
+                        <button type="button" onclick="state.step = 2; render();" class="px-5 py-3 rounded-2xl surface-alt text-xs sm:text-sm font-extrabold">→ السابق</button>
+                        <button type="button" ${state.submitting ? 'disabled' : ''} onclick="submitApplication()" class="btn-royal px-8 py-3.5 rounded-2xl text-sm font-black">
+                            ${state.submitting ? 'جاري الإرسال...' : 'إرسال الطلب ✓'}
                         </button>
                     </div>
                     ` : ''}
@@ -1635,16 +916,19 @@
             `;
         }
 
-        (function initJoinPortal() {
-            const sunHost = document.getElementById('header-sun-host');
-            if (sunHost) {
-                sunHost.innerHTML = buildSunStarSvg('w-9 h-9', 3.4);
-            }
+        function render() {
+            const root = document.getElementById('app-root');
+            if (!root) return;
+            root.innerHTML = state.mode === 'profile' ? renderProfileView() : renderFormView();
+        }
+
+        (function init() {
+            const sun = document.getElementById('sun-header');
+            if (sun) sun.innerHTML = sunSvg('w-8 h-8', 3.2);
             applyTheme();
-            applyLanguage();
-            renderJoinApp();
-            if (appState.activeTab === 'track' && appState.trackQuery.trim()) {
-                lookupApplicationStatus(appState.trackQuery.trim(), true);
+            render();
+            if (state.mode === 'profile' && state.lookupInput.trim()) {
+                fetchProfile(state.lookupInput.trim(), true);
             }
         })();
     </script>
