@@ -752,21 +752,27 @@
                 return { ok: false, message: 'مكتبة Supabase غير مهيأة.' };
             }
 
+            const ageNum = Number(record.age);
+            const birthDayNum = Number(record.birthDay);
+
             const payload = {
-                application_id: record.id,
+                application_number: record.id,
                 full_name: record.fullName,
-                age: Number(record.age) || null,
-                birth_month: record.birthMonth,
-                birth_day: record.birthDay,
-                governorate: record.governorate,
-                area: record.area,
-                landmark: record.landmark,
+                email: record.email,
                 phone: record.phone,
+                governorate: record.governorate,
+                district: record.area,
+                adult_eligible: !Number.isNaN(ageNum) ? ageNum >= 18 : true,
+                consent: true,
+                status: 'pending',
+                age: !Number.isNaN(ageNum) ? ageNum : null,
+                birth_day: !Number.isNaN(birthDayNum) ? birthDayNum : null,
+                birth_month: record.birthMonth,
+                landmark: record.landmark,
                 stage: record.stage,
                 school_detail: record.schoolDetail || null,
                 why_join: record.whyJoin,
-                email: record.email,
-                photo_url: record.photoDataUrl || null
+                photo_path: record.photoDataUrl || null
             };
 
             const { error } = await irisSupabase
