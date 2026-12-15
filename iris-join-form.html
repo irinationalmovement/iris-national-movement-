@@ -107,7 +107,6 @@
             cursor: not-allowed;
         }
 
-        /* ==================== Touch 3D Flip Canvas Container ==================== */
         .id-flip-wrap {
             width: 100%;
             display: flex;
@@ -128,14 +127,14 @@
 
         .id-flip-card.is-landscape {
             width: 100%;
-            max-width: 600px;
-            aspect-ratio: 1000 / 630;
+            max-width: 620px;
+            aspect-ratio: 1536 / 1024;
         }
 
         .id-flip-card.is-portrait {
             width: 100%;
             max-width: 360px;
-            aspect-ratio: 680 / 1000;
+            aspect-ratio: 1024 / 1536;
         }
 
         .id-flip-card.flipped {
@@ -149,7 +148,7 @@
             height: 100%;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
-            border-radius: clamp(16px, 3vw, 28px);
+            border-radius: clamp(14px, 2.5vw, 24px);
             overflow: hidden;
             box-shadow: 0 18px 36px rgba(18, 6, 46, 0.45);
         }
@@ -167,7 +166,6 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-purple-500 selection:text-white">
 
-    <!-- ==================== Header ==================== -->
     <header class="sticky top-0 z-40 surface backdrop-blur-md">
         <div class="max-w-5xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
@@ -190,10 +188,8 @@
         </div>
     </header>
 
-    <!-- ==================== Main ==================== -->
     <main id="app-root" class="flex-1 py-6 px-3 sm:px-6"></main>
 
-    <!-- ==================== Toast ==================== -->
     <div id="toast" class="fixed bottom-5 left-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-2xl bg-[#2E1A5E] border border-purple-300/60 text-white text-xs sm:text-sm font-bold shadow-2xl">
         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
         <span id="toast-msg"></span>
@@ -205,6 +201,13 @@
         const TABLE_NAME = 'membership_applications';
         const STORAGE_SESSION_KEY = 'iris_member_session_v2';
         const STORAGE_APP_GATE_KEY = 'iris_app_installed_and_notified_v1';
+
+        const TEMPLATE_ASSETS = {
+            frontLand: './card-front-land.png',
+            backLand: './card-back-land.png',
+            frontPort: './card-front-port.png',
+            backPort: './card-back-port.png'
+        };
 
         const db = window.supabase
             ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
@@ -258,7 +261,6 @@
             return String(Math.floor(100000 + Math.random() * 900000));
         }
 
-        // Chassis-style ID containing 7 digits + letters with IRIS prefix
         function genChassisId() {
             const digits = [];
             for (let i = 0; i < 7; i++) {
@@ -270,6 +272,24 @@
             const l3 = letters.charAt(Math.floor(Math.random() * letters.length));
             const dStr = digits.join('');
             return `IRIS-${dStr.slice(0, 3)}${l1}${dStr.slice(3, 6)}${l2}${dStr.slice(6)}${l3}`;
+        }
+
+        function formatDateDDMMYYYY(d) {
+            const dd = String(d.getDate()).padStart(2, '0');
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const yyyy = String(d.getFullYear());
+            return `${dd} / ${mm} / ${yyyy}`;
+        }
+
+        function computeIssueAndExpiry(createdAtValue) {
+            const issueDate = createdAtValue ? new Date(createdAtValue) : new Date();
+            const validIssue = Number.isNaN(issueDate.getTime()) ? new Date() : issueDate;
+            const expiryDate = new Date(validIssue);
+            expiryDate.setFullYear(expiryDate.getFullYear() + 1);
+            return {
+                issueStr: formatDateDDMMYYYY(validIssue),
+                expiryStr: formatDateDDMMYYYY(expiryDate)
+            };
         }
 
         async function hashSecret(str) {
@@ -425,490 +445,164 @@
             render();
         }
 
-        /* ==================== High-Resolution Canvas Card Renderer ==================== */
-        function goldGrad(ctx, x0, y0, x1, y1) {
-            const g = ctx.createLinearGradient(x0, y0, x1, y1);
-            g.addColorStop(0, '#F6DC92');
-            g.addColorStop(0.45, '#D4A443');
-            g.addColorStop(1, '#8E6416');
-            return g;
-        }
-
-        function purpleGrad(ctx, x0, y0, x1, y1) {
-            const g = ctx.createLinearGradient(x0, y0, x1, y1);
-            g.addColorStop(0, '#4E169E');
-            g.addColorStop(0.55, '#2A0959');
-            g.addColorStop(1, '#14032E');
-            return g;
-        }
-
-        function drawSunEmblem(ctx, cx, cy, r) {
-            ctx.save();
-            ctx.translate(cx, cy);
-            const g = goldGrad(ctx, -r, -r, r, r);
-            ctx.strokeStyle = g;
-            ctx.fillStyle = g;
-            ctx.lineWidth = Math.max(2.5, r * 0.08);
-            ctx.lineJoin = 'round';
-
-            for (let i = 0; i < 8; i++) {
-                ctx.save();
-                ctx.rotate((i * Math.PI) / 4);
-                if (i % 2 === 0) {
-                    ctx.beginPath();
-                    ctx.moveTo(0, -r);
-                    ctx.lineTo(r * 0.16, -r * 0.42);
-                    ctx.lineTo(0, -r * 0.34);
-                    ctx.lineTo(-r * 0.16, -r * 0.42);
-                    ctx.closePath();
-                    ctx.stroke();
-                } else {
-                    ctx.beginPath();
-                    ctx.moveTo(0, -r * 0.38);
-                    ctx.bezierCurveTo(-r * 0.2, -r * 0.58, r * 0.18, -r * 0.75, -r * 0.04, -r * 0.92);
-                    ctx.bezierCurveTo(-r * 0.14, -r * 1.0, r * 0.12, -r * 1.02, r * 0.06, -r * 0.86);
-                    ctx.bezierCurveTo(r * 0.18, -r * 0.68, -r * 0.1, -r * 0.52, 0, -r * 0.38);
-                    ctx.stroke();
+        /* ==================== Exact Template Compositor ==================== */
+        const loadedTemplateCache = {};
+        function loadImageOnce(src) {
+            return new Promise((resolve) => {
+                if (!src) return resolve(null);
+                if (loadedTemplateCache[src]) {
+                    if (loadedTemplateCache[src].complete && loadedTemplateCache[src].naturalWidth > 0) {
+                        return resolve(loadedTemplateCache[src]);
+                    }
                 }
-                ctx.restore();
-            }
-
-            ctx.beginPath();
-            ctx.arc(0, 0, r * 0.34, 0, Math.PI * 2);
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.restore();
-        }
-
-        function drawZiggurat(ctx, x, y, w, h, alpha = 0.14) {
-            ctx.save();
-            ctx.globalAlpha = alpha;
-            ctx.fillStyle = '#2B1548';
-            const tiers = 4;
-            for (let t = 0; t < tiers; t++) {
-                const ratio = 0.34 + t * 0.22;
-                const tw = w * ratio;
-                const th = h / tiers;
-                const tx = x + (w - tw) / 2;
-                const ty = y + t * th;
-                ctx.fillRect(tx, ty, tw, th - 1);
-            }
-            const palms = [x + 12, x + w - 26];
-            palms.forEach((px) => {
-                ctx.beginPath();
-                ctx.moveTo(px, y + h);
-                ctx.quadraticCurveTo(px - 6, y + h * 0.55, px + 2, y + h * 0.32);
-                ctx.lineWidth = 3;
-                ctx.strokeStyle = '#2B1548';
-                ctx.stroke();
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    loadedTemplateCache[src] = img;
+                    resolve(img);
+                };
+                img.onerror = () => resolve(null);
+                img.src = src;
             });
-            ctx.restore();
         }
 
-        function drawBarcode(ctx, x, y, w, h) {
-            ctx.save();
-            ctx.fillStyle = '#1E0D38';
-            let cur = x;
-            const widths = [3, 2, 4, 2, 2, 5, 2, 3, 2, 4, 2, 2, 4, 3];
-            let idx = 0;
-            while (cur < x + w - 3) {
-                const bw = widths[idx % widths.length];
-                ctx.fillRect(cur, y, Math.min(bw, x + w - cur), h);
-                cur += bw + (idx % 2 === 0 ? 3 : 5);
-                idx++;
-            }
-            ctx.restore();
-        }
-
-        function drawRoundedRect(ctx, x, y, w, h, r) {
-            ctx.beginPath();
-            ctx.roundRect(x, y, w, h, r);
-        }
-
-        function drawHexBar(ctx, x, y, w, h) {
-            const cut = Math.min(18, h * 0.42);
+        function drawCover(ctx, img, x, y, w, h, radius) {
             ctx.save();
             ctx.beginPath();
-            ctx.moveTo(x + cut, y);
-            ctx.lineTo(x + w - cut, y);
-            ctx.lineTo(x + w, y + h / 2);
-            ctx.lineTo(x + w - cut, y + h);
-            ctx.lineTo(x + cut, y + h);
-            ctx.lineTo(x, y + h / 2);
-            ctx.closePath();
-            ctx.fillStyle = purpleGrad(ctx, x, y, x + w, y + h);
-            ctx.fill();
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = goldGrad(ctx, x, y, x + w, y + h);
-            ctx.stroke();
-            ctx.restore();
-        }
-
-        function drawBaseCardSurface(ctx, w, h, isPortrait) {
-            const bg = ctx.createLinearGradient(0, 0, w, h);
-            bg.addColorStop(0, '#FBF8F2');
-            bg.addColorStop(0.55, '#EFE9DD');
-            bg.addColorStop(1, '#E5DCC8');
-            ctx.fillStyle = bg;
-            ctx.fillRect(0, 0, w, h);
-
-            ctx.save();
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.24)';
-            for (let i = -h; i < w + h; i += 64) {
-                ctx.beginPath();
-                ctx.moveTo(i, 0);
-                ctx.lineTo(i + 28, 0);
-                ctx.lineTo(i - h + 28, h);
-                ctx.lineTo(i - h, h);
-                ctx.closePath();
-                ctx.fill();
-            }
-            ctx.restore();
-
-            ctx.save();
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(w * 0.26, 0);
-            ctx.lineTo(0, h * 0.34);
-            ctx.closePath();
-            ctx.fillStyle = purpleGrad(ctx, 0, 0, w * 0.25, h * 0.3);
-            ctx.fill();
-            ctx.lineWidth = 4;
-            ctx.strokeStyle = goldGrad(ctx, 0, 0, w * 0.25, h * 0.3);
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.moveTo(w, h);
-            ctx.lineTo(w * 0.7, h);
-            ctx.lineTo(w, h * 0.62);
-            ctx.closePath();
-            ctx.fillStyle = purpleGrad(ctx, w * 0.7, h * 0.6, w, h);
-            ctx.fill();
-            ctx.lineWidth = 4;
-            ctx.strokeStyle = goldGrad(ctx, w * 0.7, h * 0.6, w, h);
-            ctx.stroke();
-            ctx.restore();
-
-            ctx.save();
-            drawRoundedRect(ctx, 6, 6, w - 12, h - 12, isPortrait ? 34 : 32);
-            ctx.lineWidth = 6;
-            ctx.strokeStyle = goldGrad(ctx, 0, 0, w, h);
-            ctx.stroke();
-            ctx.restore();
-        }
-
-        function drawFrontLandscape(ctx, w, h, person, photoImg) {
-            drawBaseCardSurface(ctx, w, h, false);
-            drawZiggurat(ctx, w * 0.56, h * 0.52, w * 0.36, h * 0.38, 0.14);
-
-            const px = 38, py = 46, pw = 250, ph = 340;
-            ctx.save();
-            drawRoundedRect(ctx, px, py, pw, ph, 24);
-            ctx.fillStyle = '#D7DCE2';
-            ctx.fill();
+            ctx.roundRect(x, y, w, h, radius);
             ctx.clip();
-            if (photoImg && photoImg.complete && photoImg.naturalWidth > 0) {
-                const ir = photoImg.naturalWidth / photoImg.naturalHeight;
-                const fr = pw / ph;
-                let dw = pw, dh = ph, dx = px, dy = py;
-                if (ir > fr) {
-                    dw = ph * ir;
-                    dx = px - (dw - pw) / 2;
-                } else {
-                    dh = pw / ir;
-                    dy = py - (dh - ph) / 2;
-                }
-                ctx.drawImage(photoImg, dx, dy, dw, dh);
+            const ir = img.naturalWidth / img.naturalHeight;
+            const fr = w / h;
+            let dw = w, dh = h, dx = x, dy = y;
+            if (ir > fr) {
+                dw = h * ir;
+                dx = x - (dw - w) / 2;
             } else {
-                ctx.fillStyle = '#4B5563';
-                ctx.beginPath();
-                ctx.arc(px + pw / 2, py + ph * 0.36, 48, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.beginPath();
-                ctx.ellipse(px + pw / 2, py + ph * 0.82, 86, 68, 0, Math.PI, Math.PI * 2);
-                ctx.fill();
+                dh = w / ir;
+                dy = y - (dh - h) / 2;
             }
-            ctx.restore();
-
-            ctx.save();
-            drawRoundedRect(ctx, px, py, pw, ph, 24);
-            ctx.lineWidth = 5;
-            ctx.strokeStyle = goldGrad(ctx, px, py, px + pw, py + ph);
-            ctx.stroke();
-            ctx.restore();
-
-            const bx = 735, by = 0, bw = 135, bh = 225;
-            ctx.save();
-            ctx.beginPath();
-            ctx.moveTo(bx, by);
-            ctx.lineTo(bx + bw, by);
-            ctx.lineTo(bx + bw, bh - 34);
-            ctx.lineTo(bx + bw / 2, bh);
-            ctx.lineTo(bx, bh - 34);
-            ctx.closePath();
-            ctx.fillStyle = purpleGrad(ctx, bx, by, bx + bw, bh);
-            ctx.fill();
-            ctx.lineWidth = 4;
-            ctx.strokeStyle = goldGrad(ctx, bx, by, bx + bw, bh);
-            ctx.stroke();
-            drawSunEmblem(ctx, bx + bw / 2, bh * 0.46, 46);
-            ctx.restore();
-
-            ctx.save();
-            ctx.fillStyle = '#1E0D38';
-            ctx.textAlign = 'center';
-            ctx.font = '900 40px Cairo, sans-serif';
-            ctx.fillText('حركة إيرس الوطنية', 525, 92);
-
-            ctx.fillStyle = '#3E2C5C';
-            ctx.font = '700 20px Inter, sans-serif';
-            ctx.fillText('— Iris National Movement —', 525, 126);
-            ctx.restore();
-
-            const nameStr = String(person.full_name || 'الاسم');
-            drawHexBar(ctx, 320, 165, 380, 74);
-            ctx.save();
-            ctx.fillStyle = '#FFFFFF';
-            ctx.textAlign = 'center';
-            ctx.font = '800 30px Cairo, sans-serif';
-            ctx.fillText(nameStr, 510, 203);
-            ctx.fillStyle = '#F3D27A';
-            ctx.font = '600 14px Inter, sans-serif';
-            ctx.fillText('Name in English', 510, 227);
-            ctx.restore();
-
-            const roleStr = String(person.role_title || 'الصفة');
-            drawHexBar(ctx, 320, 256, 380, 74);
-            ctx.save();
-            ctx.fillStyle = '#FFFFFF';
-            ctx.textAlign = 'right';
-            ctx.font = '800 26px Cairo, sans-serif';
-            ctx.fillText('الصفة : ' + roleStr, 675, 294);
-            ctx.fillStyle = '#F3D27A';
-            ctx.font = '600 13px Inter, sans-serif';
-            ctx.fillText('Position', 675, 316);
-            ctx.restore();
-
-            const idStr = String(person.application_number || 'IRIS-000A000B0C');
-            ctx.save();
-            drawRoundedRect(ctx, 38, 422, 465, 76, 38);
-            ctx.fillStyle = '#FBF8F2';
-            ctx.fill();
-            ctx.lineWidth = 4;
-            ctx.strokeStyle = goldGrad(ctx, 38, 422, 503, 498);
-            ctx.stroke();
-            drawBarcode(ctx, 64, 438, 130, 44);
-
-            ctx.fillStyle = '#1E0D38';
-            ctx.textAlign = 'right';
-            ctx.font = '800 20px Cairo, sans-serif';
-            ctx.fillText('رقم العضوية', 475, 452);
-            ctx.fillStyle = '#3E2C5C';
-            ctx.font = '800 16px monospace';
-            ctx.fillText(idStr, 475, 480);
-            ctx.restore();
-
-            drawHexBar(ctx, 540, 428, 395, 64);
-            ctx.save();
-            ctx.fillStyle = '#F7DF94';
-            ctx.textAlign = 'center';
-            ctx.font = '800 24px Cairo, sans-serif';
-            ctx.fillText('— معاً .. لبناء وطن أقوى —', 737, 468);
+            ctx.drawImage(img, dx, dy, dw, dh);
             ctx.restore();
         }
 
-        function drawFrontPortrait(ctx, w, h, person, photoImg) {
-            drawBaseCardSurface(ctx, w, h, true);
-            drawZiggurat(ctx, w * 0.42, h * 0.68, w * 0.5, h * 0.24, 0.12);
-
-            ctx.save();
-            drawRoundedRect(ctx, w * 0.34, 0, w * 0.32, 34, 12);
-            ctx.fillStyle = goldGrad(ctx, 0, 0, w, 40);
-            ctx.fill();
-            ctx.restore();
-
-            const px = 42, py = 64, pw = 250, ph = 310;
-            ctx.save();
-            drawRoundedRect(ctx, px, py, pw, ph, 24);
-            ctx.fillStyle = '#D7DCE2';
-            ctx.fill();
-            ctx.clip();
-            if (photoImg && photoImg.complete && photoImg.naturalWidth > 0) {
-                const ir = photoImg.naturalWidth / photoImg.naturalHeight;
-                const fr = pw / ph;
-                let dw = pw, dh = ph, dx = px, dy = py;
-                if (ir > fr) {
-                    dw = ph * ir;
-                    dx = px - (dw - pw) / 2;
-                } else {
-                    dh = pw / ir;
-                    dy = py - (dh - ph) / 2;
-                }
-                ctx.drawImage(photoImg, dx, dy, dw, dh);
-            } else {
-                ctx.fillStyle = '#4B5563';
-                ctx.beginPath();
-                ctx.arc(px + pw / 2, py + ph * 0.36, 46, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.beginPath();
-                ctx.ellipse(px + pw / 2, py + ph * 0.82, 82, 64, 0, Math.PI, Math.PI * 2);
-                ctx.fill();
-            }
-            ctx.restore();
-
-            ctx.save();
-            drawRoundedRect(ctx, px, py, pw, ph, 24);
-            ctx.lineWidth = 5;
-            ctx.strokeStyle = goldGrad(ctx, px, py, px + pw, py + ph);
-            ctx.stroke();
-            ctx.restore();
-
-            const bx = 468, by = 0, bw = 135, bh = 225;
-            ctx.save();
-            ctx.beginPath();
-            ctx.moveTo(bx, by);
-            ctx.lineTo(bx + bw, by);
-            ctx.lineTo(bx + bw, bh - 34);
-            ctx.lineTo(bx + bw / 2, bh);
-            ctx.lineTo(bx, bh - 34);
-            ctx.closePath();
-            ctx.fillStyle = purpleGrad(ctx, bx, by, bx + bw, bh);
-            ctx.fill();
-            ctx.lineWidth = 4;
-            ctx.strokeStyle = goldGrad(ctx, bx, by, bx + bw, bh);
-            ctx.stroke();
-            drawSunEmblem(ctx, bx + bw / 2, bh * 0.46, 44);
-            ctx.restore();
-
-            ctx.save();
-            ctx.fillStyle = '#1E0D38';
-            ctx.textAlign = 'center';
-            ctx.font = '900 32px Cairo, sans-serif';
-            ctx.fillText('حركة إيرس الوطنية', 475, 272);
-            ctx.fillStyle = '#3E2C5C';
-            ctx.font = '700 17px Inter, sans-serif';
-            ctx.fillText('— Iris National Movement —', 475, 304);
-            ctx.restore();
-
-            const nameStr = String(person.full_name || 'الاسم');
-            drawHexBar(ctx, 42, 412, w - 84, 96);
-            ctx.save();
-            ctx.fillStyle = '#FFFFFF';
-            ctx.textAlign = 'center';
-            ctx.font = '900 38px Cairo, sans-serif';
-            ctx.fillText(nameStr, w / 2, 462);
-            ctx.fillStyle = '#F3D27A';
-            ctx.font = '600 16px Inter, sans-serif';
-            ctx.fillText('Name in English', w / 2, 492);
-            ctx.restore();
-
-            const roleStr = String(person.role_title || 'الصفة');
-            drawHexBar(ctx, 42, 535, w - 84, 86);
-            ctx.save();
-            ctx.fillStyle = '#FFFFFF';
-            ctx.textAlign = 'center';
-            ctx.font = '800 32px Cairo, sans-serif';
-            ctx.fillText('الصفة : ' + roleStr, w / 2, 588);
-            ctx.restore();
-
-            const idStr = String(person.application_number || 'IRIS-000A000B0C');
-            ctx.save();
-            drawRoundedRect(ctx, 42, 665, w - 84, 110, 26);
-            ctx.fillStyle = '#FBF8F2';
-            ctx.fill();
-            ctx.lineWidth = 4;
-            ctx.strokeStyle = goldGrad(ctx, 42, 665, w - 42, 775);
-            ctx.stroke();
-            drawBarcode(ctx, 70, 692, 130, 56);
-
-            ctx.fillStyle = '#1E0D38';
-            ctx.textAlign = 'right';
-            ctx.font = '900 26px Cairo, sans-serif';
-            ctx.fillText('رقم العضوية', w - 68, 710);
-            ctx.fillStyle = '#3E2C5C';
-            ctx.font = '800 18px monospace';
-            ctx.fillText(idStr, w - 68, 748);
-            ctx.restore();
-
-            ctx.save();
-            ctx.fillStyle = '#1E0D38';
-            ctx.textAlign = 'center';
-            ctx.font = '800 28px Cairo, sans-serif';
-            ctx.fillText('— معاً .. لبناء وطن أقوى —', w / 2, 855);
-            ctx.restore();
-        }
-
-        function drawBackSide(ctx, w, h, isPortrait) {
-            drawBaseCardSurface(ctx, w, h, isPortrait);
-            drawZiggurat(ctx, w * 0.08, h * 0.56, w * 0.36, h * 0.34, 0.16);
-
-            ctx.save();
-            ctx.globalAlpha = 0.12;
-            drawSunEmblem(ctx, w * 0.82, h * 0.52, isPortrait ? 90 : 120);
-            ctx.restore();
-
-            drawSunEmblem(ctx, w / 2, h * (isPortrait ? 0.24 : 0.27), isPortrait ? 76 : 72);
-
-            ctx.save();
-            ctx.fillStyle = '#1E0D38';
-            ctx.textAlign = 'center';
-            ctx.font = `900 ${isPortrait ? 46 : 52}px Cairo, sans-serif`;
-            ctx.fillText('حركة إيرس الوطنية', w / 2, h * (isPortrait ? 0.46 : 0.55));
-
-            ctx.fillStyle = '#2B1A48';
-            ctx.font = `700 ${isPortrait ? 24 : 26}px Inter, sans-serif`;
-            ctx.fillText('— Iris National Movement —', w / 2, h * (isPortrait ? 0.52 : 0.63));
-            ctx.restore();
-
-            const barW = isPortrait ? w - 90 : 540;
-            const barH = isPortrait ? 76 : 72;
-            const barX = (w - barW) / 2;
-            const barY = h * (isPortrait ? 0.78 : 0.72);
-            drawHexBar(ctx, barX, barY, barW, barH);
-
-            ctx.save();
-            ctx.fillStyle = '#FFFFFF';
-            ctx.textAlign = 'center';
-            ctx.font = `800 ${isPortrait ? 28 : 32}px Cairo, sans-serif`;
-            ctx.fillText('— معاً .. لبناء وطن أقوى —', w / 2, barY + barH * 0.64);
-            ctx.restore();
-        }
-
-        function mountCanvasCard(frontId, backId, person, orientation) {
+        async function renderCardOnCanvases(frontId, backId, person, orientation) {
             const frontCanvas = document.getElementById(frontId);
             const backCanvas = document.getElementById(backId);
             if (!frontCanvas || !backCanvas) return;
 
             const isPortrait = orientation === 'portrait';
-            const w = isPortrait ? 680 : 1000;
-            const h = isPortrait ? 1000 : 630;
+            const frontSrc = isPortrait ? TEMPLATE_ASSETS.frontPort : TEMPLATE_ASSETS.frontLand;
+            const backSrc = isPortrait ? TEMPLATE_ASSETS.backPort : TEMPLATE_ASSETS.backLand;
 
-            [frontCanvas, backCanvas].forEach((c) => {
-                c.width = w;
-                c.height = h;
-            });
+            const [frontImg, backImg, userImg] = await Promise.all([
+                loadImageOnce(frontSrc),
+                loadImageOnce(backSrc),
+                loadImageOnce(person.photo_path || '')
+            ]);
 
+            const nameStr = String(person.full_name || 'الاسم');
+            const roleStr = String(person.role_title || 'العضو');
+            const idStr = String(person.application_number || 'IRIS-000A000B0C');
+            const { issueStr, expiryStr } = computeIssueAndExpiry(person.created_at);
+
+            /* ---- Front Canvas ---- */
+            const fw = frontImg && frontImg.naturalWidth ? frontImg.naturalWidth : (isPortrait ? 1024 : 1536);
+            const fh = frontImg && frontImg.naturalHeight ? frontImg.naturalHeight : (isPortrait ? 1536 : 1024);
+            frontCanvas.width = fw;
+            frontCanvas.height = fh;
             const fCtx = frontCanvas.getContext('2d');
+
+            if (frontImg) {
+                fCtx.drawImage(frontImg, 0, 0, fw, fh);
+            } else {
+                fCtx.fillStyle = '#0B3B2C';
+                fCtx.fillRect(0, 0, fw, fh);
+            }
+
+            if (!isPortrait) {
+                if (userImg) {
+                    drawCover(fCtx, userImg, fw * 0.088, fh * 0.148, fw * 0.253, fh * 0.562, fw * 0.022);
+                }
+                fCtx.save();
+                fCtx.fillStyle = '#FFFFFF';
+                fCtx.textAlign = 'center';
+                fCtx.font = `900 ${Math.round(fw * 0.029)}px Cairo, sans-serif`;
+                fCtx.fillText(nameStr, fw * 0.545, fh * 0.455);
+
+                fCtx.font = `800 ${Math.round(fw * 0.024)}px Cairo, sans-serif`;
+                fCtx.fillText(roleStr, fw * 0.565, fh * 0.625);
+
+                fCtx.fillStyle = '#0D3326';
+                fCtx.font = `800 ${Math.round(fw * 0.017)}px monospace`;
+                fCtx.fillText(idStr, fw * 0.405, fh * 0.878);
+                fCtx.restore();
+            } else {
+                if (userImg) {
+                    drawCover(fCtx, userImg, fw * 0.095, fh * 0.165, fw * 0.375, fh * 0.295, fw * 0.028);
+                }
+                fCtx.save();
+                fCtx.fillStyle = '#FFFFFF';
+                fCtx.textAlign = 'center';
+                fCtx.font = `900 ${Math.round(fw * 0.044)}px Cairo, sans-serif`;
+                fCtx.fillText(nameStr, fw * 0.5, fh * 0.555);
+
+                fCtx.font = `800 ${Math.round(fw * 0.035)}px Cairo, sans-serif`;
+                fCtx.fillText(roleStr, fw * 0.53, fh * 0.675);
+
+                fCtx.fillStyle = '#0D3326';
+                fCtx.font = `800 ${Math.round(fw * 0.023)}px monospace`;
+                fCtx.fillText(idStr, fw * 0.61, fh * 0.825);
+                fCtx.restore();
+            }
+
+            /* ---- Back Canvas ---- */
+            const bw = backImg && backImg.naturalWidth ? backImg.naturalWidth : (isPortrait ? 1024 : 1536);
+            const bh = backImg && backImg.naturalHeight ? backImg.naturalHeight : (isPortrait ? 1536 : 1024);
+            backCanvas.width = bw;
+            backCanvas.height = bh;
             const bCtx = backCanvas.getContext('2d');
 
-            const paint = (img) => {
-                if (isPortrait) {
-                    drawFrontPortrait(fCtx, w, h, person, img);
-                } else {
-                    drawFrontLandscape(fCtx, w, h, person, img);
-                }
-                drawBackSide(bCtx, w, h, isPortrait);
-            };
+            if (backImg) {
+                bCtx.drawImage(backImg, 0, 0, bw, bh);
+            } else {
+                bCtx.fillStyle = '#F7F4EC';
+                bCtx.fillRect(0, 0, bw, bh);
+            }
 
-            paint(null);
+            if (!isPortrait) {
+                // Back landscape table values on the left side
+                bCtx.save();
+                bCtx.fillStyle = '#0D3326';
+                bCtx.textAlign = 'left';
+                bCtx.font = `800 ${Math.round(bw * 0.017)}px Cairo, sans-serif`;
+                bCtx.fillText(nameStr, bw * 0.145, bh * 0.422);
+                bCtx.fillText(roleStr, bw * 0.145, bh * 0.482);
 
-            if (person.photo_path) {
-                const img = new Image();
-                img.onload = () => paint(img);
-                img.src = person.photo_path;
+                bCtx.font = `800 ${Math.round(bw * 0.015)}px monospace`;
+                bCtx.fillText(issueStr, bw * 0.145, bh * 0.542);
+                bCtx.fillText(expiryStr, bw * 0.145, bh * 0.602);
+
+                bCtx.textAlign = 'center';
+                bCtx.font = `800 ${Math.round(bw * 0.017)}px monospace`;
+                bCtx.fillText(idStr, bw * 0.355, bh * 0.785);
+                bCtx.restore();
+            } else {
+                // Back portrait table values on the left side
+                bCtx.save();
+                bCtx.fillStyle = '#0D3326';
+                bCtx.textAlign = 'left';
+                bCtx.font = `800 ${Math.round(bw * 0.024)}px Cairo, sans-serif`;
+                bCtx.fillText(nameStr, bw * 0.095, bh * 0.552);
+                bCtx.fillText(roleStr, bw * 0.095, bh * 0.596);
+
+                bCtx.font = `800 ${Math.round(bw * 0.021)}px monospace`;
+                bCtx.fillText(issueStr, bw * 0.095, bh * 0.640);
+                bCtx.fillText(expiryStr, bw * 0.095, bh * 0.684);
+
+                bCtx.textAlign = 'center';
+                bCtx.font = `800 ${Math.round(bw * 0.023)}px monospace`;
+                bCtx.fillText(idStr, bw * 0.34, bh * 0.752);
+                bCtx.restore();
             }
         }
 
@@ -1005,6 +699,7 @@
             const ageNum = Number(f.age);
             const dayNum = Number(f.birthDay);
             const passHash = await hashSecret(f.password);
+            const nowIso = new Date().toISOString();
 
             const payload = {
                 application_number: appNo,
@@ -1025,7 +720,8 @@
                 stage: f.stage,
                 school_detail: f.schoolDetail.trim() || null,
                 why_join: f.whyJoin.trim(),
-                photo_path: f.photoDataUrl
+                photo_path: f.photoDataUrl,
+                created_at: nowIso
             };
 
             const { error } = await db.from(TABLE_NAME).insert([payload]);
@@ -1114,6 +810,7 @@
         }
 
         function downloadMemberInfo(person) {
+            const { issueStr, expiryStr } = computeIssueAndExpiry(person.created_at);
             const infoText = [
                 '=========================================',
                 'حركة إيرس الوطنية - معلومات التسجيل والعضوية',
@@ -1122,6 +819,8 @@
                 `رقم العضوية (ID): ${person.application_number || ''}`,
                 `الحالة: ${person.status || 'pending'}`,
                 `الصفة: ${person.role_title || 'عضو'}`,
+                `تاريخ الإصدار: ${issueStr}`,
+                `تاريخ الانتهاء: ${expiryStr}`,
                 `البريد الإلكتروني: ${person.email || ''}`,
                 `رقم الهاتف: ${person.phone || ''}`,
                 `العمر: ${person.age || ''}`,
@@ -1198,6 +897,7 @@
             const st = String(row.status || '').toLowerCase();
             const isApproved = st === 'approved' || st === 'accepted';
             const isRejected = st === 'rejected';
+            const { issueStr, expiryStr } = computeIssueAndExpiry(row.created_at);
 
             return `
             <div class="max-w-3xl mx-auto surface rounded-3xl p-4 sm:p-7 space-y-5 text-center">
@@ -1240,6 +940,18 @@
                             <span class="font-extrabold font-mono" dir="ltr">${esc(row.application_number || '-')}</span>
                         </div>
                         <div class="p-3 rounded-xl surface">
+                            <span class="text-[var(--text-muted)] block">الصفة</span>
+                            <span class="font-extrabold">${esc(row.role_title || 'عضو')}</span>
+                        </div>
+                        <div class="p-3 rounded-xl surface">
+                            <span class="text-[var(--text-muted)] block">تاريخ الإصدار</span>
+                            <span class="font-extrabold font-mono" dir="ltr">${esc(issueStr)}</span>
+                        </div>
+                        <div class="p-3 rounded-xl surface">
+                            <span class="text-[var(--text-muted)] block">تاريخ الانتهاء</span>
+                            <span class="font-extrabold font-mono" dir="ltr">${esc(expiryStr)}</span>
+                        </div>
+                        <div class="p-3 rounded-xl surface">
                             <span class="text-[var(--text-muted)] block">المحافظة</span>
                             <span class="font-extrabold">${esc(row.governorate || '-')}</span>
                         </div>
@@ -1250,10 +962,6 @@
                         <div class="p-3 rounded-xl surface">
                             <span class="text-[var(--text-muted)] block">الهاتف</span>
                             <span class="font-extrabold" dir="ltr">${esc(row.phone || '-')}</span>
-                        </div>
-                        <div class="p-3 rounded-xl surface">
-                            <span class="text-[var(--text-muted)] block">الصفة</span>
-                            <span class="font-extrabold">${esc(row.role_title || 'عضو')}</span>
                         </div>
                     </div>
                     ` : ''}
@@ -1514,14 +1222,14 @@
             if (state.mode === 'profile' && state.profileRow) {
                 const st = String(state.profileRow.status || '').toLowerCase();
                 if (st === 'approved' || st === 'accepted') {
-                    mountCanvasCard('prof-front-cv', 'prof-back-cv', state.profileRow, state.profileRow._orientation || 'landscape');
+                    renderCardOnCanvases('prof-front-cv', 'prof-back-cv', state.profileRow, state.profileRow._orientation || 'landscape');
                 }
             } else if (state.submittedData) {
-                mountCanvasCard('sub-front-cv', 'sub-back-cv', state.submittedData, state.submittedData.id_orientation || 'landscape');
+                renderCardOnCanvases('sub-front-cv', 'sub-back-cv', state.submittedData, state.submittedData.id_orientation || 'landscape');
             } else if (state.step === 3 && state.installed && state.notificationsEnabled) {
-                mountCanvasCard('prev-front-cv', 'prev-back-cv', {
+                renderCardOnCanvases('prev-front-cv', 'prev-back-cv', {
                     full_name: state.form.fullName.trim() || 'الاسم',
-                    role_title: 'الصفة',
+                    role_title: 'العضو',
                     application_number: 'IRIS-000A000B0C',
                     photo_path: state.form.photoDataUrl
                 }, state.form.idOrientation);
