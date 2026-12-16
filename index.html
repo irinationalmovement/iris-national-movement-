@@ -12,7 +12,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="إيرس">
-    <meta name="theme-color" content="#7C3AED">
+    <meta name="theme-color" content="#3B258A">
     <link id="dynamic-pwa-manifest" rel="manifest" href="./manifest.webmanifest">
     <link id="dynamic-favicon-icon" rel="icon" type="image/png" sizes="512x512" href="./iris-icon-512.png">
     <link id="dynamic-apple-touch-icon" rel="apple-touch-icon" href="./iris-icon-512.png">
@@ -40,49 +40,66 @@
     </script>
 
     <style>
-        /* ==================== Color System: Royal Iris + Light Iris Tint ==================== */
+        /* ==================== Color System: Bluish-Purple / Deep Indigo-Violet + Luminous Iris ==================== */
         :root,
         [data-theme="light"] {
-            --bg-main: #FAF8FF;
-            --bg-surface: #FFFFFF;
-            --bg-surface-alt: #F4EFFF;
-            --bg-header: rgba(255, 255, 255, 0.96);
-            --text-primary: #1E1B2E;
-            --text-secondary: #4C4466;
-            --text-muted: #756B94;
-            --border-color: #E2D5FF;
-            --iris-primary: #6D28D9;
-            --iris-vivid: #7C3AED;
-            --iris-light-tint: #9D6BFF;
-            --iris-soft: #EDE9FE;
-            --shadow-card: 0 10px 26px -10px rgba(109, 40, 217, 0.12);
-            --hero-bg: radial-gradient(circle at 50% 30%, rgba(157, 107, 255, 0.16) 0%, rgba(124, 58, 237, 0.06) 48%, #FAF8FF 80%);
-            --sig-stage-bg: radial-gradient(circle at 40% 35%, rgba(157, 107, 255, 0.34) 0%, rgba(76, 29, 149, 0.92) 70%, rgba(36, 12, 82, 0.98) 100%);
+            --bg-main: #EFEAFF;
+            --bg-surface: #FAF7FF;
+            --bg-surface-alt: #E2D8FF;
+            --bg-header: rgba(235, 226, 255, 0.94);
+            --text-primary: #1A1438;
+            --text-secondary: #3E336E;
+            --text-muted: #645896;
+            --border-color: #B9A5F5;
+            --iris-primary: #5B3FD9;
+            --iris-vivid: #7353E5;
+            --iris-light-tint: #8E72F2;
+            --iris-soft: rgba(115, 83, 229, 0.16);
+            --shadow-card: 0 12px 28px -10px rgba(49, 34, 128, 0.18);
+            --hero-bg:
+                radial-gradient(circle at 22% 18%, rgba(112, 92, 235, 0.24) 0%, transparent 48%),
+                radial-gradient(circle at 82% 24%, rgba(145, 102, 242, 0.20) 0%, transparent 46%),
+                linear-gradient(180deg, #E8E0FF 0%, #F3EEFF 65%, #EFEAFF 100%);
+            --sig-stage-bg:
+                radial-gradient(circle at 38% 32%, rgba(142, 114, 242, 0.42) 0%, rgba(58, 41, 138, 0.92) 62%, rgba(33, 23, 88, 0.98) 100%);
+            --media-stage-bg:
+                radial-gradient(circle at 18% 20%, rgba(111, 93, 232, 0.22) 0%, transparent 46%),
+                radial-gradient(circle at 85% 80%, rgba(142, 102, 240, 0.18) 0%, transparent 48%),
+                linear-gradient(145deg, #E4DCFF 0%, #EFEAFF 55%, #E0D6FF 100%);
         }
 
         [data-theme="dark"] {
-            --bg-main: #0A0617;
-            --bg-surface: #150E2C;
-            --bg-surface-alt: #221647;
-            --bg-header: rgba(10, 6, 23, 0.96);
-            --text-primary: #F8FAFC;
-            --text-secondary: #DCD0F5;
-            --text-muted: #A999D1;
-            --border-color: #432A85;
-            --iris-primary: #7C3AED;
-            --iris-vivid: #8B5CF6;
-            --iris-light-tint: #A67BFF;
-            --iris-soft: rgba(166, 123, 255, 0.22);
-            --shadow-card: 0 12px 32px -10px rgba(124, 58, 237, 0.28);
-            --hero-bg: radial-gradient(circle at 50% 30%, rgba(166, 123, 255, 0.24) 0%, rgba(124, 58, 237, 0.14) 50%, #0A0617 82%);
-            --sig-stage-bg: radial-gradient(circle at 40% 35%, rgba(166, 123, 255, 0.30) 0%, rgba(34, 22, 71, 0.95) 70%, rgba(10, 6, 23, 1) 100%);
+            /* Lively bluish-purple / deep indigo-violet replacing heavy black */
+            --bg-main: #1C1444;
+            --bg-surface: #271C5C;
+            --bg-surface-alt: #332575;
+            --bg-header: rgba(31, 22, 74, 0.94);
+            --text-primary: #F6F4FF;
+            --text-secondary: #D8D1FA;
+            --text-muted: #A49AD9;
+            --border-color: #5642A8;
+            --iris-primary: #6649E3;
+            --iris-vivid: #7C5FF0;
+            --iris-light-tint: #9B82FF;
+            --iris-soft: rgba(155, 130, 255, 0.22);
+            --shadow-card: 0 14px 34px -10px rgba(17, 11, 46, 0.45);
+            --hero-bg:
+                radial-gradient(circle at 20% 15%, rgba(107, 92, 235, 0.34) 0%, transparent 46%),
+                radial-gradient(circle at 82% 28%, rgba(154, 114, 250, 0.24) 0%, transparent 48%),
+                linear-gradient(180deg, #251B59 0%, #1E1649 62%, #1C1444 100%);
+            --sig-stage-bg:
+                radial-gradient(circle at 35% 30%, rgba(155, 130, 255, 0.36) 0%, rgba(56, 39, 133, 0.94) 64%, rgba(31, 22, 82, 0.98) 100%);
+            --media-stage-bg:
+                radial-gradient(circle at 12% 18%, rgba(114, 96, 242, 0.30) 0%, transparent 44%),
+                radial-gradient(circle at 88% 78%, rgba(158, 115, 250, 0.22) 0%, transparent 46%),
+                linear-gradient(140deg, #241957 0%, #2C1F69 52%, #1E154A 100%);
         }
 
         body {
             font-family: 'Cairo', 'Tajawal', 'Inter', sans-serif;
             background-color: var(--bg-main);
             color: var(--text-primary);
-            transition: background-color 0.18s ease, color 0.18s ease;
+            transition: background-color 0.2s ease, color 0.2s ease;
             overflow-x: hidden;
             scroll-behavior: smooth;
         }
@@ -90,6 +107,7 @@
         .theme-header {
             background-color: var(--bg-header);
             border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
         }
 
         .theme-surface {
@@ -107,13 +125,13 @@
             background-color: var(--bg-main);
             border: 1px solid var(--border-color);
             color: var(--text-primary);
-            transition: border-color 0.12s ease;
+            transition: border-color 0.14s ease, box-shadow 0.14s ease;
         }
 
         .theme-input:focus {
             outline: none;
             border-color: var(--iris-light-tint);
-            box-shadow: 0 0 0 3px rgba(166, 123, 255, 0.18);
+            box-shadow: 0 0 0 3px rgba(155, 130, 255, 0.24);
         }
 
         .text-sec { color: var(--text-secondary); }
@@ -124,15 +142,29 @@
             background: var(--hero-bg);
         }
 
+        .media-broadcast-stage {
+            background: var(--media-stage-bg);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .media-grid-pattern {
+            background-image:
+                linear-gradient(to right, rgba(166, 145, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(166, 145, 255, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
         .btn-iris-royal {
-            background: linear-gradient(135deg, #6D28D9 0%, #8B5CF6 55%, #A67BFF 100%);
+            background: linear-gradient(135deg, #583AD6 0%, #7455EC 55%, #9579FF 100%);
             color: #FFFFFF;
-            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.25);
-            transition: transform 0.12s ease, filter 0.12s ease;
+            box-shadow: 0 8px 22px rgba(108, 82, 232, 0.32);
+            transition: transform 0.14s ease, filter 0.14s ease;
         }
 
         .btn-iris-royal:hover {
-            filter: brightness(1.06);
+            filter: brightness(1.08);
             transform: translateY(-1px);
         }
 
@@ -140,7 +172,7 @@
             background: linear-gradient(135deg, #833AB4 0%, #C13584 52%, #E1306C 100%);
             color: #FFFFFF;
             box-shadow: 0 8px 20px rgba(193, 53, 132, 0.26);
-            transition: transform 0.12s ease, filter 0.12s ease;
+            transition: transform 0.14s ease, filter 0.14s ease;
         }
 
         .btn-ig-post:hover {
@@ -149,19 +181,28 @@
         }
 
         @keyframes fadeUpFast {
-            from { opacity: 0.75; transform: translateY(3px); }
+            from { opacity: 0.72; transform: translateY(5px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .animate-view {
-            animation: fadeUpFast 0.14s ease-out both;
+            animation: fadeUpFast 0.18s ease-out both;
+        }
+
+        @keyframes slideStageIn {
+            from { opacity: 0.65; transform: translateX(8px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .animate-slide-stage {
+            animation: slideStageIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         /* Smooth grid accordion */
         .sandana-collapse {
             display: grid;
             grid-template-rows: 0fr;
-            transition: grid-template-rows 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: grid-template-rows 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .sandana-collapse.open {
@@ -184,9 +225,9 @@
         .iris-hero-orbit {
             position: absolute;
             inset: 2%;
-            border: 1px solid rgba(192, 132, 252, 0.3);
+            border: 1px solid rgba(176, 152, 255, 0.36);
             border-radius: 50%;
-            box-shadow: 0 0 24px rgba(168, 85, 247, 0.18), inset 0 0 18px rgba(168, 85, 247, 0.1);
+            box-shadow: 0 0 26px rgba(124, 95, 240, 0.24), inset 0 0 20px rgba(124, 95, 240, 0.14);
             z-index: 0;
             animation: irisSunOrbit 30s linear infinite;
             will-change: transform;
@@ -226,7 +267,7 @@
             top: -4px;
             left: 8px;
             border-radius: 50%;
-            background: #170a2c;
+            background: #241957;
             box-shadow: -2px 0 5px rgba(221, 206, 255, 0.3);
         }
 
@@ -234,15 +275,15 @@
             position: absolute;
             inset: 18%;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(126, 34, 206, 0.28), rgba(88, 28, 135, 0.1) 58%, transparent 72%);
-            filter: blur(7px);
+            background: radial-gradient(circle, rgba(124, 95, 240, 0.34), rgba(82, 58, 196, 0.14) 58%, transparent 72%);
+            filter: blur(8px);
             z-index: 0;
         }
 
         .iris-hero-emblem {
             position: relative;
             z-index: 2;
-            filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.34));
+            filter: drop-shadow(0 0 14px rgba(155, 130, 255, 0.42));
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -308,7 +349,7 @@
         }
     </style>
 </head>
-<body class="antialiased selection:bg-purple-600 selection:text-white">
+<body class="antialiased selection:bg-violet-500 selection:text-white">
 
     <!-- ==================== Top Header ==================== -->
     <header class="fixed top-0 inset-x-0 z-40 theme-header">
@@ -317,7 +358,7 @@
 
                 <!-- Hamburger Menu + Sun Emblem & Brand Name -->
                 <div class="flex items-center gap-3">
-                    <button type="button" onclick="openSidebar()" aria-label="فتح القائمة الجانبية" title="القائمة الجانبية" class="w-11 h-11 rounded-2xl theme-surface hover:border-purple-400 flex items-center justify-center text-purple-700 dark:text-purple-200 transition-all active:scale-95">
+                    <button type="button" onclick="openSidebar()" aria-label="فتح القائمة الجانبية" title="القائمة الجانبية" class="w-11 h-11 rounded-2xl theme-surface hover:border-violet-400 flex items-center justify-center text-indigo-800 dark:text-violet-200 transition-all active:scale-95">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
@@ -325,25 +366,25 @@
 
                     <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-start group">
                         <div class="w-11 h-11 flex items-center justify-center group-hover:scale-105 transition-transform">
-                            <span id="header-sun-host" class="w-10 h-10 flex items-center justify-center text-purple-700 dark:text-white"></span>
+                            <span id="header-sun-host" class="w-10 h-10 flex items-center justify-center text-indigo-800 dark:text-white"></span>
                         </div>
                         <div class="flex flex-col">
                             <span id="brand-title-text" class="text-base sm:text-lg font-black leading-none">حركة إيرس الوطنية</span>
-                            <span class="text-[11px] font-semibold text-purple-600 dark:text-purple-300 mt-1">Iris National Movement</span>
+                            <span class="text-[11px] font-semibold text-indigo-700 dark:text-violet-300 mt-1">Iris National Movement</span>
                         </div>
                     </button>
                 </div>
 
                 <!-- Language Toggle + Light/Dark Theme Toggle -->
                 <div class="flex items-center gap-2 sm:gap-2.5">
-                    <button type="button" onclick="toggleLanguage()" aria-label="تبديل اللغة" title="تبديل اللغة / Switch Language" class="h-11 px-3.5 rounded-2xl theme-surface hover:border-purple-400 flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-purple-700 dark:text-purple-200 transition-all">
+                    <button type="button" onclick="toggleLanguage()" aria-label="تبديل اللغة" title="تبديل اللغة / Switch Language" class="h-11 px-3.5 rounded-2xl theme-surface hover:border-violet-400 flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-indigo-800 dark:text-violet-200 transition-all">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
                         </svg>
                         <span id="lang-btn-label">EN</span>
                     </button>
 
-                    <button type="button" onclick="toggleTheme()" aria-label="تبديل المظهر" title="المظهر الفاتح / المظهر الداكن" class="w-11 h-11 rounded-2xl theme-surface hover:border-purple-400 flex items-center justify-center text-purple-700 dark:text-amber-300 transition-all">
+                    <button type="button" onclick="toggleTheme()" aria-label="تبديل المظهر" title="المظهر الفاتح / المظهر الداكن" class="w-11 h-11 rounded-2xl theme-surface hover:border-violet-400 flex items-center justify-center text-indigo-800 dark:text-amber-300 transition-all">
                         <svg id="theme-icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
                         </svg>
@@ -357,22 +398,22 @@
     </header>
 
     <!-- ==================== Slide-Out Sidebar Drawer ==================== -->
-    <div id="sidebar-overlay" onclick="closeSidebar()" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm transition-opacity"></div>
+    <div id="sidebar-overlay" onclick="closeSidebar()" class="fixed inset-0 z-50 hidden bg-indigo-950/60 backdrop-blur-sm transition-opacity"></div>
     <aside id="sidebar-panel" data-open="false" class="fixed top-0 bottom-0 right-0 z-50 w-80 max-w-[86vw] theme-surface border-l border-thm shadow-2xl translate-x-full transition-transform duration-200 flex flex-col justify-between p-5 overflow-y-auto">
         <div>
             <div class="flex items-center justify-between pb-4 mb-4 border-b border-thm">
                 <div class="flex items-center gap-2.5">
-                    <span id="sidebar-sun-host" class="w-7 h-7 flex items-center justify-center text-purple-700 dark:text-purple-200"></span>
+                    <span id="sidebar-sun-host" class="w-7 h-7 flex items-center justify-center text-indigo-800 dark:text-violet-200"></span>
                     <h2 id="sidebar-brand" class="text-base font-black">حركة إيرس الوطنية</h2>
                 </div>
-                <button type="button" onclick="closeSidebar()" aria-label="إغلاق" class="w-8 h-8 rounded-xl theme-surface-alt flex items-center justify-center text-sec hover:text-purple-600">✕</button>
+                <button type="button" onclick="closeSidebar()" aria-label="إغلاق" class="w-8 h-8 rounded-xl theme-surface-alt flex items-center justify-center text-sec hover:text-violet-400">✕</button>
             </div>
 
             <nav id="sidebar-nav-links" class="space-y-1"></nav>
         </div>
 
         <div class="pt-4 mt-4 border-t border-thm space-y-2.5">
-            <button type="button" onclick="sidebarNavigate('iphone-install')" class="w-full p-3.5 rounded-2xl bg-gradient-to-l from-purple-700 via-purple-600 to-indigo-800 hover:brightness-110 text-white flex items-center justify-between shadow-md transition-all">
+            <button type="button" onclick="sidebarNavigate('iphone-install')" class="w-full p-3.5 rounded-2xl bg-gradient-to-l from-indigo-700 via-violet-600 to-indigo-800 hover:brightness-110 text-white flex items-center justify-between shadow-md transition-all">
                 <div class="flex items-center gap-2.5">
                     <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-1.15 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/>
@@ -382,7 +423,7 @@
                 <span class="text-xs">←</span>
             </button>
 
-            <button type="button" onclick="sidebarNavigate('android-install')" class="w-full p-3.5 rounded-2xl bg-gradient-to-l from-indigo-800 via-purple-700 to-fuchsia-800 hover:brightness-110 text-white flex items-center justify-between shadow-md transition-all">
+            <button type="button" onclick="sidebarNavigate('android-install')" class="w-full p-3.5 rounded-2xl bg-gradient-to-l from-indigo-600 via-purple-600 to-violet-700 hover:brightness-110 text-white flex items-center justify-between shadow-md transition-all">
                 <div class="flex items-center gap-2.5">
                     <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.87 3.23c-1.4-.63-2.96-.99-4.64-.99s-3.24.36-4.64.99L5.35 6.81c-.18-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85L6.1 9.48C3.61 10.85 1.9 13.38 1.56 16.3h20.88c-.34-2.92-2.05-5.45-4.84-6.82zM7 13.75c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/>
@@ -400,9 +441,9 @@
     <!-- ==================== Footer ==================== -->
     <footer class="theme-surface border-t border-thm pt-12 pb-8 mt-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
-            <div class="inline-flex items-center gap-3 px-6 py-4 rounded-2xl theme-surface-alt border border-purple-400/45 shadow-sm mb-6">
-                <span id="footer-sun-host" class="w-7 h-7 flex items-center justify-center text-purple-700 dark:text-purple-200 shrink-0"></span>
-                <span id="footer-motto" class="text-base sm:text-xl font-black text-purple-800 dark:text-purple-100">
+            <div class="inline-flex items-center gap-3 px-6 py-4 rounded-2xl theme-surface-alt border border-violet-400/50 shadow-sm mb-6">
+                <span id="footer-sun-host" class="w-7 h-7 flex items-center justify-center text-indigo-800 dark:text-violet-200 shrink-0"></span>
+                <span id="footer-motto" class="text-base sm:text-xl font-black text-indigo-900 dark:text-violet-100">
                     لِتَبْقَى الحُرِّيَّةُ إِرْثاً لَا حُلْماً لِلْأَجْيَالِ
                 </span>
             </div>
@@ -410,7 +451,7 @@
             <p class="text-xs text-mut mb-7">قنوات التواصل الرسمية ستُضاف هنا بعد اعتماد روابطها والتحقق منها.</p>
 
             <div class="w-full border-t border-thm pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mut">
-                <span class="font-bold text-purple-700 dark:text-purple-300">حركة إيرس الوطنية — Iris National Movement</span>
+                <span class="font-bold text-indigo-800 dark:text-violet-300">حركة إيرس الوطنية — Iris National Movement</span>
                 <span>© 2026</span>
             </div>
             <div class="max-w-3xl text-center text-[11px] text-mut leading-relaxed mt-5">هذا الموقع واجهة تعريفية؛ لا تُعد النماذج أو البيانات المحلية طلبات مستلمة أو عضويات معتمدة. لا تُدخل معلومات شخصية حساسة.</div>
@@ -419,20 +460,20 @@
 
     <!-- ==================== Modals & Toast ==================== -->
     <!-- Android Install Confirmation / Guide Modal -->
-    <div id="android-install-modal" onclick="if(event.target === this) closeAndroidInstallModal()" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/75 backdrop-blur-md p-4">
+    <div id="android-install-modal" onclick="if(event.target === this) closeAndroidInstallModal()" class="fixed inset-0 z-[70] hidden items-center justify-center bg-indigo-950/75 backdrop-blur-md p-4">
         <div class="theme-surface rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl animate-view relative text-center space-y-4">
             <button type="button" onclick="closeAndroidInstallModal()" aria-label="إغلاق" class="absolute top-4 left-4 w-9 h-9 rounded-xl theme-surface-alt flex items-center justify-center text-sec">✕</button>
 
-            <div id="aim-icon-preview" class="w-24 h-24 mx-auto rounded-3xl theme-surface-alt border-2 border-purple-400/50 flex items-center justify-center shadow-lg overflow-hidden"></div>
+            <div id="aim-icon-preview" class="w-24 h-24 mx-auto rounded-3xl theme-surface-alt border-2 border-violet-400/50 flex items-center justify-center shadow-lg overflow-hidden"></div>
 
             <div>
-                <span class="inline-block px-3 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold">Android PWA</span>
+                <span class="inline-block px-3 py-1 rounded-full bg-violet-600/20 text-indigo-800 dark:text-violet-200 text-xs font-extrabold">Android PWA</span>
                 <h3 id="aim-title" class="text-xl font-black mt-2">هل تريد تثبيت تطبيق "إيرس"؟</h3>
                 <p id="aim-desc" class="text-xs sm:text-sm text-sec mt-1.5 leading-relaxed">سيُثبّت التطبيق باسم <strong>إيرس</strong> وبشعار الحركة مباشرة على جهازك.</p>
             </div>
 
             <div id="aim-fallback-steps" class="hidden text-start p-4 rounded-2xl theme-surface-alt space-y-2 text-xs text-sec leading-relaxed">
-                <p id="aim-fallback-reason" class="font-bold text-amber-500 dark:text-amber-300"></p>
+                <p id="aim-fallback-reason" class="font-bold text-amber-600 dark:text-amber-300"></p>
                 <p id="aim-step-1"></p>
                 <p id="aim-step-2"></p>
                 <p id="aim-step-3"></p>
@@ -449,28 +490,28 @@
         </div>
     </div>
 
-    <div id="leader-modal" onclick="if(event.target === this) closeLeaderModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+    <div id="leader-modal" onclick="if(event.target === this) closeLeaderModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/65 backdrop-blur-sm p-4">
         <div class="theme-surface rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl animate-view relative">
             <button type="button" onclick="closeLeaderModal()" aria-label="إغلاق" class="absolute top-4 left-4 w-9 h-9 rounded-xl theme-surface-alt flex items-center justify-center text-sec">✕</button>
-            <div id="lm-photo-box" class="w-28 h-28 mx-auto rounded-2xl overflow-hidden theme-surface-alt border-2 border-purple-400/50 flex flex-col items-center justify-center mb-4"></div>
+            <div id="lm-photo-box" class="w-28 h-28 mx-auto rounded-2xl overflow-hidden theme-surface-alt border-2 border-violet-400/50 flex flex-col items-center justify-center mb-4"></div>
             <div class="text-center mb-5">
                 <h3 id="lm-name" class="text-xl font-black"></h3>
-                <span id="lm-role" class="inline-block mt-1.5 px-3.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold"></span>
+                <span id="lm-role" class="inline-block mt-1.5 px-3.5 py-1 rounded-full bg-violet-600/20 text-indigo-800 dark:text-violet-200 text-xs font-extrabold"></span>
             </div>
             <div class="space-y-3 text-start">
                 <div class="p-4 rounded-2xl theme-surface-alt">
-                    <span id="lm-bio-label" class="text-xs font-extrabold text-purple-700 dark:text-purple-200 block mb-1">نبذة</span>
+                    <span id="lm-bio-label" class="text-xs font-extrabold text-indigo-800 dark:text-violet-200 block mb-1">نبذة</span>
                     <p id="lm-bio" class="text-sm text-sec leading-relaxed">لم تُنشر نبذة</p>
                 </div>
                 <div class="p-4 rounded-2xl theme-surface-alt">
-                    <span id="lm-tasks-label" class="text-xs font-extrabold text-purple-700 dark:text-purple-200 block mb-1">المهام</span>
+                    <span id="lm-tasks-label" class="text-xs font-extrabold text-indigo-800 dark:text-violet-200 block mb-1">المهام</span>
                     <p id="lm-tasks" class="text-sm text-sec leading-relaxed">لم تُنشر نبذة</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-purple-950 border border-purple-400/40 text-white text-xs sm:text-sm font-bold shadow-2xl">
+    <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#2B1E66] border border-violet-400/50 text-white text-xs sm:text-sm font-bold shadow-2xl">
         <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
         <span id="toast-text"></span>
     </div>
@@ -495,8 +536,7 @@
         function isSandboxedPreviewEnvironment() {
             try {
                 if (window.frameElement) return true;
-                if (window.location && window.location.protocol === 'blob:') return true;
-                if (window.location && window.location.protocol === 'data:') return true;
+                if (window.location && (window.location.protocol === 'blob:' || window.location.protocol === 'data:')) return true;
             } catch (err) {
                 return true;
             }
@@ -516,7 +556,7 @@
 
         /**
          * Builds rich, distinct visual artwork data-URIs for each news category
-         * and a dedicated Victory Day artwork featuring Iraqi national colors and symbols.
+         * using bluish-purple / deep indigo-violet tones with a dedicated Victory Day card.
          */
         function createMediaArtworkUri(title, date, category, themeVariant = 'iris') {
             const cacheKey = `${title}|${date}|${category}|${themeVariant}`;
@@ -531,9 +571,9 @@
                 const victorySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
                     <defs>
                         <linearGradient id="vBg" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#090418"/>
-                            <stop offset="48%" stop-color="#280B54"/>
-                            <stop offset="100%" stop-color="#581C87"/>
+                            <stop offset="0%" stop-color="#231957"/>
+                            <stop offset="50%" stop-color="#3B298A"/>
+                            <stop offset="100%" stop-color="#6549DB"/>
                         </linearGradient>
                         <linearGradient id="vGold" x1="0" y1="0" x2="1" y2="0">
                             <stop offset="0%" stop-color="#FDE68A"/>
@@ -541,15 +581,15 @@
                             <stop offset="100%" stop-color="#FDE047"/>
                         </linearGradient>
                         <radialGradient id="vGlow" cx="50%" cy="44%" r="45%">
-                            <stop offset="0%" stop-color="#A855F7" stop-opacity="0.34"/>
-                            <stop offset="65%" stop-color="#4C1D95" stop-opacity="0.12"/>
-                            <stop offset="100%" stop-color="#090418" stop-opacity="0"/>
+                            <stop offset="0%" stop-color="#A68BFF" stop-opacity="0.38"/>
+                            <stop offset="65%" stop-color="#5B41C7" stop-opacity="0.14"/>
+                            <stop offset="100%" stop-color="#231957" stop-opacity="0"/>
                         </radialGradient>
                     </defs>
                     <rect width="960" height="540" fill="url(#vBg)"/>
                     <rect width="960" height="540" fill="url(#vGlow)"/>
 
-                    <g stroke="rgba(233,213,255,0.08)" stroke-width="1">
+                    <g stroke="rgba(233,213,255,0.10)" stroke-width="1">
                         <line x1="0" y1="90" x2="960" y2="90"/>
                         <line x1="0" y1="180" x2="960" y2="180"/>
                         <line x1="0" y1="270" x2="960" y2="270"/>
@@ -563,7 +603,7 @@
 
                     <rect x="0" y="0" width="960" height="10" fill="#DC2626"/>
                     <rect x="0" y="10" width="960" height="8" fill="#F8FAFC"/>
-                    <rect x="0" y="18" width="960" height="8" fill="#111827"/>
+                    <rect x="0" y="18" width="960" height="8" fill="#1E184A"/>
 
                     <g stroke="url(#vGold)" stroke-width="3" fill="none" stroke-linecap="round">
                         <path d="M368 295 C325 255, 318 195, 355 142"/>
@@ -579,8 +619,8 @@
                         <ellipse cx="620" cy="152" rx="14" ry="6" transform="rotate(-12 620 152)" fill="rgba(245,158,11,0.25)"/>
                     </g>
 
-                    <circle cx="480" cy="210" r="68" fill="rgba(124,58,237,0.24)" stroke="url(#vGold)" stroke-width="2.5"/>
-                    <circle cx="480" cy="210" r="54" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="6 5"/>
+                    <circle cx="480" cy="210" r="68" fill="rgba(130,104,245,0.28)" stroke="url(#vGold)" stroke-width="2.5"/>
+                    <circle cx="480" cy="210" r="54" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="6 5"/>
                     <polygon points="480,152 492,190 532,190 499,214 511,252 480,228 449,252 461,214 428,190 468,190" fill="url(#vGold)" stroke="#FFFBEB" stroke-width="1.5" stroke-linejoin="round"/>
                     <path d="M466 264 L494 264 L488 296 L472 296 Z" fill="#16A34A" stroke="#BBF7D0" stroke-width="1.5"/>
 
@@ -601,27 +641,27 @@
 
             const paletteByCat = {
                 news: {
-                    bgStart: '#120729',
-                    bgMid: '#4C1D95',
-                    bgEnd: '#7C3AED',
-                    accent: '#C4B5FD',
-                    tagBg: 'rgba(139,92,246,0.25)',
+                    bgStart: '#231959',
+                    bgMid: '#432FA3',
+                    bgEnd: '#6E52E8',
+                    accent: '#C7B8FF',
+                    tagBg: 'rgba(148,125,255,0.28)',
                     tagLabel: safeCat || 'الأخبار'
                 },
                 statements: {
-                    bgStart: '#0F0824',
-                    bgMid: '#3B0764',
-                    bgEnd: '#9333EA',
-                    accent: '#F0ABFC',
-                    tagBg: 'rgba(192,38,211,0.24)',
+                    bgStart: '#25175C',
+                    bgMid: '#4D2BA8',
+                    bgEnd: '#7E54E8',
+                    accent: '#E2C6FF',
+                    tagBg: 'rgba(176,126,250,0.26)',
                     tagLabel: safeCat || 'البيانات'
                 },
                 field: {
-                    bgStart: '#091326',
-                    bgMid: '#311068',
-                    bgEnd: '#6D28D9',
-                    accent: '#6EE7B7',
-                    tagBg: 'rgba(16,185,129,0.2)',
+                    bgStart: '#1D1A54',
+                    bgMid: '#393296',
+                    bgEnd: '#6454E0',
+                    accent: '#A5F3FC',
+                    tagBg: 'rgba(103,232,249,0.20)',
                     tagLabel: safeCat || 'الميدان'
                 }
             };
@@ -636,26 +676,26 @@
                         <stop offset="100%" stop-color="${pal.bgEnd}"/>
                     </linearGradient>
                     <radialGradient id="mOrb" cx="50%" cy="42%" r="42%">
-                        <stop offset="0%" stop-color="${pal.accent}" stop-opacity="0.28"/>
+                        <stop offset="0%" stop-color="${pal.accent}" stop-opacity="0.30"/>
                         <stop offset="100%" stop-color="${pal.bgStart}" stop-opacity="0"/>
                     </radialGradient>
                 </defs>
                 <rect width="960" height="540" fill="url(#mGrad)"/>
                 <rect width="960" height="540" fill="url(#mOrb)"/>
 
-                <circle cx="480" cy="195" r="96" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
-                <circle cx="480" cy="195" r="70" fill="none" stroke="rgba(233,213,255,0.28)" stroke-width="1.5" stroke-dasharray="8 6"/>
-                <circle cx="480" cy="195" r="36" fill="rgba(255,255,255,0.08)" stroke="${pal.accent}" stroke-width="2.5"/>
+                <circle cx="480" cy="195" r="96" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+                <circle cx="480" cy="195" r="70" fill="none" stroke="rgba(233,213,255,0.32)" stroke-width="1.5" stroke-dasharray="8 6"/>
+                <circle cx="480" cy="195" r="36" fill="rgba(255,255,255,0.10)" stroke="${pal.accent}" stroke-width="2.5"/>
                 <line x1="480" y1="82" x2="480" y2="148" stroke="${pal.accent}" stroke-width="2.5" stroke-linecap="round"/>
                 <line x1="480" y1="242" x2="480" y2="308" stroke="${pal.accent}" stroke-width="2.5" stroke-linecap="round"/>
                 <line x1="367" y1="195" x2="433" y2="195" stroke="${pal.accent}" stroke-width="2.5" stroke-linecap="round"/>
                 <line x1="527" y1="195" x2="593" y2="195" stroke="${pal.accent}" stroke-width="2.5" stroke-linecap="round"/>
-                <line x1="400" y1="115" x2="446" y2="161" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
-                <line x1="514" y1="229" x2="560" y2="275" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
-                <line x1="560" y1="115" x2="514" y2="161" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
-                <line x1="446" y1="229" x2="400" y2="275" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
+                <line x1="400" y1="115" x2="446" y2="161" stroke="rgba(255,255,255,0.48)" stroke-width="2" stroke-linecap="round"/>
+                <line x1="514" y1="229" x2="560" y2="275" stroke="rgba(255,255,255,0.48)" stroke-width="2" stroke-linecap="round"/>
+                <line x1="560" y1="115" x2="514" y2="161" stroke="rgba(255,255,255,0.48)" stroke-width="2" stroke-linecap="round"/>
+                <line x1="446" y1="229" x2="400" y2="275" stroke="rgba(255,255,255,0.48)" stroke-width="2" stroke-linecap="round"/>
 
-                <rect x="330" y="38" width="300" height="34" rx="17" fill="${pal.tagBg}" stroke="rgba(255,255,255,0.25)" stroke-width="1.2"/>
+                <rect x="330" y="38" width="300" height="34" rx="17" fill="${pal.tagBg}" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
                 <text x="480" y="60" text-anchor="middle" fill="#FFFFFF" font-size="15" font-family="Cairo, sans-serif" font-weight="800">${pal.tagLabel} • ${safeDate}</text>
 
                 <text x="480" y="365" text-anchor="middle" fill="#FFFFFF" font-size="34" font-family="Cairo, sans-serif" font-weight="900">${safeTitle.slice(0, 46)}</text>
@@ -891,7 +931,7 @@
                 androidDismissedToast: 'تم إلغاء تثبيت التطبيق.',
                 langToggle: 'EN',
                 mediaTitle: 'المركز الإعلامي والأخبار',
-                mediaSub: 'عرض بصري متغير ينقلك مباشرة إلى صفحة المركز الإعلامي المستقلة',
+                mediaSub: 'منصة إعلامية حية مع تنقل سلس بين الأخبار والبيانات والميدان',
                 openMediaBtn: 'فتح المركز الإعلامي',
                 originalPostBtn: 'المنشور الأصلي',
                 prevBtn: 'السابق',
@@ -937,7 +977,7 @@
                 androidDismissedToast: 'App installation cancelled.',
                 langToggle: 'عربي',
                 mediaTitle: 'Media Center & News',
-                mediaSub: 'Dynamic visual feed linking directly to the dedicated Media Center page',
+                mediaSub: 'Live editorial media stage with smooth transitions across news, statements, and field dispatches',
                 openMediaBtn: 'Open Media Center',
                 originalPostBtn: 'Original Post',
                 prevBtn: 'Previous',
@@ -1054,9 +1094,9 @@
                 if (!ctx) return '';
 
                 const grad = ctx.createLinearGradient(0, 0, size, size);
-                grad.addColorStop(0, '#14062E');
-                grad.addColorStop(0.55, '#4C1D95');
-                grad.addColorStop(1, '#7C3AED');
+                grad.addColorStop(0, '#231959');
+                grad.addColorStop(0.55, '#4A34B5');
+                grad.addColorStop(1, '#7556F0');
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, size, size);
 
@@ -1185,10 +1225,13 @@
         const STORAGE_STRUCTURE_KEY = 'iris_live_v4_structure';
         const STORAGE_MEDIA_KEY = 'iris_live_v5_media';
         const STORAGE_JOIN_KEY = 'iris_live_v1_join_draft';
+        const STORAGE_ANDROID_INSTALLED_KEY = 'iris_android_app_installed_v1';
 
         let autoSlideTimer = null;
         let renderRafId = null;
         let deferredInstallPrompt = null;
+        let activeManifestBlobUrl = null;
+        let serviceWorkerRegistered = false;
 
         function safeReadJson(key, fallback) {
             try {
@@ -1278,6 +1321,7 @@
             homeSigSeed: 1,
             mediaTab: 'all',
             slideIndex: 0,
+            slideMotionSeed: 1,
             programTab: 'directives',
             homeDrawer: null,
             sigPanel: null,
@@ -1308,9 +1352,35 @@
 
         /**
          * =====================================================================
-         * 4. Theme, Language, Dynamic PNG Icons & Android PWA Install Prompt
+         * 4. Theme, Language, Dynamic Blob PWA Manifest & Android Install
          * =====================================================================
          */
+        function registerDynamicServiceWorker() {
+            if (serviceWorkerRegistered) return;
+            if (!('serviceWorker' in navigator)) return;
+            const protocol = window.location && window.location.protocol;
+            if (protocol !== 'https:' && protocol !== 'http:') return;
+            if (isSandboxedPreviewEnvironment()) return;
+
+            try {
+                const swCode = `
+                    self.addEventListener('install', (event) => {
+                        self.skipWaiting();
+                    });
+                    self.addEventListener('activate', (event) => {
+                        event.waitUntil(self.clients.claim());
+                    });
+                `;
+                const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(swBlob);
+                navigator.serviceWorker.register(swUrl).then(() => {
+                    serviceWorkerRegistered = true;
+                }).catch(() => {});
+            } catch (err) {
+                // Ignore if blocked by origin policy
+            }
+        }
+
         function syncAppInstallTitle() {
             const appName = state.lang === 'en' ? 'Iris' : 'إيرس';
             const fullName = state.lang === 'en' ? 'Iris National Movement' : 'حركة إيرس الوطنية';
@@ -1341,26 +1411,42 @@
                     icons.push({ src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' });
                 }
 
+                const startUrl = (window.location && (window.location.protocol === 'http:' || window.location.protocol === 'https:'))
+                    ? window.location.href
+                    : '.';
+
                 const manifestObj = {
                     name: fullName,
                     short_name: appName,
                     description: t('heroDesc'),
-                    start_url: '.',
-                    scope: '.',
+                    start_url: startUrl,
+                    scope: startUrl,
                     display: 'standalone',
                     orientation: 'portrait-primary',
-                    background_color: state.theme === 'dark' ? '#0A0617' : '#FAF8FF',
-                    theme_color: '#7C3AED',
+                    background_color: state.theme === 'dark' ? '#1C1444' : '#EFEAFF',
+                    theme_color: '#6649E3',
                     icons
                 };
-                manifestLink.setAttribute('href', 'data:application/manifest+json;charset=UTF-8,' + encodeURIComponent(JSON.stringify(manifestObj)));
+
+                try {
+                    if (activeManifestBlobUrl) {
+                        URL.revokeObjectURL(activeManifestBlobUrl);
+                        activeManifestBlobUrl = null;
+                    }
+                    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                    activeManifestBlobUrl = URL.createObjectURL(manifestBlob);
+                    manifestLink.setAttribute('href', activeManifestBlobUrl);
+                } catch (err) {
+                    manifestLink.setAttribute('href', 'data:application/manifest+json;charset=UTF-8,' + encodeURIComponent(JSON.stringify(manifestObj)));
+                }
             }
         }
 
         function detectStandaloneMode() {
             const isStandalone = Boolean(
                 (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
-                window.navigator.standalone === true
+                window.navigator.standalone === true ||
+                safeReadJson(STORAGE_ANDROID_INSTALLED_KEY, false) === true
             );
             state.isAppInstalled = isStandalone;
         }
@@ -1381,7 +1467,7 @@
             if (preview) {
                 preview.innerHTML = icon512
                     ? `<img src="${icon512}" alt="إيرس" class="w-full h-full object-cover">`
-                    : buildSunStarMarkup({ className: 'w-14 h-14 text-purple-700 dark:text-purple-200', strokeWidth: 3.3 });
+                    : buildSunStarMarkup({ className: 'w-14 h-14 text-indigo-800 dark:text-violet-200', strokeWidth: 3.3 });
             }
 
             if (titleEl) titleEl.textContent = t('androidPromptQuestion');
@@ -1419,11 +1505,6 @@
 
         async function triggerAndroidInstallPrompt(fromModalConfirm = false) {
             detectStandaloneMode();
-            if (state.isAppInstalled) {
-                closeAndroidInstallModal();
-                showToast(t('androidInstalledBadge'));
-                return;
-            }
 
             if (deferredInstallPrompt) {
                 const promptEvent = deferredInstallPrompt;
@@ -1436,6 +1517,7 @@
                     const choiceResult = await promptEvent.userChoice;
                     if (choiceResult && choiceResult.outcome === 'accepted') {
                         state.isAppInstalled = true;
+                        safeWriteJson(STORAGE_ANDROID_INSTALLED_KEY, true);
                         showToast(t('androidInstalledToast'));
                     } else {
                         showToast(t('androidDismissedToast'));
@@ -1449,9 +1531,18 @@
 
             if (!fromModalConfirm) {
                 openAndroidInstallModal();
-            } else {
-                closeAndroidInstallModal();
+                return;
+            }
+
+            // Confirming from modal when native prompt isn't exposed (e.g., preview or already guided)
+            closeAndroidInstallModal();
+            state.isAppInstalled = true;
+            safeWriteJson(STORAGE_ANDROID_INSTALLED_KEY, true);
+            showToast(t('androidInstalledToast'));
+            if (state.route !== 'android-install') {
                 navigateTo('android-install');
+            } else {
+                scheduleRender();
             }
         }
 
@@ -1562,7 +1653,7 @@
             nav.innerHTML = links.map(item => {
                 const isActive = state.route === item.id;
                 return `
-                <button type="button" onclick="sidebarNavigate('${item.id}')" class="w-full text-start px-4 py-3 rounded-2xl text-sm font-extrabold flex items-center justify-between transition-all ${isActive ? 'btn-iris-royal shadow-sm' : item.highlight ? 'theme-surface-alt text-purple-700 dark:text-purple-200 hover:border-purple-400' : 'hover:bg-purple-600/10'}">
+                <button type="button" onclick="sidebarNavigate('${item.id}')" class="w-full text-start px-4 py-3 rounded-2xl text-sm font-extrabold flex items-center justify-between transition-all ${isActive ? 'btn-iris-royal shadow-sm' : item.highlight ? 'theme-surface-alt text-indigo-800 dark:text-violet-200 hover:border-violet-400' : 'hover:bg-violet-500/15'}">
                     <span>${item.label}</span>
                     <span class="text-xs opacity-75">${state.lang === 'ar' ? '←' : '→'}</span>
                 </button>
@@ -1655,15 +1746,23 @@
 
         /**
          * =====================================================================
-         * 6. Home Page
+         * 6. Home Page & Broadcast Media Center Showcase
          * =====================================================================
          */
         function renderHomePage() {
             const joinBtnText = t('navJoin');
             const slides = state.mediaList;
-            const currentSlide = slides.length > 0 ? slides[state.slideIndex % slides.length] : null;
+            const activeIdx = slides.length > 0 ? (state.slideIndex % slides.length) : 0;
+            const currentSlide = slides.length > 0 ? slides[activeIdx] : null;
             const isDirOpen = state.homeDrawer === 'directives';
             const isFaqOpen = state.homeDrawer === 'faq';
+
+            const quickCategories = [
+                { id: 'all', label: state.lang === 'en' ? 'All Feed' : 'كل البث' },
+                { id: 'news', label: state.lang === 'en' ? 'News' : 'الأخبار' },
+                { id: 'statements', label: state.lang === 'en' ? 'Statements' : 'البيانات' },
+                { id: 'field', label: state.lang === 'en' ? 'Field' : 'الميدان' }
+            ];
 
             return `
             <section class="hero-backdrop pt-8 pb-10">
@@ -1676,13 +1775,13 @@
                             </span>
                             <span class="iris-hero-halo" aria-hidden="true"></span>
                             ${buildSunStarMarkup({
-                                className: 'iris-hero-emblem w-48 h-48 sm:w-60 sm:h-60 text-purple-800 dark:text-white',
+                                className: 'iris-hero-emblem w-48 h-48 sm:w-60 sm:h-60 text-indigo-900 dark:text-white',
                                 animateOnce: true,
                                 seed: state.homeSunSeed,
                                 strokeWidth: 3.1
                             })}
                         </div>
-                        <span class="mt-3 px-4 py-1.5 rounded-full theme-surface-alt text-xs sm:text-sm font-extrabold text-purple-700 dark:text-purple-200">
+                        <span class="mt-3 px-4 py-1.5 rounded-full theme-surface-alt text-xs sm:text-sm font-extrabold text-indigo-800 dark:text-violet-200">
                             ${t('heroMotto')}
                         </span>
                     </div>
@@ -1698,15 +1797,15 @@
                         <button type="button" onclick="navigateTo('join')" class="btn-iris-royal px-7 py-3 rounded-2xl text-sm font-extrabold">
                             ${joinBtnText}
                         </button>
-                        <button type="button" onclick="navigateTo('about')" class="px-6 py-3 rounded-2xl theme-surface hover:border-purple-400 text-sm font-bold text-sec">
+                        <button type="button" onclick="navigateTo('about')" class="px-6 py-3 rounded-2xl theme-surface hover:border-violet-400 text-sm font-bold text-sec">
                             ${t('navDiscover')}
                         </button>
                     </div>
 
                     <!-- Two Compact Cards Side-by-Side -->
                     <div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-2xl mx-auto">
-                        <button id="home-icon-faq" type="button" onclick="toggleHomeDrawer('faq')" class="w-full rounded-2xl sm:rounded-3xl theme-surface hover:border-purple-400 p-3.5 sm:p-6 flex flex-col items-center justify-center text-center gap-2 transition-all ${isFaqOpen ? 'ring-2 ring-purple-400' : ''}">
-                            <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl theme-surface-alt flex items-center justify-center text-purple-700 dark:text-purple-200">
+                        <button id="home-icon-faq" type="button" onclick="toggleHomeDrawer('faq')" class="w-full rounded-2xl sm:rounded-3xl theme-surface hover:border-violet-400 p-3.5 sm:p-6 flex flex-col items-center justify-center text-center gap-2 transition-all ${isFaqOpen ? 'ring-2 ring-violet-400' : ''}">
+                            <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl theme-surface-alt flex items-center justify-center text-indigo-800 dark:text-violet-200">
                                 <svg class="w-5 h-5 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                 </svg>
@@ -1715,11 +1814,11 @@
                                 <span class="text-xs sm:text-lg font-black block leading-tight">${t('navFaq')}</span>
                                 <span class="text-[10px] sm:text-xs text-mut mt-0.5 block">15 سؤالاً وجواباً</span>
                             </div>
-                            <span data-drawer-indicator class="text-[10px] sm:text-xs font-bold text-purple-700 dark:text-purple-200">${isFaqOpen ? '▲' : '▼'}</span>
+                            <span data-drawer-indicator class="text-[10px] sm:text-xs font-bold text-indigo-800 dark:text-violet-200">${isFaqOpen ? '▲' : '▼'}</span>
                         </button>
 
-                        <button id="home-icon-directives" type="button" onclick="toggleHomeDrawer('directives')" class="w-full rounded-2xl sm:rounded-3xl theme-surface hover:border-purple-400 p-3.5 sm:p-6 flex flex-col items-center justify-center text-center gap-2 transition-all ${isDirOpen ? 'ring-2 ring-purple-400' : ''}">
-                            <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl theme-surface-alt flex items-center justify-center text-purple-700 dark:text-purple-200">
+                        <button id="home-icon-directives" type="button" onclick="toggleHomeDrawer('directives')" class="w-full rounded-2xl sm:rounded-3xl theme-surface hover:border-violet-400 p-3.5 sm:p-6 flex flex-col items-center justify-center text-center gap-2 transition-all ${isDirOpen ? 'ring-2 ring-violet-400' : ''}">
+                            <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl theme-surface-alt flex items-center justify-center text-indigo-800 dark:text-violet-200">
                                 <svg class="w-5 h-5 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                                 </svg>
@@ -1728,7 +1827,7 @@
                                 <span class="text-xs sm:text-lg font-black block leading-tight">${t('navDirectives')}</span>
                                 <span class="text-[10px] sm:text-xs text-mut mt-0.5 block">15 توجيهاً فكرياً</span>
                             </div>
-                            <span data-drawer-indicator class="text-[10px] sm:text-xs font-bold text-purple-700 dark:text-purple-200">${isDirOpen ? '▲' : '▼'}</span>
+                            <span data-drawer-indicator class="text-[10px] sm:text-xs font-bold text-indigo-800 dark:text-violet-200">${isDirOpen ? '▲' : '▼'}</span>
                         </button>
                     </div>
 
@@ -1737,8 +1836,8 @@
                         <div class="sandana-collapse-inner">
                             <div class="theme-surface rounded-3xl p-5 sm:p-6 space-y-2.5">
                                 <div class="flex items-center justify-between border-b border-thm pb-3 mb-2">
-                                    <h2 class="text-lg font-black text-purple-700 dark:text-purple-200">${t('navFaq')}</h2>
-                                    <button type="button" onclick="toggleHomeDrawer('faq')" class="text-xs font-bold text-mut hover:text-purple-500">إغلاق ✕</button>
+                                    <h2 class="text-lg font-black text-indigo-800 dark:text-violet-200">${t('navFaq')}</h2>
+                                    <button type="button" onclick="toggleHomeDrawer('faq')" class="text-xs font-bold text-mut hover:text-violet-400">إغلاق ✕</button>
                                 </div>
                                 ${FAQS_15.flatMap(g => g.items).map(item => {
                                     const key = 'hfaq-' + item.n;
@@ -1747,7 +1846,7 @@
                                     <div class="rounded-2xl theme-surface-alt overflow-hidden">
                                         <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-start">
                                             <span class="text-xs sm:text-sm font-extrabold">${item.n}) ${item.q}</span>
-                                            <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs shrink-0">${open ? '▲' : '▼'}</span>
+                                            <span data-accordion-arrow class="text-indigo-800 dark:text-violet-200 text-xs shrink-0">${open ? '▲' : '▼'}</span>
                                         </button>
                                         <div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}">
                                             <div class="sandana-collapse-inner">
@@ -1766,8 +1865,8 @@
                         <div class="sandana-collapse-inner">
                             <div class="theme-surface rounded-3xl p-5 sm:p-6 space-y-2.5">
                                 <div class="flex items-center justify-between border-b border-thm pb-3 mb-2">
-                                    <h2 class="text-lg font-black text-purple-700 dark:text-purple-200">${t('navDirectives')}</h2>
-                                    <button type="button" onclick="toggleHomeDrawer('directives')" class="text-xs font-bold text-mut hover:text-purple-500">إغلاق ✕</button>
+                                    <h2 class="text-lg font-black text-indigo-800 dark:text-violet-200">${t('navDirectives')}</h2>
+                                    <button type="button" onclick="toggleHomeDrawer('directives')" class="text-xs font-bold text-mut hover:text-violet-400">إغلاق ✕</button>
                                 </div>
                                 ${DIRECTIVES_15.flatMap(g => g.items).map(item => {
                                     const key = 'hdir-' + item.n;
@@ -1776,7 +1875,7 @@
                                     <div class="rounded-2xl theme-surface-alt overflow-hidden">
                                         <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-start">
                                             <span class="text-xs sm:text-sm font-extrabold">توجيه (${item.n}) — ${item.title}</span>
-                                            <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs shrink-0">${open ? '▲' : '▼'}</span>
+                                            <span data-accordion-arrow class="text-indigo-800 dark:text-violet-200 text-xs shrink-0">${open ? '▲' : '▼'}</span>
                                         </button>
                                         <div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}">
                                             <div class="sandana-collapse-inner">
@@ -1792,62 +1891,96 @@
                 </div>
             </section>
 
-            <!-- Media & News Section -->
+            <!-- Broadcast Media Center Stage on Home -->
             <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-                    <div>
-                        <button type="button" onclick="navigateTo('media')" class="text-start group focus:outline-none">
-                            <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300 cursor-pointer group-hover:text-purple-500 transition-colors block">${t('navMedia')}</span>
-                            <h2 class="text-2xl sm:text-3xl font-black mt-0.5 cursor-pointer group-hover:text-purple-500 transition-colors">${t('mediaTitle')}</h2>
-                        </button>
-                        <p class="text-xs sm:text-sm text-sec mt-1">${t('mediaSub')}</p>
-                    </div>
-                </div>
-
-                ${currentSlide ? `
-                <div role="button" tabindex="0" onclick="navigateTo('media')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('media');}" aria-label="${escapeAttr(currentSlide.title)} — ${t('openMediaBtn')}" class="theme-surface rounded-3xl overflow-hidden cursor-pointer hover:border-purple-400 transition-all group">
-                    <div class="grid grid-cols-1 md:grid-cols-12">
-                        <div class="md:col-span-5 relative h-60 md:h-auto bg-purple-950/30">
-                            <img src="${escapeAttr(currentSlide.image)}" onerror="this.src='${escapeAttr(createMediaArtworkUri(currentSlide.title, currentSlide.date, currentSlide.categoryName, (currentSlide.id === VICTORY_DAY_NEWS_ITEM.id || currentSlide.externalUrl === VICTORY_DAY_URL) ? 'victory' : (currentSlide.category || 'iris')))}'" alt="${escapeAttr(currentSlide.title)}" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" decoding="async">
-                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-purple-950/80 text-white text-xs font-bold">
-                                ${escapeAttr(currentSlide.categoryName)}
-                            </span>
+                <div class="media-broadcast-stage media-grid-pattern rounded-3xl p-5 sm:p-8 shadow-xl">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-6 border-b border-thm relative z-10">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full theme-surface-alt text-xs font-extrabold text-indigo-800 dark:text-violet-200 mb-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span>${t('navMedia')} • IRIS STUDIO</span>
+                            </div>
+                            <button type="button" onclick="navigateTo('media')" class="text-start group focus:outline-none block">
+                                <h2 class="text-2xl sm:text-3xl font-black cursor-pointer group-hover:text-violet-400 transition-colors">${t('mediaTitle')}</h2>
+                            </button>
+                            <p class="text-xs sm:text-sm text-sec mt-1">${t('mediaSub')}</p>
                         </div>
-                        <div class="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
-                            <div>
-                                <span class="text-xs font-bold text-purple-700 dark:text-purple-300">${escapeAttr(currentSlide.date)}</span>
-                                <h3 class="text-lg sm:text-2xl font-black mt-1 mb-2 group-hover:text-purple-500 transition-colors">${escapeAttr(currentSlide.title)}</h3>
-                                <p class="text-xs sm:text-sm text-sec leading-relaxed">${escapeAttr(currentSlide.summary)}</p>
-                                ${currentSlide.externalUrl ? `
-                                <div class="mt-4">
-                                    <a href="${escapeAttr(currentSlide.externalUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-ig-post text-xs font-extrabold">
-                                        ${buildInstagramIconSvg('w-4 h-4')}
-                                        <span>${t('originalPostBtn')}</span>
-                                        <span>↗</span>
-                                    </a>
-                                </div>
-                                ` : ''}
-                            </div>
 
-                            <div onclick="event.stopPropagation()" class="pt-5 mt-5 border-t border-thm flex items-center justify-between gap-3 cursor-default">
-                                <div class="flex items-center gap-2">
-                                    <button type="button" onclick="event.stopPropagation(); prevSlide()" class="px-3.5 py-1.5 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-bold">${t('prevBtn')}</button>
-                                    <button type="button" onclick="event.stopPropagation(); nextSlide()" class="px-3.5 py-1.5 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-bold">${t('nextBtn')}</button>
-                                </div>
-                                <div class="flex items-center gap-1.5">
-                                    ${slides.map((_, i) => `
-                                        <button type="button" onclick="event.stopPropagation(); goToSlide(${i})" aria-label="Slide ${i + 1}" class="h-2.5 rounded-full transition-all ${i === (state.slideIndex % slides.length) ? 'w-7 bg-purple-500' : 'w-2.5 bg-purple-400/35'}"></button>
-                                    `).join('')}
-                                </div>
-                            </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            ${quickCategories.map(qc => `
+                                <button type="button" onclick="jumpToCategorySlide('${qc.id}')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all theme-surface hover:border-violet-400 text-sec">
+                                    ${qc.label}
+                                </button>
+                            `).join('')}
+                            <button type="button" onclick="navigateTo('media')" class="btn-iris-royal px-4 py-2 rounded-xl text-xs font-extrabold">
+                                ${t('openMediaBtn')} ←
+                            </button>
                         </div>
                     </div>
+
+                    ${currentSlide ? `
+                    <div key="${state.slideMotionSeed}-${activeIdx}" role="button" tabindex="0" onclick="navigateTo('media')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('media');}" aria-label="${escapeAttr(currentSlide.title)} — ${t('openMediaBtn')}" class="theme-surface rounded-3xl overflow-hidden cursor-pointer hover:border-violet-400 transition-all group animate-slide-stage relative z-10">
+                        <div class="grid grid-cols-1 md:grid-cols-12">
+                            <div class="md:col-span-5 relative h-60 md:h-auto bg-indigo-950/35">
+                                <img src="${escapeAttr(currentSlide.image)}" onerror="this.src='${escapeAttr(createMediaArtworkUri(currentSlide.title, currentSlide.date, currentSlide.categoryName, (currentSlide.id === VICTORY_DAY_NEWS_ITEM.id || currentSlide.externalUrl === VICTORY_DAY_URL) ? 'victory' : (currentSlide.category || 'iris')))}'" alt="${escapeAttr(currentSlide.title)}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" decoding="async">
+                                <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-indigo-950/85 text-violet-100 border border-violet-400/30 text-xs font-bold">
+                                    ${escapeAttr(currentSlide.categoryName)}
+                                </span>
+                                <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-indigo-950/80 text-violet-200 text-[11px] font-mono font-bold">
+                                    ${activeIdx + 1} / ${slides.length}
+                                </span>
+                            </div>
+                            <div class="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs font-bold text-indigo-700 dark:text-violet-300">${escapeAttr(currentSlide.date)}</span>
+                                        <span class="text-[11px] font-extrabold text-mut">${state.lang === 'en' ? 'Click card for Media Center' : 'اضغط لفتح المركز الإعلامي'}</span>
+                                    </div>
+                                    <h3 class="text-lg sm:text-2xl font-black mt-1.5 mb-2 group-hover:text-violet-400 transition-colors">${escapeAttr(currentSlide.title)}</h3>
+                                    <p class="text-xs sm:text-sm text-sec leading-relaxed">${escapeAttr(currentSlide.summary)}</p>
+                                    ${currentSlide.externalUrl ? `
+                                    <div class="mt-4">
+                                        <a href="${escapeAttr(currentSlide.externalUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-ig-post text-xs font-extrabold">
+                                            ${buildInstagramIconSvg('w-4 h-4')}
+                                            <span>${t('originalPostBtn')}</span>
+                                            <span>↗</span>
+                                        </a>
+                                    </div>
+                                    ` : ''}
+                                </div>
+
+                                <div onclick="event.stopPropagation()" class="pt-5 mt-5 border-t border-thm space-y-3 cursor-default">
+                                    <div class="flex items-center justify-between gap-3">
+                                        <div class="flex items-center gap-2">
+                                            <button type="button" onclick="event.stopPropagation(); prevSlide()" class="px-3.5 py-1.5 rounded-xl theme-surface-alt hover:border-violet-400 text-xs font-bold">${t('prevBtn')}</button>
+                                            <button type="button" onclick="event.stopPropagation(); nextSlide()" class="px-3.5 py-1.5 rounded-xl theme-surface-alt hover:border-violet-400 text-xs font-bold">${t('nextBtn')}</button>
+                                        </div>
+                                        <div class="flex items-center gap-1.5">
+                                            ${slides.map((sl, i) => `
+                                                <button type="button" onclick="event.stopPropagation(); goToSlide(${i})" title="${escapeAttr(sl.title)}" aria-label="Slide ${i + 1}" class="h-2.5 rounded-full transition-all ${i === activeIdx ? 'w-7 bg-violet-400' : 'w-2.5 bg-violet-400/35'}"></button>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+
+                                    <!-- Live Ticker Strip inside Media Stage -->
+                                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                                        ${slides.map((sl, i) => `
+                                            <button type="button" onclick="event.stopPropagation(); goToSlide(${i})" class="p-2.5 rounded-xl text-start transition-all border ${i === activeIdx ? 'theme-surface-alt border-violet-400 shadow-sm' : 'theme-surface opacity-80 hover:opacity-100'}">
+                                                <span class="text-[10px] font-extrabold text-indigo-700 dark:text-violet-300 block">${escapeAttr(sl.categoryName)} • ${escapeAttr(sl.date)}</span>
+                                                <span class="text-[11px] font-bold line-clamp-1 mt-0.5 block">${escapeAttr(sl.title)}</span>
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    ` : `
+                    <div class="theme-surface rounded-3xl p-8 text-center text-sm text-mut">
+                        لا توجد أخبار منشورة حالياً.
+                    </div>
+                    `}
                 </div>
-                ` : `
-                <div class="theme-surface rounded-3xl p-8 text-center text-sm text-mut">
-                    لا توجد أخبار منشورة حالياً.
-                </div>
-                `}
             </section>
 
             <!-- Signature Section at Bottom of Home -->
@@ -1862,10 +1995,10 @@
                             <button type="button" onclick="replaySignatureAnimation()" class="px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/30 text-xs sm:text-sm font-extrabold transition-all">
                                 ${t('replaySigBtn')}
                             </button>
-                            <button type="button" onclick="toggleSignaturePanel('steps')" class="px-4 py-2.5 rounded-2xl ${state.sigPanel === 'steps' ? 'bg-white text-purple-950' : 'bg-white/15 hover:bg-white/25 text-white border border-white/30'} text-xs sm:text-sm font-extrabold transition-all">
+                            <button type="button" onclick="toggleSignaturePanel('steps')" class="px-4 py-2.5 rounded-2xl ${state.sigPanel === 'steps' ? 'bg-white text-indigo-950' : 'bg-white/15 hover:bg-white/25 text-white border border-white/30'} text-xs sm:text-sm font-extrabold transition-all">
                                 ${t('sigStepsBtn')}
                             </button>
-                            <button type="button" onclick="triggerFounderSignature()" class="px-4 py-2.5 rounded-2xl ${state.sigPanel === 'founder' ? 'bg-white text-purple-950' : 'bg-white/15 hover:bg-white/25 text-white border border-white/30'} text-xs sm:text-sm font-extrabold transition-all">
+                            <button type="button" onclick="triggerFounderSignature()" class="px-4 py-2.5 rounded-2xl ${state.sigPanel === 'founder' ? 'bg-white text-indigo-950' : 'bg-white/15 hover:bg-white/25 text-white border border-white/30'} text-xs sm:text-sm font-extrabold transition-all">
                                 ${t('founderSigBtn')}
                             </button>
                         </div>
@@ -1873,7 +2006,7 @@
 
                     ${state.sigPanel === 'steps' ? `
                     <div class="p-6 sm:p-7 border-t border-thm space-y-3 animate-view">
-                        <h3 class="text-base sm:text-lg font-black text-purple-700 dark:text-purple-200 mb-2">${t('sigStepsBtn')}</h3>
+                        <h3 class="text-base sm:text-lg font-black text-indigo-800 dark:text-violet-200 mb-2">${t('sigStepsBtn')}</h3>
                         ${SIGNATURE_STEPS_3.map(st => `
                             <div class="p-4 rounded-2xl theme-surface-alt flex items-start gap-3.5">
                                 <span class="w-8 h-8 rounded-xl btn-iris-royal text-xs font-black flex items-center justify-center shrink-0">${st.step}</span>
@@ -1890,7 +2023,7 @@
                     <div class="p-6 sm:p-7 border-t border-thm animate-view">
                         <div class="p-5 rounded-2xl theme-surface-alt flex flex-col sm:flex-row items-center justify-between gap-4">
                             <div class="text-center sm:text-start">
-                                <span class="text-xs font-extrabold text-purple-700 dark:text-purple-200">${t('founderSigBtn')}</span>
+                                <span class="text-xs font-extrabold text-indigo-800 dark:text-violet-200">${t('founderSigBtn')}</span>
                                 <h3 class="text-xl font-black mt-0.5">${escapeAttr(state.structure.founder.name || t('founderName'))}</h3>
                                 <p class="text-xs text-sec mt-1">${escapeAttr(state.structure.founder.role)}</p>
                             </div>
@@ -1903,6 +2036,21 @@
                 </div>
             </section>
             `;
+        }
+
+        function jumpToCategorySlide(catId) {
+            if (catId === 'all') {
+                state.slideIndex = 0;
+                state.slideMotionSeed += 1;
+                scheduleRender();
+                return;
+            }
+            const foundIdx = state.mediaList.findIndex(item => item.category === catId);
+            if (foundIdx >= 0) {
+                state.slideIndex = foundIdx;
+                state.slideMotionSeed += 1;
+                scheduleRender();
+            }
         }
 
         function toggleAccordion(key, btnEl) {
@@ -1935,14 +2083,14 @@
 
             if (dirBtn) {
                 dirBtn.classList.toggle('ring-2', isDirOpen);
-                dirBtn.classList.toggle('ring-purple-400', isDirOpen);
+                dirBtn.classList.toggle('ring-violet-400', isDirOpen);
                 const indicator = dirBtn.querySelector('[data-drawer-indicator]');
                 if (indicator) indicator.textContent = isDirOpen ? '▲' : '▼';
             }
 
             if (faqBtn) {
                 faqBtn.classList.toggle('ring-2', isFaqOpen);
-                faqBtn.classList.toggle('ring-purple-400', isFaqOpen);
+                faqBtn.classList.toggle('ring-violet-400', isFaqOpen);
                 const indicator = faqBtn.querySelector('[data-drawer-indicator]');
                 if (indicator) indicator.textContent = isFaqOpen ? '▲' : '▼';
             }
@@ -1954,6 +2102,7 @@
                 if (document.hidden) return;
                 if (state.route === 'home' && state.mediaList.length > 1) {
                     state.slideIndex = (state.slideIndex + 1) % state.mediaList.length;
+                    state.slideMotionSeed += 1;
                     scheduleRender();
                 }
             }, 6500);
@@ -1962,17 +2111,20 @@
         function nextSlide() {
             if (!state.mediaList.length) return;
             state.slideIndex = (state.slideIndex + 1) % state.mediaList.length;
+            state.slideMotionSeed += 1;
             scheduleRender();
         }
 
         function prevSlide() {
             if (!state.mediaList.length) return;
             state.slideIndex = (state.slideIndex - 1 + state.mediaList.length) % state.mediaList.length;
+            state.slideMotionSeed += 1;
             scheduleRender();
         }
 
         function goToSlide(idx) {
             state.slideIndex = idx;
+            state.slideMotionSeed += 1;
             scheduleRender();
         }
 
@@ -2032,7 +2184,7 @@
 
                 <div class="flex flex-wrap gap-2">
                     ${tabs.map(tb => `
-                        <button type="button" onclick="selectMediaTab('${tb.id}')" class="px-4 py-2 rounded-2xl text-xs font-extrabold transition-all ${state.mediaTab === tb.id ? 'btn-iris-royal' : 'theme-surface text-sec hover:border-purple-400'}">
+                        <button type="button" onclick="selectMediaTab('${tb.id}')" class="px-4 py-2 rounded-2xl text-xs font-extrabold transition-all ${state.mediaTab === tb.id ? 'btn-iris-royal' : 'theme-surface text-sec hover:border-violet-400'}">
                             ${tb.label}
                         </button>
                     `).join('')}
@@ -2041,13 +2193,13 @@
                 ${activeItem ? `
                 <div class="theme-surface rounded-3xl overflow-hidden">
                     <div class="grid grid-cols-1 lg:grid-cols-12">
-                        <div class="lg:col-span-6 h-64 lg:h-auto bg-purple-950/30 relative">
+                        <div class="lg:col-span-6 h-64 lg:h-auto bg-indigo-950/35 relative">
                             <img src="${escapeAttr(activeItem.image)}" onerror="this.src='${escapeAttr(createMediaArtworkUri(activeItem.title, activeItem.date, activeItem.categoryName, (activeItem.id === VICTORY_DAY_NEWS_ITEM.id || activeItem.externalUrl === VICTORY_DAY_URL) ? 'victory' : (activeItem.category || 'iris')))}'" alt="${escapeAttr(activeItem.title)}" class="w-full h-full object-cover" decoding="async">
                         </div>
                         <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-2">
-                                    <span class="px-3 py-0.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold">${escapeAttr(activeItem.categoryName)}</span>
+                                    <span class="px-3 py-0.5 rounded-full bg-violet-600/20 text-indigo-800 dark:text-violet-200 text-xs font-extrabold">${escapeAttr(activeItem.categoryName)}</span>
                                     <span class="text-xs font-bold text-mut">${escapeAttr(activeItem.date)}</span>
                                 </div>
                                 <h2 class="text-xl sm:text-2xl font-black mb-3">${escapeAttr(activeItem.title)}</h2>
@@ -2064,8 +2216,8 @@
                                 ` : ''}
                             </div>
                             <div class="pt-5 mt-5 border-t border-thm flex items-center gap-2">
-                                <button type="button" onclick="shiftMediaCenterSlide(-1, ${list.length})" class="px-4 py-2 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-extrabold">${t('prevBtn')}</button>
-                                <button type="button" onclick="shiftMediaCenterSlide(1, ${list.length})" class="px-4 py-2 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-extrabold">${t('nextBtn')}</button>
+                                <button type="button" onclick="shiftMediaCenterSlide(-1, ${list.length})" class="px-4 py-2 rounded-xl theme-surface-alt hover:border-violet-400 text-xs font-extrabold">${t('prevBtn')}</button>
+                                <button type="button" onclick="shiftMediaCenterSlide(1, ${list.length})" class="px-4 py-2 rounded-xl theme-surface-alt hover:border-violet-400 text-xs font-extrabold">${t('nextBtn')}</button>
                             </div>
                         </div>
                     </div>
@@ -2074,18 +2226,18 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     ${list.map((item, idx) => `
-                        <div class="p-4 rounded-2xl theme-surface hover:border-purple-400 transition-all flex flex-col justify-between gap-3 ${idx === safeIndex ? 'ring-2 ring-purple-400' : ''}">
+                        <div class="p-4 rounded-2xl theme-surface hover:border-violet-400 transition-all flex flex-col justify-between gap-3 ${idx === safeIndex ? 'ring-2 ring-violet-400' : ''}">
                             <button type="button" onclick="state.slideIndex = ${idx}; scheduleRender();" class="text-start">
-                                <div class="h-36 w-full rounded-xl overflow-hidden mb-3 bg-purple-950/30">
+                                <div class="h-36 w-full rounded-xl overflow-hidden mb-3 bg-indigo-950/35">
                                     <img src="${escapeAttr(item.image)}" onerror="this.src='${escapeAttr(createMediaArtworkUri(item.title, item.date, item.categoryName, (item.id === VICTORY_DAY_NEWS_ITEM.id || item.externalUrl === VICTORY_DAY_URL) ? 'victory' : (item.category || 'iris')))}'" alt="${escapeAttr(item.title)}" class="w-full h-full object-cover" loading="lazy" decoding="async">
                                 </div>
-                                <span class="text-[11px] font-bold text-purple-700 dark:text-purple-300">${escapeAttr(item.categoryName)} • ${escapeAttr(item.date)}</span>
+                                <span class="text-[11px] font-bold text-indigo-700 dark:text-violet-300">${escapeAttr(item.categoryName)} • ${escapeAttr(item.date)}</span>
                                 <h3 class="text-sm font-extrabold mt-1 line-clamp-1">${escapeAttr(item.title)}</h3>
                                 <p class="text-xs text-mut mt-1 line-clamp-2">${escapeAttr(item.summary)}</p>
                             </button>
                             ${item.externalUrl ? `
                             <div class="pt-2 border-t border-thm flex items-center justify-between">
-                                <button type="button" onclick="state.slideIndex = ${idx}; scheduleRender();" class="text-xs font-bold text-purple-700 dark:text-purple-300 hover:underline">
+                                <button type="button" onclick="state.slideIndex = ${idx}; scheduleRender();" class="text-xs font-bold text-indigo-700 dark:text-violet-300 hover:underline">
                                     عرض التفاصيل
                                 </button>
                                 <a href="${escapeAttr(item.externalUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttr(item.title)} — ${t('originalPostBtn')}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl btn-ig-post text-[11px] font-extrabold">
@@ -2120,7 +2272,7 @@
             <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6 animate-view">
                 <div class="theme-surface rounded-3xl p-6 sm:p-8 text-center">
                     <div class="flex justify-center mb-3">
-                        ${buildSunStarMarkup({ className: 'w-16 h-16 text-purple-700 dark:text-purple-200', strokeWidth: 3.3 })}
+                        ${buildSunStarMarkup({ className: 'w-16 h-16 text-indigo-800 dark:text-violet-200', strokeWidth: 3.3 })}
                     </div>
                     <h1 class="text-2xl sm:text-4xl font-black">تعرف على الحركة ومن نحن</h1>
                     <p class="text-xs sm:text-sm text-sec mt-2 max-w-2xl mx-auto leading-relaxed">
@@ -2129,12 +2281,12 @@
                 </div>
 
                 <div class="theme-surface rounded-3xl overflow-hidden">
-                    <button type="button" onclick="toggleAccordion('comb-discover', this)" class="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-start hover:bg-purple-600/5 transition-colors">
+                    <button type="button" onclick="toggleAccordion('comb-discover', this)" class="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-start hover:bg-violet-500/10 transition-colors">
                         <div>
-                            <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300 block">الركائز الأربع</span>
+                            <span class="text-xs font-extrabold text-indigo-700 dark:text-violet-300 block">الركائز الأربع</span>
                             <h2 class="text-xl sm:text-2xl font-black mt-0.5">تعرف على الحركة</h2>
                         </div>
-                        <span data-accordion-arrow class="px-3.5 py-1.5 rounded-xl theme-surface-alt text-xs font-extrabold text-purple-700 dark:text-purple-200 shrink-0">${isDiscoverOpen ? 'إغلاق ▲' : 'فتح ▼'}</span>
+                        <span data-accordion-arrow class="px-3.5 py-1.5 rounded-xl theme-surface-alt text-xs font-extrabold text-indigo-800 dark:text-violet-200 shrink-0">${isDiscoverOpen ? 'إغلاق ▲' : 'فتح ▼'}</span>
                     </button>
                     <div id="collapse-comb-discover" class="sandana-collapse ${isDiscoverOpen ? 'open' : ''}">
                         <div class="sandana-collapse-inner">
@@ -2146,10 +2298,10 @@
                                     <div class="rounded-2xl theme-surface-alt overflow-hidden">
                                         <button type="button" onclick="toggleAccordion('${pKey}', this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start">
                                             <div>
-                                                <h3 class="text-base sm:text-lg font-black text-purple-700 dark:text-purple-200">${p.title}</h3>
+                                                <h3 class="text-base sm:text-lg font-black text-indigo-800 dark:text-violet-200">${p.title}</h3>
                                                 <p class="text-xs font-bold text-mut mt-0.5">${p.hint}</p>
                                             </div>
-                                            <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs font-bold shrink-0">${pOpen ? '▲' : '▼'}</span>
+                                            <span data-accordion-arrow class="text-indigo-800 dark:text-violet-200 text-xs font-bold shrink-0">${pOpen ? '▲' : '▼'}</span>
                                         </button>
                                         <div id="collapse-${pKey}" class="sandana-collapse ${pOpen ? 'open' : ''}">
                                             <div class="sandana-collapse-inner">
@@ -2165,12 +2317,12 @@
                 </div>
 
                 <div class="theme-surface rounded-3xl overflow-hidden">
-                    <button type="button" onclick="toggleAccordion('comb-about', this)" class="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-start hover:bg-purple-600/5 transition-colors">
+                    <button type="button" onclick="toggleAccordion('comb-about', this)" class="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-start hover:bg-violet-500/10 transition-colors">
                         <div>
-                            <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300 block">تأسست في 3 تشرين الأول 2026 • حركة شبابية وطنية مستقلة</span>
+                            <span class="text-xs font-extrabold text-indigo-700 dark:text-violet-300 block">تأسست في 3 تشرين الأول 2026 • حركة شبابية وطنية مستقلة</span>
                             <h2 class="text-xl sm:text-2xl font-black mt-0.5">من نحن</h2>
                         </div>
-                        <span data-accordion-arrow class="px-3.5 py-1.5 rounded-xl theme-surface-alt text-xs font-extrabold text-purple-700 dark:text-purple-200 shrink-0">${isAboutOpen ? 'إغلاق ▲' : 'فتح ▼'}</span>
+                        <span data-accordion-arrow class="px-3.5 py-1.5 rounded-xl theme-surface-alt text-xs font-extrabold text-indigo-800 dark:text-violet-200 shrink-0">${isAboutOpen ? 'إغلاق ▲' : 'فتح ▼'}</span>
                     </button>
                     <div id="collapse-comb-about" class="sandana-collapse ${isAboutOpen ? 'open' : ''}">
                         <div class="sandana-collapse-inner">
@@ -2184,8 +2336,8 @@
                                     return `
                                     <div class="rounded-2xl theme-surface-alt overflow-hidden">
                                         <button type="button" onclick="toggleAccordion('${aKey}', this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start">
-                                            <h3 class="text-sm sm:text-base font-black text-purple-700 dark:text-purple-200">${item.title}</h3>
-                                            <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs font-bold shrink-0">${aOpen ? '▲' : '▼'}</span>
+                                            <h3 class="text-sm sm:text-base font-black text-indigo-800 dark:text-violet-200">${item.title}</h3>
+                                            <span data-accordion-arrow class="text-indigo-800 dark:text-violet-200 text-xs font-bold shrink-0">${aOpen ? '▲' : '▼'}</span>
                                         </button>
                                         <div id="collapse-${aKey}" class="sandana-collapse ${aOpen ? 'open' : ''}">
                                             <div class="sandana-collapse-inner">
@@ -2206,14 +2358,14 @@
         function renderMemberAvatarSquare(member, sizeClass = 'w-20 h-20', iconClass = 'w-10 h-10') {
             if (member && member.photoDataUrl) {
                 return `
-                <div class="${sizeClass} mx-auto rounded-2xl overflow-hidden theme-surface-alt border-2 border-purple-400/50 flex items-center justify-center mb-3">
+                <div class="${sizeClass} mx-auto rounded-2xl overflow-hidden theme-surface-alt border-2 border-violet-400/50 flex items-center justify-center mb-3">
                     <img src="${member.photoDataUrl}" alt="${escapeAttr(member.name || member.role)}" class="w-full h-full object-cover">
                 </div>
                 `;
             }
             return `
-            <div class="${sizeClass} mx-auto rounded-2xl theme-surface-alt border-2 border-purple-400/50 flex flex-col items-center justify-center mb-3">
-                <svg class="${iconClass} text-purple-600 dark:text-purple-300" fill="currentColor" viewBox="0 0 24 24">
+            <div class="${sizeClass} mx-auto rounded-2xl theme-surface-alt border-2 border-violet-400/50 flex flex-col items-center justify-center mb-3">
+                <svg class="${iconClass} text-indigo-700 dark:text-violet-300" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 3.134-7 7v1h14v-1c0-3.866-3.134-7-7-7z"/>
                 </svg>
                 <span class="text-[9px] text-mut mt-0.5">${t('unknownPhoto')}</span>
@@ -2226,40 +2378,40 @@
             return `
             <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 animate-view">
                 <div class="text-center max-w-2xl mx-auto">
-                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">المجلس وأعضاء المجلس</span>
+                    <span class="text-xs font-extrabold text-indigo-700 dark:text-violet-300">المجلس وأعضاء المجلس</span>
                     <h1 class="text-3xl sm:text-4xl font-black mt-1">هيكلة الحركة</h1>
                     <p class="text-xs sm:text-sm text-sec mt-2">اضغط على أي شخصية لعرض البطاقة التعريفية والمهام</p>
                 </div>
 
                 <div class="flex justify-center">
-                    <button type="button" onclick="openLeaderModal('founder')" class="w-72 sm:w-80 rounded-3xl theme-surface hover:border-purple-400 p-6 text-center transition-all hover:-translate-y-1">
+                    <button type="button" onclick="openLeaderModal('founder')" class="w-72 sm:w-80 rounded-3xl theme-surface hover:border-violet-400 p-6 text-center transition-all hover:-translate-y-1">
                         ${renderMemberAvatarSquare(f, 'w-24 h-24', 'w-12 h-12')}
                         <h2 class="text-lg font-black">${escapeAttr(f.name)}</h2>
-                        <span class="inline-block mt-1.5 px-3.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold">${escapeAttr(f.role)}</span>
+                        <span class="inline-block mt-1.5 px-3.5 py-1 rounded-full bg-violet-600/20 text-indigo-800 dark:text-violet-200 text-xs font-extrabold">${escapeAttr(f.role)}</span>
                     </button>
                 </div>
 
                 <div>
-                    <h3 class="text-lg font-black text-purple-700 dark:text-purple-300 mb-4 text-center">المجلس</h3>
+                    <h3 class="text-lg font-black text-indigo-800 dark:text-violet-300 mb-4 text-center">المجلس</h3>
                     <div class="grid grid-cols-4 gap-2 sm:gap-4">
                         ${state.structure.leaders.map(l => `
-                            <button type="button" onclick="openLeaderModal('${escapeAttr(l.id)}')" class="rounded-2xl sm:rounded-3xl theme-surface hover:border-purple-400 p-2.5 sm:p-5 text-center transition-all hover:-translate-y-1">
+                            <button type="button" onclick="openLeaderModal('${escapeAttr(l.id)}')" class="rounded-2xl sm:rounded-3xl theme-surface hover:border-violet-400 p-2.5 sm:p-5 text-center transition-all hover:-translate-y-1">
                                 ${renderMemberAvatarSquare(l, 'w-12 h-12 sm:w-20 sm:h-20', 'w-6 h-6 sm:w-10 sm:h-10')}
                                 <h4 class="text-xs sm:text-base font-black leading-tight line-clamp-2">${escapeAttr(l.name)}</h4>
-                                <span class="inline-block mt-1 px-2 sm:px-3 py-0.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-[9px] sm:text-[11px] font-extrabold leading-tight">${escapeAttr(l.role)}</span>
+                                <span class="inline-block mt-1 px-2 sm:px-3 py-0.5 rounded-full bg-violet-600/20 text-indigo-800 dark:text-violet-200 text-[9px] sm:text-[11px] font-extrabold leading-tight">${escapeAttr(l.role)}</span>
                             </button>
                         `).join('')}
                     </div>
                 </div>
 
                 <div>
-                    <h3 class="text-lg font-black text-purple-700 dark:text-purple-300 mb-4 text-center">أعضاء المجلس</h3>
+                    <h3 class="text-lg font-black text-indigo-800 dark:text-violet-300 mb-4 text-center">أعضاء المجلس</h3>
                     <div class="grid grid-cols-2 gap-3 sm:gap-4">
                         ${state.structure.council.map(c => `
-                            <button type="button" onclick="openLeaderModal('${escapeAttr(c.id)}')" class="rounded-2xl sm:rounded-3xl theme-surface hover:border-purple-400 p-4 sm:p-5 text-center transition-all hover:-translate-y-1">
+                            <button type="button" onclick="openLeaderModal('${escapeAttr(c.id)}')" class="rounded-2xl sm:rounded-3xl theme-surface hover:border-violet-400 p-4 sm:p-5 text-center transition-all hover:-translate-y-1">
                                 ${renderMemberAvatarSquare(c, 'w-16 h-16 sm:w-20 sm:h-20', 'w-8 h-8 sm:w-10 sm:h-10')}
                                 <h4 class="text-sm sm:text-base font-black">${escapeAttr(c.name)}</h4>
-                                <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-[10px] sm:text-[11px] font-extrabold">${escapeAttr(c.role)}</span>
+                                <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-violet-600/20 text-indigo-800 dark:text-violet-200 text-[10px] sm:text-[11px] font-extrabold">${escapeAttr(c.role)}</span>
                             </button>
                         `).join('')}
                     </div>
@@ -2276,7 +2428,7 @@
                     photoBox.innerHTML = `<img src="${person.photoDataUrl}" alt="${escapeAttr(person.name || person.role)}" class="w-full h-full object-cover">`;
                 } else {
                     photoBox.innerHTML = `
-                        <svg class="w-14 h-14 text-purple-500/80" fill="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-14 h-14 text-violet-400/80" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 3.134-7 7v1h14v-1c0-3.866-3.134-7-7-7z"/>
                         </svg>
                         <span class="text-[10px] text-mut mt-0.5">${t('unknownPhoto')}</span>
@@ -2307,12 +2459,12 @@
             <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
                 <div class="theme-surface rounded-3xl p-7 sm:p-10 text-center">
                     <h1 class="text-3xl sm:text-5xl font-black">الدليل القانوني للحركة</h1>
-                    <p class="text-sm sm:text-lg text-purple-700 dark:text-purple-300 font-bold mt-4 max-w-3xl mx-auto leading-relaxed">
+                    <p class="text-sm sm:text-lg text-indigo-800 dark:text-violet-300 font-bold mt-4 max-w-3xl mx-auto leading-relaxed">
                         "الدليل القانوني للحرية تعبير وصون الكرامة الوطنية في ظل القانون والدستور العراقي"
                     </p>
                     <div class="mt-6 pt-5 border-t border-thm flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-10 text-xs sm:text-sm">
-                        <div><span class="text-mut">إعداد: </span><strong class="text-purple-700 dark:text-purple-200">علي صفاء غني</strong></div>
-                        <div><span class="text-mut">المستشار القانوني: </span><strong class="text-purple-700 dark:text-purple-200">جعفر كرار البحراني</strong></div>
+                        <div><span class="text-mut">إعداد: </span><strong class="text-indigo-800 dark:text-violet-200">علي صفاء غني</strong></div>
+                        <div><span class="text-mut">المستشار القانوني: </span><strong class="text-indigo-800 dark:text-violet-200">جعفر كرار البحراني</strong></div>
                     </div>
                 </div>
 
@@ -2322,16 +2474,16 @@
                         const open = Boolean(state.openAccordions[key]);
                         return `
                         <div class="theme-surface rounded-3xl overflow-hidden">
-                            <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-start hover:bg-purple-600/5 transition-colors">
+                            <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-start hover:bg-violet-500/10 transition-colors">
                                 <div class="space-y-1">
                                     <div class="flex items-center gap-2 flex-wrap">
-                                        <span class="px-2.5 py-0.5 rounded-lg bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-black">محور ${item.num}</span>
+                                        <span class="px-2.5 py-0.5 rounded-lg bg-violet-600/20 text-indigo-800 dark:text-violet-200 text-xs font-black">محور ${item.num}</span>
                                         <span class="text-xs text-mut font-semibold">${item.lawRef}</span>
                                     </div>
                                     <h2 class="text-lg font-black">${item.title}</h2>
                                     <p class="text-xs sm:text-sm text-sec">${item.summary}</p>
                                 </div>
-                                <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs font-bold shrink-0">${open ? '▲' : '▼'}</span>
+                                <span data-accordion-arrow class="text-indigo-800 dark:text-violet-200 text-xs font-bold shrink-0">${open ? '▲' : '▼'}</span>
                             </button>
                             <div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}">
                                 <div class="sandana-collapse-inner">
@@ -2350,18 +2502,18 @@
             return `
             <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
                 <div>
-                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">الرؤية والأجوبة</span>
+                    <span class="text-xs font-extrabold text-indigo-700 dark:text-violet-300">الرؤية والأجوبة</span>
                     <h1 class="text-3xl sm:text-4xl font-black mt-1">البرنامج الوطني</h1>
                     <p class="text-xs sm:text-sm text-sec mt-1">اختر بين التوجيهات الفكرية (15 توجيهاً) والأسئلة الشائعة (15 سؤالاً)</p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <button type="button" onclick="state.programTab = 'directives'; scheduleRender();" class="p-5 rounded-3xl text-start transition-all ${state.programTab === 'directives' ? 'btn-iris-royal shadow-lg' : 'theme-surface hover:border-purple-400'}">
+                    <button type="button" onclick="state.programTab = 'directives'; scheduleRender();" class="p-5 rounded-3xl text-start transition-all ${state.programTab === 'directives' ? 'btn-iris-royal shadow-lg' : 'theme-surface hover:border-violet-400'}">
                         <h2 class="text-lg font-black">التوجيهات الفكرية</h2>
                         <p class="text-xs opacity-85 mt-1">اكتشف رؤيتنا وأفكارنا (15 توجيهاً)</p>
                     </button>
 
-                    <button type="button" onclick="state.programTab = 'faq'; scheduleRender();" class="p-5 rounded-3xl text-start transition-all ${state.programTab === 'faq' ? 'btn-iris-royal shadow-lg' : 'theme-surface hover:border-purple-400'}">
+                    <button type="button" onclick="state.programTab = 'faq'; scheduleRender();" class="p-5 rounded-3xl text-start transition-all ${state.programTab === 'faq' ? 'btn-iris-royal shadow-lg' : 'theme-surface hover:border-violet-400'}">
                         <h2 class="text-lg font-black">الأسئلة الشائعة</h2>
                         <p class="text-xs opacity-85 mt-1">إجابات واضحة عن الأسئلة الشائعة (15 سؤالاً)</p>
                     </button>
@@ -2371,15 +2523,15 @@
                 <div class="space-y-6">
                     ${DIRECTIVES_15.map((grp, gIdx) => `
                         <div class="theme-surface rounded-3xl p-6 space-y-3">
-                            <span class="inline-block text-xs font-extrabold text-purple-700 dark:text-purple-200 bg-purple-600/15 px-3.5 py-1 rounded-xl mb-1">${grp.group}</span>
+                            <span class="inline-block text-xs font-extrabold text-indigo-800 dark:text-violet-200 bg-violet-600/20 px-3.5 py-1 rounded-xl mb-1">${grp.group}</span>
                             ${grp.items.map(it => {
                                 const key = 'pdir-' + gIdx + '-' + it.n;
                                 const open = Boolean(state.openAccordions[key]);
                                 return `
                                 <div class="rounded-2xl theme-surface-alt overflow-hidden">
-                                    <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start hover:bg-purple-600/5 transition-colors">
+                                    <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start hover:bg-violet-500/10 transition-colors">
                                         <span class="text-xs sm:text-sm font-extrabold">توجيه (${it.n}) — ${it.title}</span>
-                                        <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs shrink-0">${open ? '▲' : '▼'}</span>
+                                        <span data-accordion-arrow class="text-indigo-800 dark:text-violet-200 text-xs shrink-0">${open ? '▲' : '▼'}</span>
                                     </button>
                                     <div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}">
                                         <div class="sandana-collapse-inner">
@@ -2396,7 +2548,7 @@
                 <div class="space-y-6">
                     ${FAQS_15.map(grp => `
                         <div class="theme-surface rounded-3xl p-6 space-y-3">
-                            <span class="inline-block text-xs font-extrabold text-purple-700 dark:text-purple-200 bg-purple-600/15 px-3.5 py-1 rounded-xl mb-1">${grp.group}</span>
+                            <span class="inline-block text-xs font-extrabold text-indigo-800 dark:text-violet-200 bg-violet-600/20 px-3.5 py-1 rounded-xl mb-1">${grp.group}</span>
                             ${grp.items.map(it => {
                                 const key = 'pfaq-' + it.n;
                                 const open = Boolean(state.openAccordions[key]);
@@ -2404,7 +2556,7 @@
                                 <div class="rounded-2xl theme-surface-alt overflow-hidden">
                                     <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start">
                                         <span class="text-xs sm:text-sm font-extrabold">${it.n}) ${it.q}</span>
-                                        <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs shrink-0">${open ? '▲' : '▼'}</span>
+                                        <span data-accordion-arrow class="text-indigo-800 dark:text-violet-200 text-xs shrink-0">${open ? '▲' : '▼'}</span>
                                     </button>
                                     <div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}">
                                         <div class="sandana-collapse-inner">
@@ -2426,14 +2578,14 @@
             return `
             <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-7 animate-view">
                 <header class="theme-surface rounded-3xl p-7 sm:p-10 text-center">
-                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">IRIS • ${state.lang === 'en' ? 'TIMELINE' : 'المسار الزمني'}</span>
+                    <span class="text-xs font-extrabold text-indigo-700 dark:text-violet-300">IRIS • ${state.lang === 'en' ? 'TIMELINE' : 'المسار الزمني'}</span>
                     <h1 class="text-3xl sm:text-4xl font-black mt-2">${state.lang === 'en' ? 'Our History' : 'تاريخ الحركة'}</h1>
                     <p class="text-sm text-sec mt-3 max-w-2xl mx-auto leading-loose">${state.lang === 'en' ? 'A transparent record of the movement’s milestones.' : 'سجل زمني واضح لمحطات الحركة.'}</p>
                 </header>
                 <article class="theme-surface rounded-3xl p-6 sm:p-8 flex gap-4">
-                    <div class="w-12 h-12 shrink-0 rounded-2xl bg-purple-600/15 text-purple-700 dark:text-purple-200 flex items-center justify-center font-black">01</div>
+                    <div class="w-12 h-12 shrink-0 rounded-2xl bg-violet-600/20 text-indigo-800 dark:text-violet-200 flex items-center justify-center font-black">01</div>
                     <div class="min-w-0">
-                        <span class="text-xs font-bold text-purple-700 dark:text-purple-300">3 تشرين الأول 2026</span>
+                        <span class="text-xs font-bold text-indigo-700 dark:text-violet-300">3 تشرين الأول 2026</span>
                         <h2 class="text-lg font-black mt-1">${state.lang === 'en' ? 'Founding' : 'تأسيس حركة إيرس الوطنية'}</h2>
                         <p class="text-sm text-sec mt-2 leading-relaxed">${state.lang === 'en' ? 'The founding date stated in the movement’s introductory material.' : 'تاريخ التأسيس الوارد في المادة التعريفية الحالية للحركة.'}</p>
                     </div>
@@ -2445,7 +2597,7 @@
             return `
             <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-7 animate-view">
                 <header class="theme-surface rounded-3xl p-7 sm:p-10">
-                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">IRIS • DOCUMENT LIBRARY</span>
+                    <span class="text-xs font-extrabold text-indigo-700 dark:text-violet-300">IRIS • DOCUMENT LIBRARY</span>
                     <h1 class="text-3xl sm:text-4xl font-black mt-2">${state.lang === 'en' ? 'Archive & Documents' : 'الأرشيف والوثائق'}</h1>
                     <p class="text-sm text-sec mt-3 leading-loose">${state.lang === 'en' ? 'Official statements and approved publications.' : 'البيانات والمنشورات المعتمدة والوثائق القابلة للتنزيل.'}</p>
                 </header>
@@ -2456,7 +2608,7 @@
             return `
             <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-5 animate-view">
                 <header class="theme-surface rounded-3xl p-7 sm:p-10">
-                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">IRIS • DATA & TRUST</span>
+                    <span class="text-xs font-extrabold text-indigo-700 dark:text-violet-300">IRIS • DATA & TRUST</span>
                     <h1 class="text-3xl sm:text-4xl font-black mt-2">${state.lang === 'en' ? 'Privacy & Transparency' : 'الخصوصية والشفافية'}</h1>
                     <p class="text-sm text-sec mt-3 leading-loose">${state.lang === 'en' ? 'A clear explanation of this prototype interface.' : 'توضيح صريح لطريقة عمل النسخة الحالية وحدودها.'}</p>
                 </header>
@@ -2468,10 +2620,10 @@
             return `
             <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
                 <div class="theme-surface rounded-3xl p-7 sm:p-9 text-center">
-                    <div class="w-16 h-16 mx-auto rounded-2xl theme-surface-alt text-purple-700 dark:text-purple-200 flex items-center justify-center mb-4">
+                    <div class="w-16 h-16 mx-auto rounded-2xl theme-surface-alt text-indigo-800 dark:text-violet-200 flex items-center justify-center mb-4">
                         ${buildSunStarMarkup({ className: 'w-11 h-11', strokeWidth: 3.3 })}
                     </div>
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold mb-2">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-violet-600/20 text-indigo-800 dark:text-violet-200 text-xs font-extrabold mb-2">
                         اسم التطبيق على الهاتف: ${phoneAppName}
                     </span>
                     <h1 class="text-2xl sm:text-4xl font-black">تثبيت التطبيق للآيفون</h1>
@@ -2482,12 +2634,12 @@
                         const isOpen = Boolean(state.openAccordions[key]);
                         return `
                         <div class="theme-surface rounded-2xl overflow-hidden">
-                            <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-start hover:bg-purple-600/5 transition-colors">
+                            <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-start hover:bg-violet-500/10 transition-colors">
                                 <div class="flex items-center gap-3">
                                     <span class="w-8 h-8 rounded-xl btn-iris-royal text-xs font-black flex items-center justify-center shrink-0">${item.step}</span>
                                     <h2 class="text-sm sm:text-base font-extrabold">${item.title}</h2>
                                 </div>
-                                <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs font-bold shrink-0">${isOpen ? '▲' : '▼'}</span>
+                                <span data-accordion-arrow class="text-indigo-800 dark:text-violet-200 text-xs font-bold shrink-0">${isOpen ? '▲' : '▼'}</span>
                             </button>
                             <div id="collapse-${key}" class="sandana-collapse ${isOpen ? 'open' : ''}">
                                 <div class="sandana-collapse-inner">
@@ -2508,12 +2660,12 @@
             return `
             <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
                 <div class="theme-surface rounded-3xl p-7 sm:p-9 text-center">
-                    <div class="w-24 h-24 mx-auto rounded-3xl overflow-hidden theme-surface-alt border-2 border-purple-400/50 text-purple-700 dark:text-purple-200 flex items-center justify-center mb-4 shadow-lg">
+                    <div class="w-24 h-24 mx-auto rounded-3xl overflow-hidden theme-surface-alt border-2 border-violet-400/50 text-indigo-800 dark:text-violet-200 flex items-center justify-center mb-4 shadow-lg">
                         ${icon512
                             ? `<img src="${icon512}" alt="${escapeAttr(phoneAppName)}" class="w-full h-full object-cover">`
                             : buildSunStarMarkup({ className: 'w-14 h-14', strokeWidth: 3.3 })}
                     </div>
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold mb-2">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-violet-600/20 text-indigo-800 dark:text-violet-200 text-xs font-extrabold mb-2">
                         ${isInstalled ? t('androidInstalledBadge') : `اسم التطبيق على الهاتف: ${phoneAppName}`}
                     </span>
                     <h1 class="text-2xl sm:text-4xl font-black">${t('navAndroid')}</h1>
@@ -2534,12 +2686,12 @@
                         const isOpen = Boolean(state.openAccordions[key]);
                         return `
                         <div class="theme-surface rounded-2xl overflow-hidden">
-                            <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-start hover:bg-purple-600/5 transition-colors">
+                            <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-start hover:bg-violet-500/10 transition-colors">
                                 <div class="flex items-center gap-3">
                                     <span class="w-8 h-8 rounded-xl btn-iris-royal text-xs font-black flex items-center justify-center shrink-0">${item.step}</span>
                                     <h2 class="text-sm sm:text-base font-extrabold">${item.title}</h2>
                                 </div>
-                                <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs font-bold shrink-0">${isOpen ? '▲' : '▼'}</span>
+                                <span data-accordion-arrow class="text-indigo-800 dark:text-violet-200 text-xs font-bold shrink-0">${isOpen ? '▲' : '▼'}</span>
                             </button>
                             <div id="collapse-${key}" class="sandana-collapse ${isOpen ? 'open' : ''}">
                                 <div class="sandana-collapse-inner">
@@ -2567,7 +2719,7 @@
             <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6 animate-view">
                 <div class="theme-surface rounded-3xl p-6 sm:p-8 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="px-3 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold">
+                        <span class="px-3 py-1 rounded-full bg-violet-600/20 text-indigo-800 dark:text-violet-200 text-xs font-extrabold">
                             ${isEn ? 'LIVE PREVIEW • JOIN FORM' : 'معاينة حية • نموذج الانضمام'}
                         </span>
                         <span class="px-3 py-1 rounded-full theme-surface-alt text-xs font-bold text-sec">
@@ -2617,7 +2769,7 @@
                     </div>
 
                     <label class="flex items-start gap-2.5 p-3.5 rounded-2xl theme-surface-alt cursor-pointer">
-                        <input id="join-pledge" type="checkbox" ${d.pledgeAccepted !== false ? 'checked' : ''} required class="mt-1 accent-purple-600">
+                        <input id="join-pledge" type="checkbox" ${d.pledgeAccepted !== false ? 'checked' : ''} required class="mt-1 accent-violet-500">
                         <span class="text-xs text-sec leading-relaxed">
                             ${isEn
                                 ? 'I affirm commitment to peaceful civic work, respect for the law, and the movement’s independent national principles.'
@@ -2629,14 +2781,14 @@
                         <button type="submit" class="btn-iris-royal px-6 py-3.5 rounded-2xl text-sm font-extrabold">
                             ${isEn ? 'Save Preview Draft' : 'حفظ مسودة المعاينة محلياً'}
                         </button>
-                        <button type="button" onclick="navigateTo('home')" class="px-5 py-3.5 rounded-2xl theme-surface-alt hover:border-purple-400 text-xs font-extrabold text-sec">
+                        <button type="button" onclick="navigateTo('home')" class="px-5 py-3.5 rounded-2xl theme-surface-alt hover:border-violet-400 text-xs font-extrabold text-sec">
                             ${isEn ? 'Back to Home' : 'العودة إلى الرئيسية'}
                         </button>
                     </div>
 
                     ${d.submittedAt ? `
-                    <div id="join-preview-status" class="p-4 rounded-2xl bg-purple-600/15 border border-purple-400/40 text-xs sm:text-sm text-sec leading-relaxed">
-                        <strong class="text-purple-700 dark:text-purple-200 block mb-1">
+                    <div id="join-preview-status" class="p-4 rounded-2xl bg-violet-600/20 border border-violet-400/40 text-xs sm:text-sm text-sec leading-relaxed">
+                        <strong class="text-indigo-800 dark:text-violet-200 block mb-1">
                             ${isEn ? 'Local Preview Draft Saved' : 'تم حفظ مسودة المعاينة محلياً في المتصفح'}
                         </strong>
                         <span>${isEn ? 'Name:' : 'الاسم:'} <strong>${escapeAttr(d.fullName)}</strong> • ${escapeAttr(d.governorate)} • ${escapeAttr(d.track)} (${escapeAttr(d.submittedAt)})</span>
@@ -2680,7 +2832,7 @@
             <section class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-view">
                 <div class="theme-surface rounded-3xl p-7 sm:p-9 space-y-6">
                     <div>
-                        <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">IRIS • CONTACT</span>
+                        <span class="text-xs font-extrabold text-indigo-700 dark:text-violet-300">IRIS • CONTACT</span>
                         <h1 class="text-3xl font-black mt-1">${isEn ? 'Contact Us' : 'تواصل معنا'}</h1>
                     </div>
                     <form onsubmit="handleContactSubmit(event)" class="space-y-4">
@@ -2736,6 +2888,7 @@
             deferredInstallPrompt = null;
             state.installPromptReady = false;
             state.isAppInstalled = true;
+            safeWriteJson(STORAGE_ANDROID_INSTALLED_KEY, true);
             closeAndroidInstallModal();
             showToast(t('androidInstalledToast'));
             scheduleRender();
@@ -2746,6 +2899,7 @@
             applyTheme();
             renderStaticSunEmblems();
             applyLanguageDirection();
+            registerDynamicServiceWorker();
             renderPage();
         })();
     </script>
