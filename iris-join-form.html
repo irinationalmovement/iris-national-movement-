@@ -308,6 +308,16 @@
             return 'قيد المراجعة';
         }
 
+        function fittedFontSize(ctx, text, maxWidth, startPx, minPx, weight = 800, family = 'Cairo, sans-serif') {
+            let size = startPx;
+            ctx.font = `${weight} ${size}px ${family}`;
+            while (size > minPx && ctx.measureText(text).width > maxWidth) {
+                size -= 1;
+                ctx.font = `${weight} ${size}px ${family}`;
+            }
+            return size;
+        }
+
         async function hashSecret(str) {
             const data = new TextEncoder().encode(String(str || ''));
             const buf = await crypto.subtle.digest('SHA-256', data);
@@ -461,7 +471,7 @@
             render();
         }
 
-        /* ==================== Blue-Shifted Royal & Visible Cuneiform ID Renderer ==================== */
+        /* ==================== Frameless Blue-Shifted Cuneiform ID Renderer ==================== */
         let cachedPhotoSrc = '';
         let cachedPhotoImg = null;
         let rafCanvasId = null;
@@ -495,15 +505,7 @@
             return g;
         }
 
-        function blueRoyalPanelGrad(ctx, x0, y0, x1, y1) {
-            const g = ctx.createLinearGradient(x0, y0, x1, y1);
-            g.addColorStop(0, '#232B66');
-            g.addColorStop(0.55, '#191F4E');
-            g.addColorStop(1, '#101436');
-            return g;
-        }
-
-        function drawExactSiteSunLogo(ctx, cx, cy, size, color = '#BFDBFE') {
+        function drawExactSiteSunLogo(ctx, cx, cy, size, color = '#93C5FD') {
             const scale = size / 200;
             const lw = Math.max(2.2, 3.2 * scale);
 
@@ -564,7 +566,6 @@
             ctx.restore();
         }
 
-        // Bold, clearly visible cuneiform wedge glyph
         function drawCuneiformWedge(ctx, x, y, angleRad, len, spread, fillCol, strokeCol) {
             ctx.save();
             ctx.translate(x, y);
@@ -586,30 +587,25 @@
             ctx.restore();
         }
 
-        // Distinct cuneiform characters placed visibly in open card areas
         function drawVisibleCuneiformGlyphs(ctx, w, h, isPortrait, isBack) {
             const signSets = [
-                // AN / Dingir star-like cuneiform mark
                 [
                     [0, 14, 0, 30, 6.5],
                     [16, 2, 0.45, 22, 5.5],
                     [16, 26, -0.45, 22, 5.5],
                     [26, 14, 0, 18, 5.5]
                 ],
-                // KUR / Mountain cuneiform mark
                 [
                     [0, 4, 0, 28, 6.5],
                     [14, 14, 0, 24, 6],
                     [28, 24, 0, 20, 5.5]
                 ],
-                // EN / Lord cuneiform mark
                 [
                     [0, 0, 0, 32, 6.5],
                     [14, 8, 0, 20, 5.5],
                     [14, 22, 0, 20, 5.5],
                     [28, 15, 0.3, 18, 5]
                 ],
-                // KAL / Strong cuneiform mark
                 [
                     [4, 2, 0.25, 26, 6],
                     [18, 0, 0, 30, 6.5],
@@ -620,16 +616,16 @@
             const spots = isPortrait
                 ? (isBack
                     ? [
-                        { x: 105, y: 245, s: 1.35 },
-                        { x: w - 165, y: 245, s: 1.35 },
-                        { x: 105, y: 1215, s: 1.3 },
-                        { x: w - 165, y: 1215, s: 1.3 }
+                        { x: 115, y: 245, s: 1.35 },
+                        { x: w - 175, y: 245, s: 1.35 },
+                        { x: 115, y: 1210, s: 1.3 },
+                        { x: w - 175, y: 1210, s: 1.3 }
                     ]
                     : [
-                        { x: 95, y: 315, s: 1.4 },
-                        { x: w - 175, y: 315, s: 1.4 },
-                        { x: 95, y: 545, s: 1.35 },
-                        { x: w - 175, y: 545, s: 1.35 }
+                        { x: 95, y: 260, s: 1.35 },
+                        { x: w - 165, y: 260, s: 1.35 },
+                        { x: 95, y: 510, s: 1.35 },
+                        { x: w - 165, y: 510, s: 1.35 }
                     ])
                 : (isBack
                     ? [
@@ -687,7 +683,6 @@
             ctx.restore();
         }
 
-        // Site-aligned background shifted noticeably toward blue
         function drawBlueShiftedCardBase(ctx, w, h, isPortrait, isBack) {
             const bg = ctx.createLinearGradient(0, 0, w, h);
             bg.addColorStop(0, '#1D255C');
@@ -773,87 +768,74 @@
             const statusLabel = resolveCardStatusLabel(person);
             const idStr = String(person.application_number || 'IRIS-000A000B0C');
 
-            // Photo strictly on the left
-            drawPhotoBox(ctx, photoImg, 72, 86, 405, 565, 32);
+            // Portrait-proportioned photo strictly on the left
+            drawPhotoBox(ctx, photoImg, 72, 78, 400, 560, 32);
 
-            // Exact site sun emblem + header
-            drawExactSiteSunLogo(ctx, 1375, 145, 116, '#93C5FD');
+            // Top right sun logo + header
+            drawExactSiteSunLogo(ctx, 1375, 140, 114, '#93C5FD');
 
             ctx.save();
             ctx.fillStyle = '#F8FAFC';
             ctx.textAlign = 'center';
-            ctx.font = '900 58px Cairo, sans-serif';
-            ctx.fillText('حركة إيرس الوطنية', 895, 142);
+            ctx.font = '900 54px Cairo, sans-serif';
+            ctx.fillText('حركة إيرس الوطنية', 895, 138);
 
             ctx.fillStyle = '#93C5FD';
-            ctx.font = '700 26px Inter, sans-serif';
-            ctx.fillText('IRIS NATIONAL MOVEMENT', 895, 192);
+            ctx.font = '700 25px Inter, sans-serif';
+            ctx.fillText('IRIS NATIONAL MOVEMENT', 895, 186);
             ctx.restore();
 
-            // Name & Role without prefixes
+            // Frameless Name & Role (smaller font so long titles fit cleanly)
+            const centerX = 992;
+            const maxTextW = 860;
+            const namePx = fittedFontSize(ctx, nameStr, maxTextW, 44, 26, 900);
             ctx.save();
-            ctx.beginPath();
-            ctx.roundRect(525, 250, 935, 200, 28);
-            ctx.fillStyle = 'rgba(29, 38, 94, 0.82)';
-            ctx.fill();
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = 'rgba(147, 197, 253, 0.45)';
-            ctx.stroke();
-
             ctx.fillStyle = '#FFFFFF';
             ctx.textAlign = 'center';
-            ctx.font = '900 54px Cairo, sans-serif';
-            ctx.fillText(nameStr, 992, 334);
+            ctx.font = `900 ${namePx}px Cairo, sans-serif`;
+            ctx.fillText(nameStr, centerX, 305);
 
+            const rolePx = fittedFontSize(ctx, roleStr, maxTextW, 30, 19, 800);
             ctx.fillStyle = '#FDE68A';
-            ctx.font = '800 36px Cairo, sans-serif';
-            ctx.fillText(roleStr, 992, 404);
-            ctx.restore();
+            ctx.font = `800 ${rolePx}px Cairo, sans-serif`;
+            ctx.fillText(roleStr, centerX, 368);
 
-            // Status & ID bar
-            ctx.save();
+            // Subtle divider line (no box frame)
+            ctx.strokeStyle = 'rgba(147, 197, 253, 0.28)';
+            ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.roundRect(525, 476, 935, 175, 28);
-            ctx.fillStyle = 'rgba(20, 26, 68, 0.88)';
-            ctx.fill();
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = 'rgba(129, 140, 248, 0.48)';
+            ctx.moveTo(580, 412);
+            ctx.lineTo(1405, 412);
             ctx.stroke();
 
+            // Frameless Status & ID at bottom-right
             ctx.fillStyle = '#BFDBFE';
             ctx.textAlign = 'right';
-            ctx.font = '800 28px Cairo, sans-serif';
-            ctx.fillText('الحالة', 1420, 532);
+            ctx.font = '800 24px Cairo, sans-serif';
+            ctx.fillText('الحالة', 1410, 472);
+
+            const stPx = fittedFontSize(ctx, statusLabel, 380, 32, 20, 900);
             ctx.fillStyle = '#FDE68A';
-            ctx.font = '900 36px Cairo, sans-serif';
-            ctx.fillText(statusLabel, 1420, 582);
+            ctx.font = `900 ${stPx}px Cairo, sans-serif`;
+            ctx.fillText(statusLabel, 1410, 520);
 
             ctx.fillStyle = '#BFDBFE';
             ctx.textAlign = 'left';
-            ctx.font = '800 28px Cairo, sans-serif';
-            ctx.fillText('رقم العضوية (ID)', 565, 532);
+            ctx.font = '800 24px Cairo, sans-serif';
+            ctx.fillText('رقم العضوية (ID)', 575, 472);
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = '800 30px monospace';
-            ctx.fillText(idStr, 565, 582);
-            ctx.restore();
+            ctx.font = '800 28px monospace';
+            ctx.fillText(idStr, 575, 520);
 
-            // Bottom strip
-            ctx.save();
-            ctx.beginPath();
-            ctx.roundRect(72, 686, w - 144, 245, 28);
-            ctx.fillStyle = blueRoyalPanelGrad(ctx, 72, 686, w - 72, 931);
-            ctx.fill();
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = 'rgba(147, 197, 253, 0.36)';
-            ctx.stroke();
-
-            ctx.fillStyle = '#DBEAFE';
+            ctx.fillStyle = '#C4B5FD';
             ctx.textAlign = 'center';
-            ctx.font = '800 30px Cairo, sans-serif';
-            ctx.fillText('معاً .. لبناء وطن أقوى', w / 2, 745);
-
-            drawBarcode(ctx, 115, 782, w - 230, 108, '#DBEAFE');
+            ctx.font = '700 25px Cairo, sans-serif';
+            ctx.fillText('معاً .. لبناء وطن أقوى', centerX, 598);
             ctx.restore();
+
+            // Bottom strip with large corner sun emblem
+            drawBarcode(ctx, 115, 735, 920, 130, '#DBEAFE');
+            drawExactSiteSunLogo(ctx, 1320, 795, 195, '#FDE68A');
         }
 
         function drawFrontPortrait(ctx, w, h, person, photoImg) {
@@ -865,69 +847,60 @@
             const idStr = String(person.application_number || 'IRIS-000A000B0C');
 
             // Top bar with exact site sun emblem + title
-            drawExactSiteSunLogo(ctx, 865, 145, 112, '#93C5FD');
+            drawExactSiteSunLogo(ctx, 868, 132, 106, '#93C5FD');
 
             ctx.save();
             ctx.fillStyle = '#F8FAFC';
             ctx.textAlign = 'center';
-            ctx.font = '900 46px Cairo, sans-serif';
-            ctx.fillText('حركة إيرس الوطنية', 445, 132);
-            ctx.fillStyle = '#93C5FD';
-            ctx.font = '700 22px Inter, sans-serif';
-            ctx.fillText('IRIS NATIONAL MOVEMENT', 445, 176);
-            ctx.restore();
-
-            // Photo in upper section
-            drawPhotoBox(ctx, photoImg, 272, 225, 480, 425, 32);
-
-            // Name & Role directly beneath photo (no prefixes)
-            ctx.save();
-            ctx.beginPath();
-            ctx.roundRect(68, 680, w - 136, 205, 30);
-            ctx.fillStyle = 'rgba(29, 38, 94, 0.84)';
-            ctx.fill();
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = 'rgba(147, 197, 253, 0.45)';
-            ctx.stroke();
-
-            ctx.fillStyle = '#FFFFFF';
-            ctx.textAlign = 'center';
-            ctx.font = '900 52px Cairo, sans-serif';
-            ctx.fillText(nameStr, w / 2, 764);
-
-            ctx.fillStyle = '#FDE68A';
-            ctx.font = '800 36px Cairo, sans-serif';
-            ctx.fillText(roleStr, w / 2, 838);
-            ctx.restore();
-
-            // Bottom status & ID box
-            ctx.save();
-            ctx.beginPath();
-            ctx.roundRect(68, 916, w - 136, 536, 32);
-            ctx.fillStyle = blueRoyalPanelGrad(ctx, 68, 916, w - 68, 1452);
-            ctx.fill();
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = 'rgba(147, 197, 253, 0.36)';
-            ctx.stroke();
-
-            ctx.fillStyle = '#BFDBFE';
-            ctx.textAlign = 'center';
-            ctx.font = '800 30px Cairo, sans-serif';
-            ctx.fillText('الحالة', w / 2, 988);
-
-            ctx.fillStyle = '#FDE68A';
             ctx.font = '900 44px Cairo, sans-serif';
-            ctx.fillText(statusLabel, w / 2, 1048);
+            ctx.fillText('حركة إيرس الوطنية', 445, 122);
+            ctx.fillStyle = '#93C5FD';
+            ctx.font = '700 21px Inter, sans-serif';
+            ctx.fillText('IRIS NATIONAL MOVEMENT', 445, 164);
+            ctx.restore();
+
+            // Portrait photo (tall vertical proportions like landscape)
+            drawPhotoBox(ctx, photoImg, 272, 206, 480, 560, 32);
+
+            // Frameless Name & Role directly below portrait photo (smaller font for long titles)
+            const maxW = w - 130;
+            const namePx = fittedFontSize(ctx, nameStr, maxW, 42, 24, 900);
+            ctx.save();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'center';
+            ctx.font = `900 ${namePx}px Cairo, sans-serif`;
+            ctx.fillText(nameStr, w / 2, 822);
+
+            const rolePx = fittedFontSize(ctx, roleStr, maxW, 28, 18, 800);
+            ctx.fillStyle = '#FDE68A';
+            ctx.font = `800 ${rolePx}px Cairo, sans-serif`;
+            ctx.fillText(roleStr, w / 2, 878);
+
+            // Frameless Status & ID below role
+            ctx.fillStyle = '#BFDBFE';
+            ctx.font = '800 24px Cairo, sans-serif';
+            ctx.fillText('الحالة', w / 2, 945);
+
+            const stPx = fittedFontSize(ctx, statusLabel, maxW, 34, 20, 900);
+            ctx.fillStyle = '#FDE68A';
+            ctx.font = `900 ${stPx}px Cairo, sans-serif`;
+            ctx.fillText(statusLabel, w / 2, 995);
 
             ctx.fillStyle = '#BFDBFE';
-            ctx.font = '800 28px Cairo, sans-serif';
-            ctx.fillText('رقم العضوية (ID)', w / 2, 1130);
+            ctx.font = '800 24px Cairo, sans-serif';
+            ctx.fillText('رقم العضوية (ID)', w / 2, 1060);
 
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = '800 34px monospace';
-            ctx.fillText(idStr, w / 2, 1184);
+            ctx.font = '800 30px monospace';
+            ctx.fillText(idStr, w / 2, 1106);
 
-            drawBarcode(ctx, 130, 1235, w - 260, 160, '#DBEAFE');
+            // Barcode + large corner emblem at bottom
+            drawBarcode(ctx, 95, 1175, 535, 175, '#DBEAFE');
+            drawExactSiteSunLogo(ctx, 815, 1265, 225, '#FDE68A');
+
+            ctx.fillStyle = '#C4B5FD';
+            ctx.font = '800 28px Cairo, sans-serif';
+            ctx.fillText('— معاً .. لبناء وطن أقوى —', w / 2, 1425);
             ctx.restore();
         }
 
@@ -950,21 +923,13 @@
             ctx.fillText('حركة إيرس الوطنية — بطاقة عضوية رسمية', w / 2, 174);
             ctx.restore();
 
-            ctx.save();
-            ctx.beginPath();
-            ctx.roundRect(72, 235, 680, 365, 28);
-            ctx.fillStyle = 'rgba(29, 38, 94, 0.84)';
-            ctx.fill();
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = 'rgba(147, 197, 253, 0.44)';
-            ctx.stroke();
-
             const infoRows = [
                 { label: 'التولد', val: birthStr },
                 { label: 'تاريخ الإصدار', val: issueStr },
                 { label: 'تاريخ الانتهاء', val: expiryStr }
             ];
 
+            ctx.save();
             infoRows.forEach((item, idx) => {
                 const ry = 315 + idx * 105;
                 ctx.fillStyle = '#BFDBFE';
@@ -986,16 +951,6 @@
                     ctx.stroke();
                 }
             });
-            ctx.restore();
-
-            ctx.save();
-            ctx.beginPath();
-            ctx.roundRect(784, 235, 680, 365, 28);
-            ctx.fillStyle = blueRoyalPanelGrad(ctx, 784, 235, 1464, 600);
-            ctx.fill();
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = 'rgba(147, 197, 253, 0.44)';
-            ctx.stroke();
 
             ctx.fillStyle = '#FDE68A';
             ctx.textAlign = 'center';
@@ -1007,27 +962,19 @@
             ctx.fillText(idStr, 1124, 352);
 
             drawBarcode(ctx, 845, 395, 558, 155, '#DBEAFE');
-            ctx.restore();
-
-            ctx.save();
-            ctx.beginPath();
-            ctx.roundRect(72, 632, w - 144, 300, 28);
-            ctx.fillStyle = 'rgba(23, 29, 74, 0.9)';
-            ctx.fill();
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = 'rgba(147, 197, 253, 0.36)';
-            ctx.stroke();
 
             ctx.fillStyle = '#E0E7FF';
-            ctx.textAlign = 'center';
-            ctx.font = '700 28px Cairo, sans-serif';
-            ctx.fillText('هذه البطاقة خاصة بحاملها وتُستخدم وفق ضوابط حركة إيرس الوطنية.', w / 2, 705);
-            ctx.fillText('يُرجى تسليمها لأقرب مقر أو جهة مخولة في حال العثور عليها.', w / 2, 758);
+            ctx.font = '700 27px Cairo, sans-serif';
+            ctx.fillText('هذه البطاقة خاصة بحاملها وتُستخدم وفق ضوابط حركة إيرس الوطنية.', 630, 725);
+            ctx.fillText('يُرجى تسليمها لأقرب مقر أو جهة مخولة في حال العثور عليها.', 630, 780);
 
             ctx.fillStyle = '#FDE68A';
-            ctx.font = '900 36px Cairo, sans-serif';
-            ctx.fillText('— معاً .. لبناء وطن أقوى —', w / 2, 855);
+            ctx.font = '900 34px Cairo, sans-serif';
+            ctx.fillText('— معاً .. لبناء وطن أقوى —', 630, 865);
             ctx.restore();
+
+            // Large second emblem in bottom-right corner
+            drawExactSiteSunLogo(ctx, 1315, 775, 220, '#93C5FD');
         }
 
         function drawBackPortrait(ctx, w, h, person) {
@@ -1037,26 +984,17 @@
             const birthStr = formatBirthDate(person);
             const { issueStr, expiryStr } = computeIssueAndExpiry(person.created_at);
 
-            drawExactSiteSunLogo(ctx, w / 2, 155, 124, '#93C5FD');
+            drawExactSiteSunLogo(ctx, w / 2, 150, 122, '#93C5FD');
 
             ctx.save();
             ctx.fillStyle = '#F8FAFC';
             ctx.textAlign = 'center';
-            ctx.font = '900 48px Cairo, sans-serif';
-            ctx.fillText('حركة إيرس الوطنية', w / 2, 274);
+            ctx.font = '900 46px Cairo, sans-serif';
+            ctx.fillText('حركة إيرس الوطنية', w / 2, 268);
             ctx.fillStyle = '#93C5FD';
-            ctx.font = '700 24px Cairo, sans-serif';
-            ctx.fillText('التولد وتواريخ البطاقة والباركود', w / 2, 320);
+            ctx.font = '700 23px Cairo, sans-serif';
+            ctx.fillText('التولد وتواريخ البطاقة والباركود', w / 2, 312);
             ctx.restore();
-
-            ctx.save();
-            ctx.beginPath();
-            ctx.roundRect(68, 365, w - 136, 375, 30);
-            ctx.fillStyle = 'rgba(29, 38, 94, 0.84)';
-            ctx.fill();
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = 'rgba(147, 197, 253, 0.44)';
-            ctx.stroke();
 
             const infoRows = [
                 { label: 'التولد', val: birthStr },
@@ -1064,68 +1002,51 @@
                 { label: 'تاريخ الانتهاء', val: expiryStr }
             ];
 
+            ctx.save();
             infoRows.forEach((item, idx) => {
-                const ry = 445 + idx * 108;
+                const ry = 435 + idx * 102;
                 ctx.fillStyle = '#BFDBFE';
                 ctx.textAlign = 'right';
-                ctx.font = '800 32px Cairo, sans-serif';
+                ctx.font = '800 30px Cairo, sans-serif';
                 ctx.fillText(item.label, w - 115, ry);
 
                 ctx.fillStyle = '#FFFFFF';
                 ctx.textAlign = 'left';
-                ctx.font = '800 30px Cairo, sans-serif';
+                ctx.font = '800 28px Cairo, sans-serif';
                 ctx.fillText(item.val, 115, ry);
 
                 if (idx < infoRows.length - 1) {
                     ctx.strokeStyle = 'rgba(147, 197, 253, 0.24)';
                     ctx.lineWidth = 2;
                     ctx.beginPath();
-                    ctx.moveTo(115, ry + 44);
-                    ctx.lineTo(w - 115, ry + 44);
+                    ctx.moveTo(115, ry + 40);
+                    ctx.lineTo(w - 115, ry + 40);
                     ctx.stroke();
                 }
             });
-            ctx.restore();
-
-            ctx.save();
-            ctx.beginPath();
-            ctx.roundRect(68, 780, w - 136, 420, 30);
-            ctx.fillStyle = blueRoyalPanelGrad(ctx, 68, 780, w - 68, 1200);
-            ctx.fill();
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = 'rgba(147, 197, 253, 0.44)';
-            ctx.stroke();
 
             ctx.fillStyle = '#FDE68A';
             ctx.textAlign = 'center';
-            ctx.font = '900 34px Cairo, sans-serif';
-            ctx.fillText('الباركود ورقم العضوية', w / 2, 850);
+            ctx.font = '900 32px Cairo, sans-serif';
+            ctx.fillText('الباركود ورقم العضوية', w / 2, 815);
 
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = '800 32px monospace';
-            ctx.fillText(idStr, w / 2, 908);
+            ctx.font = '800 30px monospace';
+            ctx.fillText(idStr, w / 2, 868);
 
-            drawBarcode(ctx, 130, 960, w - 260, 180, '#DBEAFE');
-            ctx.restore();
-
-            ctx.save();
-            ctx.beginPath();
-            ctx.roundRect(68, 1240, w - 136, 200, 30);
-            ctx.fillStyle = 'rgba(23, 29, 74, 0.9)';
-            ctx.fill();
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = 'rgba(147, 197, 253, 0.36)';
-            ctx.stroke();
+            drawBarcode(ctx, 130, 915, w - 260, 165, '#DBEAFE');
 
             ctx.fillStyle = '#E0E7FF';
-            ctx.textAlign = 'center';
-            ctx.font = '700 26px Cairo, sans-serif';
-            ctx.fillText('بطاقة رسمية صادرة عن حركة إيرس الوطنية', w / 2, 1312);
+            ctx.font = '700 25px Cairo, sans-serif';
+            ctx.fillText('بطاقة رسمية صادرة عن حركة إيرس الوطنية', 395, 1165);
 
             ctx.fillStyle = '#FDE68A';
-            ctx.font = '900 36px Cairo, sans-serif';
-            ctx.fillText('— معاً .. لبناء وطن أقوى —', w / 2, 1384);
+            ctx.font = '900 32px Cairo, sans-serif';
+            ctx.fillText('— معاً .. لبناء وطن أقوى —', 395, 1235);
             ctx.restore();
+
+            // Large second emblem in bottom-right corner
+            drawExactSiteSunLogo(ctx, 815, 1285, 220, '#FDE68A');
         }
 
         function renderCardOnCanvases(frontId, backId, person, orientation) {
