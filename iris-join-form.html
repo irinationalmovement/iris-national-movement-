@@ -8,7 +8,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;700;800&family=Noto+Sans+Cuneiform&display=swap" rel="stylesheet">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -471,10 +471,152 @@
             render();
         }
 
-        /* ==================== Frameless Blue-Shifted Cuneiform ID Renderer ==================== */
+        /* ==================== Authentic Babylonian Cuneiform ID Renderer ==================== */
         let cachedPhotoSrc = '';
         let cachedPhotoImg = null;
         let rafCanvasId = null;
+
+        // Authentic Babylonian cuneiform Unicode characters (U+12000 - U+123FF)
+        const BABYLONIAN_CUNEIFORM_SIGNS = [
+            '𒀭', // AN / DINGIR (Sky / Divinity - Babylonian standard sign)
+            '𒂗', // EN (Lord)
+            '𒆠', // KI (Earth / Place)
+            '𒆳', // KUR (Land / Mountain)
+            '𒌷', // URU (City)
+            '𒈗', // LUGAL (King)
+            '𒊍', // AZ
+            '𒌓', // UTU / UD (Sun / Light)
+            '𒁹', // DIS (One / Vertical stylus wedge)
+            '𒀀'  // A (Water / Seed)
+        ];
+
+        function hasNativeCuneiformGlyphSupport(ctx) {
+            ctx.save();
+            ctx.font = '42px "Noto Sans Cuneiform", "Segoe UI Historic", "Arial Unicode MS", sans-serif';
+            const wGlyph = ctx.measureText('𒀭').width;
+            const wMissing = ctx.measureText('\u{1FFFF}').width;
+            ctx.restore();
+            return wGlyph > 10 && Math.abs(wGlyph - wMissing) > 2;
+        }
+
+        // Draws an authentic Babylonian stylus reed impression: wide angled head + tapering stylus body
+        function drawStylusImpression(ctx, x, y, angleRad, length, headWidth, fillCol, strokeCol) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angleRad);
+
+            // Authentic cuneiform reed stylus shape: wide top/left impression tapering toward tip
+            ctx.beginPath();
+            ctx.moveTo(-headWidth * 0.52, -headWidth * 0.42);
+            ctx.lineTo(headWidth * 0.52, -headWidth * 0.42);
+            ctx.lineTo(headWidth * 0.24, length * 0.72);
+            ctx.quadraticCurveTo(0, length * 1.04, -headWidth * 0.24, length * 0.72);
+            ctx.closePath();
+
+            ctx.fillStyle = fillCol;
+            ctx.fill();
+
+            if (strokeCol) {
+                ctx.strokeStyle = strokeCol;
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        // Authentic Babylonian multi-wedge cuneiform sign composite (AN / DINGIR, EN, KUR, LUGAL)
+        function drawBabylonianSignComposite(ctx, x, y, scale, signIndex, fillCol, strokeCol) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(scale, scale);
+
+            const mod = signIndex % 4;
+            if (mod === 0) {
+                // AN / DINGIR star sign: 3 intersecting stylus wedges + vertical wedge
+                drawStylusImpression(ctx, 0, -28, 0.45, 56, 13, fillCol, strokeCol);
+                drawStylusImpression(ctx, 26, -12, 1.35, 54, 13, fillCol, strokeCol);
+                drawStylusImpression(ctx, -22, 6, 0.15, 52, 12, fillCol, strokeCol);
+                drawStylusImpression(ctx, 4, -22, 0.04, 48, 12, fillCol, strokeCol);
+            } else if (mod === 1) {
+                // EN sign: horizontal/angled upper & lower stylus strokes + vertical anchor
+                drawStylusImpression(ctx, -22, -16, 1.32, 46, 12, fillCol, strokeCol);
+                drawStylusImpression(ctx, -20, 6, 1.32, 46, 12, fillCol, strokeCol);
+                drawStylusImpression(ctx, 18, -22, 0.08, 52, 13, fillCol, strokeCol);
+                drawStylusImpression(ctx, 4, -12, 1.45, 36, 11, fillCol, strokeCol);
+            } else if (mod === 2) {
+                // KUR sign: classic stepped cuneiform wedge cluster
+                drawStylusImpression(ctx, -20, -24, 0.22, 46, 12, fillCol, strokeCol);
+                drawStylusImpression(ctx, 2, -14, 0.22, 44, 12, fillCol, strokeCol);
+                drawStylusImpression(ctx, 22, -4, 0.22, 42, 12, fillCol, strokeCol);
+                drawStylusImpression(ctx, -6, 14, 1.35, 48, 11, fillCol, strokeCol);
+            } else {
+                // LUGAL / URU sign: dense Babylonian wedge group
+                drawStylusImpression(ctx, -22, -22, 1.3, 44, 12, fillCol, strokeCol);
+                drawStylusImpression(ctx, 14, -24, 0.12, 50, 12, fillCol, strokeCol);
+                drawStylusImpression(ctx, -18, 4, 0.25, 42, 11, fillCol, strokeCol);
+                drawStylusImpression(ctx, 12, 8, 1.35, 38, 11, fillCol, strokeCol);
+            }
+
+            ctx.restore();
+        }
+
+        function drawBabylonianCuneiformLayer(ctx, w, h, isPortrait, isBack) {
+            const nativeGlyphs = hasNativeCuneiformGlyphSupport(ctx);
+
+            const spots = isPortrait
+                ? (isBack
+                    ? [
+                        { x: 115, y: 245, s: 1.05, idx: 0 },
+                        { x: w - 125, y: 245, s: 1.05, idx: 1 },
+                        { x: 115, y: 1205, s: 1.0, idx: 2 },
+                        { x: w - 125, y: 1205, s: 1.0, idx: 3 }
+                    ]
+                    : [
+                        { x: 105, y: 265, s: 1.08, idx: 0 },
+                        { x: w - 115, y: 265, s: 1.08, idx: 2 },
+                        { x: 105, y: 525, s: 1.05, idx: 1 },
+                        { x: w - 115, y: 525, s: 1.05, idx: 3 }
+                    ])
+                : (isBack
+                    ? [
+                        { x: 120, y: 118, s: 1.0, idx: 0 },
+                        { x: 465, y: 118, s: 0.95, idx: 1 },
+                        { x: 1035, y: 118, s: 0.95, idx: 2 },
+                        { x: 130, y: 865, s: 1.0, idx: 3 },
+                        { x: w - 135, y: 865, s: 1.0, idx: 0 }
+                    ]
+                    : [
+                        { x: 550, y: 120, s: 1.0, idx: 0 },
+                        { x: 1200, y: 120, s: 1.0, idx: 1 },
+                        { x: 125, y: 715, s: 0.95, idx: 2 },
+                        { x: 445, y: 715, s: 0.95, idx: 3 }
+                    ]);
+
+            ctx.save();
+            spots.forEach((sp, i) => {
+                const fillCol = i % 2 === 0
+                    ? 'rgba(147, 197, 253, 0.36)'
+                    : 'rgba(253, 230, 138, 0.30)';
+                const strokeCol = i % 2 === 0
+                    ? 'rgba(191, 219, 254, 0.55)'
+                    : 'rgba(254, 240, 138, 0.44)';
+
+                if (nativeGlyphs) {
+                    const signChar = BABYLONIAN_CUNEIFORM_SIGNS[(sp.idx + (isBack ? 2 : 0)) % BABYLONIAN_CUNEIFORM_SIGNS.length];
+                    ctx.font = `${Math.round(54 * sp.s)}px "Noto Sans Cuneiform", "Segoe UI Historic", "Arial Unicode MS", sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = fillCol;
+                    ctx.fillText(signChar, sp.x, sp.y);
+                    ctx.strokeStyle = strokeCol;
+                    ctx.lineWidth = 1.2;
+                    ctx.strokeText(signChar, sp.x, sp.y);
+                } else {
+                    drawBabylonianSignComposite(ctx, sp.x, sp.y, sp.s, sp.idx + (isBack ? 2 : 0), fillCol, strokeCol);
+                }
+            });
+            ctx.restore();
+        }
 
         function getCachedPhoto(src, onReady) {
             if (!src) {
@@ -566,108 +708,6 @@
             ctx.restore();
         }
 
-        function drawCuneiformWedge(ctx, x, y, angleRad, len, spread, fillCol, strokeCol) {
-            ctx.save();
-            ctx.translate(x, y);
-            ctx.rotate(angleRad);
-            ctx.fillStyle = fillCol;
-            ctx.beginPath();
-            ctx.moveTo(0, -spread * 0.52);
-            ctx.lineTo(len, -spread * 1.15);
-            ctx.lineTo(len * 0.86, 0);
-            ctx.lineTo(len, spread * 1.15);
-            ctx.lineTo(0, spread * 0.52);
-            ctx.closePath();
-            ctx.fill();
-            if (strokeCol) {
-                ctx.strokeStyle = strokeCol;
-                ctx.lineWidth = 1.4;
-                ctx.stroke();
-            }
-            ctx.restore();
-        }
-
-        function drawVisibleCuneiformGlyphs(ctx, w, h, isPortrait, isBack) {
-            const signSets = [
-                [
-                    [0, 14, 0, 30, 6.5],
-                    [16, 2, 0.45, 22, 5.5],
-                    [16, 26, -0.45, 22, 5.5],
-                    [26, 14, 0, 18, 5.5]
-                ],
-                [
-                    [0, 4, 0, 28, 6.5],
-                    [14, 14, 0, 24, 6],
-                    [28, 24, 0, 20, 5.5]
-                ],
-                [
-                    [0, 0, 0, 32, 6.5],
-                    [14, 8, 0, 20, 5.5],
-                    [14, 22, 0, 20, 5.5],
-                    [28, 15, 0.3, 18, 5]
-                ],
-                [
-                    [4, 2, 0.25, 26, 6],
-                    [18, 0, 0, 30, 6.5],
-                    [4, 24, -0.25, 24, 6]
-                ]
-            ];
-
-            const spots = isPortrait
-                ? (isBack
-                    ? [
-                        { x: 115, y: 245, s: 1.35 },
-                        { x: w - 175, y: 245, s: 1.35 },
-                        { x: 115, y: 1210, s: 1.3 },
-                        { x: w - 175, y: 1210, s: 1.3 }
-                    ]
-                    : [
-                        { x: 95, y: 260, s: 1.35 },
-                        { x: w - 165, y: 260, s: 1.35 },
-                        { x: 95, y: 510, s: 1.35 },
-                        { x: w - 165, y: 510, s: 1.35 }
-                    ])
-                : (isBack
-                    ? [
-                        { x: 115, y: 115, s: 1.35 },
-                        { x: 460, y: 115, s: 1.3 },
-                        { x: 1030, y: 115, s: 1.3 },
-                        { x: 125, y: 865, s: 1.35 },
-                        { x: w - 210, y: 865, s: 1.35 }
-                    ]
-                    : [
-                        { x: 545, y: 120, s: 1.35 },
-                        { x: 1205, y: 120, s: 1.35 },
-                        { x: 115, y: 715, s: 1.3 },
-                        { x: 445, y: 715, s: 1.3 }
-                    ]);
-
-            ctx.save();
-            spots.forEach((sp, idx) => {
-                const glyph = signSets[(idx + (isBack ? 2 : 0)) % signSets.length];
-                const fillCol = idx % 2 === 0
-                    ? 'rgba(147, 197, 253, 0.34)'
-                    : 'rgba(253, 230, 138, 0.28)';
-                const strokeCol = idx % 2 === 0
-                    ? 'rgba(191, 219, 254, 0.52)'
-                    : 'rgba(254, 240, 138, 0.42)';
-
-                glyph.forEach(([dx, dy, ang, ln, spr]) => {
-                    drawCuneiformWedge(
-                        ctx,
-                        sp.x + dx * sp.s,
-                        sp.y + dy * sp.s,
-                        ang,
-                        ln * sp.s,
-                        spr * sp.s,
-                        fillCol,
-                        strokeCol
-                    );
-                });
-            });
-            ctx.restore();
-        }
-
         function drawBarcode(ctx, x, y, w, h, barColor = '#E0F2FE') {
             ctx.save();
             ctx.fillStyle = barColor;
@@ -703,7 +743,7 @@
             ctx.fillStyle = glowPurple;
             ctx.fillRect(0, 0, w, h);
 
-            drawVisibleCuneiformGlyphs(ctx, w, h, isPortrait, isBack);
+            drawBabylonianCuneiformLayer(ctx, w, h, isPortrait, isBack);
 
             ctx.save();
             ctx.beginPath();
@@ -768,10 +808,7 @@
             const statusLabel = resolveCardStatusLabel(person);
             const idStr = String(person.application_number || 'IRIS-000A000B0C');
 
-            // Portrait-proportioned photo strictly on the left
             drawPhotoBox(ctx, photoImg, 72, 78, 400, 560, 32);
-
-            // Top right sun logo + header
             drawExactSiteSunLogo(ctx, 1375, 140, 114, '#93C5FD');
 
             ctx.save();
@@ -785,7 +822,6 @@
             ctx.fillText('IRIS NATIONAL MOVEMENT', 895, 186);
             ctx.restore();
 
-            // Frameless Name & Role (smaller font so long titles fit cleanly)
             const centerX = 992;
             const maxTextW = 860;
             const namePx = fittedFontSize(ctx, nameStr, maxTextW, 44, 26, 900);
@@ -800,7 +836,6 @@
             ctx.font = `800 ${rolePx}px Cairo, sans-serif`;
             ctx.fillText(roleStr, centerX, 368);
 
-            // Subtle divider line (no box frame)
             ctx.strokeStyle = 'rgba(147, 197, 253, 0.28)';
             ctx.lineWidth = 2;
             ctx.beginPath();
@@ -808,7 +843,6 @@
             ctx.lineTo(1405, 412);
             ctx.stroke();
 
-            // Frameless Status & ID at bottom-right
             ctx.fillStyle = '#BFDBFE';
             ctx.textAlign = 'right';
             ctx.font = '800 24px Cairo, sans-serif';
@@ -833,7 +867,6 @@
             ctx.fillText('معاً .. لبناء وطن أقوى', centerX, 598);
             ctx.restore();
 
-            // Bottom strip with large corner sun emblem
             drawBarcode(ctx, 115, 735, 920, 130, '#DBEAFE');
             drawExactSiteSunLogo(ctx, 1320, 795, 195, '#FDE68A');
         }
@@ -846,7 +879,6 @@
             const statusLabel = resolveCardStatusLabel(person);
             const idStr = String(person.application_number || 'IRIS-000A000B0C');
 
-            // Top bar with exact site sun emblem + title
             drawExactSiteSunLogo(ctx, 868, 132, 106, '#93C5FD');
 
             ctx.save();
@@ -859,10 +891,8 @@
             ctx.fillText('IRIS NATIONAL MOVEMENT', 445, 164);
             ctx.restore();
 
-            // Portrait photo (tall vertical proportions like landscape)
             drawPhotoBox(ctx, photoImg, 272, 206, 480, 560, 32);
 
-            // Frameless Name & Role directly below portrait photo (smaller font for long titles)
             const maxW = w - 130;
             const namePx = fittedFontSize(ctx, nameStr, maxW, 42, 24, 900);
             ctx.save();
@@ -876,7 +906,6 @@
             ctx.font = `800 ${rolePx}px Cairo, sans-serif`;
             ctx.fillText(roleStr, w / 2, 878);
 
-            // Frameless Status & ID below role
             ctx.fillStyle = '#BFDBFE';
             ctx.font = '800 24px Cairo, sans-serif';
             ctx.fillText('الحالة', w / 2, 945);
@@ -894,7 +923,6 @@
             ctx.font = '800 30px monospace';
             ctx.fillText(idStr, w / 2, 1106);
 
-            // Barcode + large corner emblem at bottom
             drawBarcode(ctx, 95, 1175, 535, 175, '#DBEAFE');
             drawExactSiteSunLogo(ctx, 815, 1265, 225, '#FDE68A');
 
@@ -973,7 +1001,6 @@
             ctx.fillText('— معاً .. لبناء وطن أقوى —', 630, 865);
             ctx.restore();
 
-            // Large second emblem in bottom-right corner
             drawExactSiteSunLogo(ctx, 1315, 775, 220, '#93C5FD');
         }
 
@@ -1045,7 +1072,6 @@
             ctx.fillText('— معاً .. لبناء وطن أقوى —', 395, 1235);
             ctx.restore();
 
-            // Large second emblem in bottom-right corner
             drawExactSiteSunLogo(ctx, 815, 1285, 220, '#FDE68A');
         }
 
