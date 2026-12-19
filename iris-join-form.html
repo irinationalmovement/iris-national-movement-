@@ -224,6 +224,15 @@
             'أخرى'
         ];
 
+        const SPECIALTIES = [
+            'الإعلام والعلاقات العامة',
+            'التنظيم والإدارة',
+            'الشؤون القانونية والحقوقية',
+            'البحوث والدراسات والتخطيط',
+            'العمل المجتمعي والجماهيري',
+            'التقنية والتحول الرقمي'
+        ];
+
         let deferredInstallPrompt = null;
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
@@ -372,6 +381,7 @@
                 landmark: '',
                 phone: '',
                 stage: '',
+                specialty: '',
                 schoolDetail: '',
                 whyJoin: '',
                 email: '',
@@ -476,18 +486,8 @@
         let cachedPhotoImg = null;
         let rafCanvasId = null;
 
-        // Authentic Babylonian cuneiform Unicode characters (U+12000 - U+123FF)
         const BABYLONIAN_CUNEIFORM_SIGNS = [
-            '𒀭', // AN / DINGIR (Sky / Divinity - Babylonian standard sign)
-            '𒂗', // EN (Lord)
-            '𒆠', // KI (Earth / Place)
-            '𒆳', // KUR (Land / Mountain)
-            '𒌷', // URU (City)
-            '𒈗', // LUGAL (King)
-            '𒊍', // AZ
-            '𒌓', // UTU / UD (Sun / Light)
-            '𒁹', // DIS (One / Vertical stylus wedge)
-            '𒀀'  // A (Water / Seed)
+            '𒀭', '𒂗', '𒆠', '𒆳', '𒌷', '𒈗', '𒊍', '𒌓', '𒁹', '𒀀'
         ];
 
         function hasNativeCuneiformGlyphSupport(ctx) {
@@ -499,13 +499,11 @@
             return wGlyph > 10 && Math.abs(wGlyph - wMissing) > 2;
         }
 
-        // Draws an authentic Babylonian stylus reed impression: wide angled head + tapering stylus body
         function drawStylusImpression(ctx, x, y, angleRad, length, headWidth, fillCol, strokeCol) {
             ctx.save();
             ctx.translate(x, y);
             ctx.rotate(angleRad);
 
-            // Authentic cuneiform reed stylus shape: wide top/left impression tapering toward tip
             ctx.beginPath();
             ctx.moveTo(-headWidth * 0.52, -headWidth * 0.42);
             ctx.lineTo(headWidth * 0.52, -headWidth * 0.42);
@@ -524,7 +522,6 @@
             ctx.restore();
         }
 
-        // Authentic Babylonian multi-wedge cuneiform sign composite (AN / DINGIR, EN, KUR, LUGAL)
         function drawBabylonianSignComposite(ctx, x, y, scale, signIndex, fillCol, strokeCol) {
             ctx.save();
             ctx.translate(x, y);
@@ -532,25 +529,21 @@
 
             const mod = signIndex % 4;
             if (mod === 0) {
-                // AN / DINGIR star sign: 3 intersecting stylus wedges + vertical wedge
                 drawStylusImpression(ctx, 0, -28, 0.45, 56, 13, fillCol, strokeCol);
                 drawStylusImpression(ctx, 26, -12, 1.35, 54, 13, fillCol, strokeCol);
                 drawStylusImpression(ctx, -22, 6, 0.15, 52, 12, fillCol, strokeCol);
                 drawStylusImpression(ctx, 4, -22, 0.04, 48, 12, fillCol, strokeCol);
             } else if (mod === 1) {
-                // EN sign: horizontal/angled upper & lower stylus strokes + vertical anchor
                 drawStylusImpression(ctx, -22, -16, 1.32, 46, 12, fillCol, strokeCol);
                 drawStylusImpression(ctx, -20, 6, 1.32, 46, 12, fillCol, strokeCol);
                 drawStylusImpression(ctx, 18, -22, 0.08, 52, 13, fillCol, strokeCol);
                 drawStylusImpression(ctx, 4, -12, 1.45, 36, 11, fillCol, strokeCol);
             } else if (mod === 2) {
-                // KUR sign: classic stepped cuneiform wedge cluster
                 drawStylusImpression(ctx, -20, -24, 0.22, 46, 12, fillCol, strokeCol);
                 drawStylusImpression(ctx, 2, -14, 0.22, 44, 12, fillCol, strokeCol);
                 drawStylusImpression(ctx, 22, -4, 0.22, 42, 12, fillCol, strokeCol);
                 drawStylusImpression(ctx, -6, 14, 1.35, 48, 11, fillCol, strokeCol);
             } else {
-                // LUGAL / URU sign: dense Babylonian wedge group
                 drawStylusImpression(ctx, -22, -22, 1.3, 44, 12, fillCol, strokeCol);
                 drawStylusImpression(ctx, 14, -24, 0.12, 50, 12, fillCol, strokeCol);
                 drawStylusImpression(ctx, -18, 4, 0.25, 42, 11, fillCol, strokeCol);
@@ -804,7 +797,7 @@
             drawBlueShiftedCardBase(ctx, w, h, false, false);
 
             const nameStr = String(person.full_name || 'الاسم');
-            const roleStr = String(person.role_title || 'عضو');
+            const roleStr = String(person.role_title || person.specialty || 'عضو');
             const statusLabel = resolveCardStatusLabel(person);
             const idStr = String(person.application_number || 'IRIS-000A000B0C');
 
@@ -875,7 +868,7 @@
             drawBlueShiftedCardBase(ctx, w, h, true, false);
 
             const nameStr = String(person.full_name || 'الاسم');
-            const roleStr = String(person.role_title || 'عضو');
+            const roleStr = String(person.role_title || person.specialty || 'عضو');
             const statusLabel = resolveCardStatusLabel(person);
             const idStr = String(person.application_number || 'IRIS-000A000B0C');
 
@@ -1150,7 +1143,7 @@
             render();
         }
 
-        function validateForm() {
+        function getStep1Errors() {
             const f = state.form;
             const e = {};
             if (f.fullName.trim().length < 4) e.fullName = 'مطلوب';
@@ -1163,7 +1156,29 @@
             if (f.landmark.trim().length < 2) e.landmark = 'مطلوب';
             if (!/^07[0-9]{9}$/.test(f.phone.trim())) e.phone = '11 رقم يبدأ بـ 07';
             if (!f.stage) e.stage = 'مطلوب';
+            if (!f.specialty) e.specialty = 'اختر الاختصاص أو المجال';
             if (f.whyJoin.trim().length < 10) e.whyJoin = 'مطلوب';
+            return e;
+        }
+
+        function goToStep(targetStep) {
+            if (targetStep > 1) {
+                const s1Errors = getStep1Errors();
+                if (Object.keys(s1Errors).length > 0) {
+                    state.checkedErrors = true;
+                    state.step = 1;
+                    render();
+                    toast('أكمل جميع حقول الخطوة الأولى بما فيها الاختصاص أو المجال');
+                    return;
+                }
+            }
+            state.step = targetStep;
+            render();
+        }
+
+        function validateForm() {
+            const f = state.form;
+            const e = getStep1Errors();
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) {
                 e.email = 'بريد غير صالح';
             } else if (state.emailTaken) {
@@ -1195,6 +1210,9 @@
 
             const check = validateForm();
             if (!check.ok) {
+                if (Object.keys(getStep1Errors()).length > 0) {
+                    state.step = 1;
+                }
                 render();
                 toast('أكمل الحقول المطلوبة');
                 return;
@@ -1228,6 +1246,7 @@
                 birth_month: f.birthMonth,
                 landmark: f.landmark.trim(),
                 stage: f.stage,
+                specialty: f.specialty,
                 school_detail: f.schoolDetail.trim() || null,
                 why_join: f.whyJoin.trim(),
                 photo_path: f.photoDataUrl,
@@ -1329,6 +1348,7 @@
                 `رقم العضوية (ID): ${person.application_number || ''}`,
                 `الحالة: ${resolveCardStatusLabel(person)}`,
                 `الصفة: ${person.role_title || 'عضو'}`,
+                `الاختصاص / المجال: ${person.specialty || ''}`,
                 `التولد: ${formatBirthDate(person)}`,
                 `تاريخ الإصدار: ${issueStr}`,
                 `تاريخ الانتهاء: ${expiryStr}`,
@@ -1459,6 +1479,10 @@
                             <span class="font-extrabold">${esc(row.role_title || 'عضو')}</span>
                         </div>
                         <div class="p-3 rounded-xl surface">
+                            <span class="text-[var(--text-muted)] block">الاختصاص / المجال</span>
+                            <span class="font-extrabold">${esc(row.specialty || '-')}</span>
+                        </div>
+                        <div class="p-3 rounded-xl surface">
                             <span class="text-[var(--text-muted)] block">التولد</span>
                             <span class="font-extrabold font-mono" dir="ltr">${esc(formatBirthDate(row))}</span>
                         </div>
@@ -1581,13 +1605,13 @@
             return `
             <div class="max-w-3xl mx-auto space-y-4">
                 <div class="grid grid-cols-3 gap-2">
-                    <button type="button" onclick="state.step = 1; render();" class="py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-black ${state.step === 1 ? 'btn-royal' : 'surface'}">
+                    <button type="button" onclick="goToStep(1)" class="py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-black ${state.step === 1 ? 'btn-royal' : 'surface'}">
                         1. البيانات
                     </button>
-                    <button type="button" onclick="state.step = 2; render();" class="py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-black ${state.step === 2 ? 'btn-royal' : 'surface'}">
+                    <button type="button" onclick="goToStep(2)" class="py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-black ${state.step === 2 ? 'btn-royal' : 'surface'}">
                         2. الحساب
                     </button>
-                    <button type="button" onclick="state.step = 3; render();" class="py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-black ${state.step === 3 ? 'btn-royal' : 'surface'}">
+                    <button type="button" onclick="goToStep(3)" class="py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-black ${state.step === 3 ? 'btn-royal' : 'surface'}">
                         3. الصورة والهوية
                     </button>
                 </div>
@@ -1596,25 +1620,25 @@
                     ${state.step === 1 ? `
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-extrabold mb-1.5">الاسم الكامل</label>
+                            <label class="block text-xs font-extrabold mb-1.5">الاسم الكامل <span class="text-rose-400">*</span></label>
                             <input type="text" value="${esc(f.fullName)}" oninput="state.form.fullName = this.value; scheduleCanvasPaint();" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.fullName ? 'err' : ''}">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-extrabold mb-1.5">العمر</label>
+                            <label class="block text-xs font-extrabold mb-1.5">العمر <span class="text-rose-400">*</span></label>
                             <input type="number" min="15" max="85" value="${esc(f.age)}" oninput="state.form.age = this.value; scheduleCanvasPaint();" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.age ? 'err' : ''}">
                         </div>
 
                         <div class="grid grid-cols-2 gap-2">
                             <div>
-                                <label class="block text-xs font-extrabold mb-1.5">شهر الميلاد</label>
+                                <label class="block text-xs font-extrabold mb-1.5">شهر الميلاد <span class="text-rose-400">*</span></label>
                                 <select onchange="state.form.birthMonth = this.value; scheduleCanvasPaint();" class="w-full px-3 py-3 rounded-2xl field text-sm ${e.birthMonth ? 'err' : ''}">
                                     <option value="">اختر</option>
                                     ${[1,2,3,4,5,6,7,8,9,10,11,12].map(m => `<option value="${m}" ${String(f.birthMonth) === String(m) ? 'selected' : ''}>${m}</option>`).join('')}
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-extrabold mb-1.5">يوم الميلاد</label>
+                                <label class="block text-xs font-extrabold mb-1.5">يوم الميلاد <span class="text-rose-400">*</span></label>
                                 <select onchange="state.form.birthDay = this.value; scheduleCanvasPaint();" class="w-full px-3 py-3 rounded-2xl field text-sm ${e.birthDay ? 'err' : ''}">
                                     <option value="">اختر</option>
                                     ${days.join('')}
@@ -1623,7 +1647,7 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-extrabold mb-1.5">المحافظة</label>
+                            <label class="block text-xs font-extrabold mb-1.5">المحافظة <span class="text-rose-400">*</span></label>
                             <select onchange="state.form.governorate = this.value;" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.governorate ? 'err' : ''}">
                                 <option value="">اختر المحافظة</option>
                                 ${GOVERNORATES.map(g => `<option value="${esc(g)}" ${f.governorate === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}
@@ -1631,41 +1655,50 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-extrabold mb-1.5">المنطقة</label>
+                            <label class="block text-xs font-extrabold mb-1.5">المنطقة <span class="text-rose-400">*</span></label>
                             <input type="text" value="${esc(f.area)}" oninput="state.form.area = this.value" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.area ? 'err' : ''}">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-extrabold mb-1.5">أقرب نقطة دالة</label>
+                            <label class="block text-xs font-extrabold mb-1.5">أقرب نقطة دالة <span class="text-rose-400">*</span></label>
                             <input type="text" value="${esc(f.landmark)}" oninput="state.form.landmark = this.value" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.landmark ? 'err' : ''}">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-extrabold mb-1.5">رقم الهاتف</label>
+                            <label class="block text-xs font-extrabold mb-1.5">رقم الهاتف <span class="text-rose-400">*</span></label>
                             <input type="tel" dir="ltr" maxlength="11" value="${esc(f.phone)}" oninput="state.form.phone = this.value" placeholder="07XXXXXXXXX" class="w-full px-4 py-3 rounded-2xl field text-sm text-start ${e.phone ? 'err' : ''}">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-extrabold mb-1.5">المرحلة الدراسية</label>
+                            <label class="block text-xs font-extrabold mb-1.5">المرحلة الدراسية <span class="text-rose-400">*</span></label>
                             <select onchange="state.form.stage = this.value;" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.stage ? 'err' : ''}">
                                 <option value="">اختر المرحلة</option>
                                 ${STAGES.map(s => `<option value="${esc(s)}" ${f.stage === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
                             </select>
                         </div>
 
-                        <div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-extrabold mb-1.5">الاختصاص أو المجال الذي ترغب بالعمل به <span class="text-rose-400">*</span></label>
+                            <select required aria-label="الاختصاص أو المجال الذي ترغب بالعمل به" onchange="state.form.specialty = this.value; scheduleCanvasPaint();" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.specialty ? 'err' : ''}">
+                                <option value="">اختر الاختصاص أو المجال</option>
+                                ${SPECIALTIES.map(sp => `<option value="${esc(sp)}" ${f.specialty === sp ? 'selected' : ''}>${esc(sp)}</option>`).join('')}
+                            </select>
+                            ${e.specialty ? `<span class="text-xs text-rose-300 font-bold block mt-1">${esc(e.specialty)}</span>` : ''}
+                        </div>
+
+                        <div class="sm:col-span-2">
                             <label class="block text-xs font-extrabold mb-1.5">الكلية / الإعدادية (اختياري)</label>
                             <input type="text" value="${esc(f.schoolDetail)}" oninput="state.form.schoolDetail = this.value" class="w-full px-4 py-3 rounded-2xl field text-sm">
                         </div>
 
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-extrabold mb-1.5">سبب الانضمام</label>
+                            <label class="block text-xs font-extrabold mb-1.5">سبب الانضمام <span class="text-rose-400">*</span></label>
                             <textarea rows="3" oninput="state.form.whyJoin = this.value" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.whyJoin ? 'err' : ''}">${esc(f.whyJoin)}</textarea>
                         </div>
                     </div>
 
                     <div class="flex justify-end pt-2">
-                        <button type="button" onclick="state.step = 2; render();" class="btn-royal px-7 py-3 rounded-2xl text-sm font-black">
+                        <button type="button" onclick="goToStep(2)" class="btn-royal px-7 py-3 rounded-2xl text-sm font-black">
                             التالي ←
                         </button>
                     </div>
@@ -1702,7 +1735,7 @@
 
                     <div class="flex items-center justify-between pt-2">
                         <button type="button" onclick="state.step = 1; render();" class="px-5 py-3 rounded-2xl surface-alt text-xs sm:text-sm font-extrabold">→ السابق</button>
-                        <button type="button" onclick="state.step = 3; render();" class="btn-royal px-7 py-3 rounded-2xl text-sm font-black">التالي ←</button>
+                        <button type="button" onclick="goToStep(3)" class="btn-royal px-7 py-3 rounded-2xl text-sm font-black">التالي ←</button>
                     </div>
                     ` : ''}
 
@@ -1756,6 +1789,7 @@
                 renderCardOnCanvases('prev-front-cv', 'prev-back-cv', {
                     full_name: state.form.fullName.trim() || 'الاسم',
                     role_title: 'عضو',
+                    specialty: state.form.specialty,
                     status: 'pending',
                     age: state.form.age,
                     birth_day: state.form.birthDay,
