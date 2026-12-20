@@ -1465,19 +1465,13 @@
             return `
             <div class="p-4 rounded-2xl surface-alt space-y-3 border border-purple-400/40">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-black">معاينة حية لطلبك وصورتك</span>
+                    <span class="text-xs sm:text-sm font-black">ملخص بيانات الخطوة الأولى</span>
                     <span class="px-2.5 py-1 rounded-xl text-[11px] font-black ${isComplete ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40' : 'bg-amber-500/20 text-amber-200 border border-amber-400/40'}">
                         ${isComplete ? 'الخطوة 1 مكتملة ✓' : 'أكمل الحقول المطلوبة'}
                     </span>
                 </div>
 
                 <div class="flex items-center gap-3.5 p-3 rounded-2xl surface">
-                    <div class="w-16 h-16 rounded-2xl overflow-hidden surface-alt shrink-0 flex items-center justify-center border border-[var(--border-color)]">
-                        ${f.photoDataUrl
-                            ? `<img src="${f.photoDataUrl}" alt="معاينة الصورة الشخصية" class="w-full h-full object-cover">`
-                            : `<span class="text-xl font-black text-purple-300">${esc((f.fullName.trim() || 'إ').charAt(0))}</span>`
-                        }
-                    </div>
                     <div class="min-w-0 flex-1 space-y-0.5 text-start">
                         <div class="text-sm font-black truncate">${esc(f.fullName.trim() || 'الاسم الكامل')}</div>
                         <div class="text-xs font-bold text-amber-300 truncate">${esc(f.specialty || 'لم يُحدد الاختصاص / المجال بعد')}</div>
@@ -1486,10 +1480,7 @@
                             ${f.stage ? ' • ' + esc(f.stage) : ''}
                         </div>
                     </div>
-                    <label for="live-photo-input" class="px-3 py-2 rounded-xl surface-alt text-[11px] font-extrabold cursor-pointer hover:border-purple-300 shrink-0">
-                        ${f.photoDataUrl ? 'تغيير الصورة' : 'اختيار صورة'}
-                    </label>
-                    <input id="live-photo-input" type="file" accept="image/*" onchange="handlePhoto(this.files[0])" class="hidden">
+                    <span class="text-[11px] text-[var(--text-muted)] font-bold shrink-0">الصورة تُضاف في الخطوة 3</span>
                 </div>
             </div>
             `;
