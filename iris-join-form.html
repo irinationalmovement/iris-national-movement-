@@ -200,6 +200,7 @@
         const SUPABASE_URL = 'https://rbvfzljzqvtrxdrarhjm.supabase.co';
         const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_bVX9l4vY71yV0Rk0tKkkEw_im5K7ViH';
         const TABLE_NAME = 'membership_applications';
+        const STORAGE_BUCKET = 'iris-applicant-photos';
         const STORAGE_SESSION_KEY = 'iris_member_session_v2';
         const STORAGE_APP_GATE_KEY = 'iris_app_installed_and_notified_v1';
 
@@ -623,9 +624,18 @@
             if (cachedPhotoSrc !== src) {
                 cachedPhotoSrc = src;
                 const img = new Image();
+                img.crossOrigin = 'anonymous';
                 img.onload = () => {
                     cachedPhotoImg = img;
                     if (typeof onReady === 'function') onReady();
+                };
+                img.onerror = () => {
+                    const fallback = new Image();
+                    fallback.onload = () => {
+                        cachedPhotoImg = fallback;
+                        if (typeof onReady === 'function') onReady();
+                    };
+                    fallback.src = src;
                 };
                 img.src = src;
             }
@@ -1123,17 +1133,38 @@
             }, 350);
         }
 
-        function handlePhoto(file) {
+        function compressPhotoDataUrl(file, maxWidth = 800, quality = 0.82) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+                        const cw = Math.max(1, Math.round(img.width * scale));
+                        const ch = Math.max(1, Math.round(img.height * scale));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = cw;
+                        canvas.height = ch;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, cw, ch);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = () => resolve(ev.target.result);
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handlePhoto(file) {
             if (!file || !file.type.startsWith('image/')) {
                 toast('اختر صورة صالحة');
                 return;
             }
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                state.form.photoDataUrl = ev.target.result;
-                render();
-            };
-            reader.readAsDataURL(file);
+            const compressed = await compressPhotoDataUrl(file, 800, 0.82);
+            state.form.photoDataUrl = compressed;
+            render();
+            toast('تم تحديث المعاينة الحية للصورة');
         }
 
         function setOrientation(orient) {
@@ -1190,6 +1221,36 @@
             return { ok: Object.keys(e).length === 0, errors: e };
         }
 
+        async function uploadMemberPhoto(dataUrl, appNo) {
+            if (!db || !dataUrl || !dataUrl.startsWith('data:image/')) {
+                return dataUrl || null;
+            }
+
+            const res = await fetch(dataUrl);
+            const blob = await res.blob();
+            const ext = (blob.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
+            const filePath = `${appNo}.${ext}`;
+
+            const { error: upErr } = await db.storage
+                .from(STORAGE_BUCKET)
+                .upload(filePath, blob, {
+                    cacheControl: '3600',
+                    upsert: true,
+                    contentType: blob.type || 'image/jpeg'
+                });
+
+            if (upErr) {
+                console.warn('Storage upload fallback to base64:', upErr.message);
+                return dataUrl;
+            }
+
+            const { data } = db.storage
+                .from(STORAGE_BUCKET)
+                .getPublicUrl(filePath);
+
+            return data?.publicUrl || dataUrl;
+        }
+
         async function submitApplication() {
             if (state.submitting) return;
             state.checkedErrors = true;
@@ -1228,6 +1289,7 @@
             const dayNum = Number(f.birthDay);
             const passHash = await hashSecret(f.password);
             const nowIso = new Date().toISOString();
+            const photoUrl = await uploadMemberPhoto(f.photoDataUrl, appNo);
 
             const payload = {
                 application_number: appNo,
@@ -1249,7 +1311,7 @@
                 specialty: f.specialty,
                 school_detail: f.schoolDetail.trim() || null,
                 why_join: f.whyJoin.trim(),
-                photo_path: f.photoDataUrl,
+                photo_path: photoUrl,
                 created_at: nowIso
             };
 
@@ -1271,7 +1333,7 @@
             } catch (err) {}
 
             render();
-            toast('تم إرسال الطلب بنجاح');
+            toast('تم إرسال الطلب ورفع الصورة إلى Supabase');
         }
 
         async function loginToProfile() {
@@ -1349,6 +1411,7 @@
                 `الحالة: ${resolveCardStatusLabel(person)}`,
                 `الصفة: ${person.role_title || 'عضو'}`,
                 `الاختصاص / المجال: ${person.specialty || ''}`,
+                `رابط الصورة: ${person.photo_path || ''}`,
                 `التولد: ${formatBirthDate(person)}`,
                 `تاريخ الإصدار: ${issueStr}`,
                 `تاريخ الانتهاء: ${expiryStr}`,
@@ -1393,6 +1456,41 @@
                 <p class="text-[11px] text-[var(--text-muted)] text-center font-bold">
                     اضغط على الهوية لقلبها بين الوجه الأمامي والخلفي (${state.cardFlipped ? 'الظهر' : 'الأمام'})
                 </p>
+            </div>
+            `;
+        }
+
+        function renderLivePreviewCard(f) {
+            const isComplete = Object.keys(getStep1Errors()).length === 0;
+            return `
+            <div class="p-4 rounded-2xl surface-alt space-y-3 border border-purple-400/40">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs sm:text-sm font-black">معاينة حية لطلبك وصورتك</span>
+                    <span class="px-2.5 py-1 rounded-xl text-[11px] font-black ${isComplete ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40' : 'bg-amber-500/20 text-amber-200 border border-amber-400/40'}">
+                        ${isComplete ? 'الخطوة 1 مكتملة ✓' : 'أكمل الحقول المطلوبة'}
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-3.5 p-3 rounded-2xl surface">
+                    <div class="w-16 h-16 rounded-2xl overflow-hidden surface-alt shrink-0 flex items-center justify-center border border-[var(--border-color)]">
+                        ${f.photoDataUrl
+                            ? `<img src="${f.photoDataUrl}" alt="معاينة الصورة الشخصية" class="w-full h-full object-cover">`
+                            : `<span class="text-xl font-black text-purple-300">${esc((f.fullName.trim() || 'إ').charAt(0))}</span>`
+                        }
+                    </div>
+                    <div class="min-w-0 flex-1 space-y-0.5 text-start">
+                        <div class="text-sm font-black truncate">${esc(f.fullName.trim() || 'الاسم الكامل')}</div>
+                        <div class="text-xs font-bold text-amber-300 truncate">${esc(f.specialty || 'لم يُحدد الاختصاص / المجال بعد')}</div>
+                        <div class="text-[11px] text-[var(--text-muted)] truncate">
+                            ${esc(f.governorate || 'المحافظة')}${f.area.trim() ? ' • ' + esc(f.area.trim()) : ''}
+                            ${f.stage ? ' • ' + esc(f.stage) : ''}
+                        </div>
+                    </div>
+                    <label for="live-photo-input" class="px-3 py-2 rounded-xl surface-alt text-[11px] font-extrabold cursor-pointer hover:border-purple-300 shrink-0">
+                        ${f.photoDataUrl ? 'تغيير الصورة' : 'اختيار صورة'}
+                    </label>
+                    <input id="live-photo-input" type="file" accept="image/*" onchange="handlePhoto(this.files[0])" class="hidden">
+                </div>
             </div>
             `;
         }
@@ -1648,7 +1746,7 @@
 
                         <div>
                             <label class="block text-xs font-extrabold mb-1.5">المحافظة <span class="text-rose-400">*</span></label>
-                            <select onchange="state.form.governorate = this.value;" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.governorate ? 'err' : ''}">
+                            <select onchange="state.form.governorate = this.value; render();" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.governorate ? 'err' : ''}">
                                 <option value="">اختر المحافظة</option>
                                 ${GOVERNORATES.map(g => `<option value="${esc(g)}" ${f.governorate === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}
                             </select>
@@ -1656,7 +1754,7 @@
 
                         <div>
                             <label class="block text-xs font-extrabold mb-1.5">المنطقة <span class="text-rose-400">*</span></label>
-                            <input type="text" value="${esc(f.area)}" oninput="state.form.area = this.value" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.area ? 'err' : ''}">
+                            <input type="text" value="${esc(f.area)}" oninput="state.form.area = this.value; render();" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.area ? 'err' : ''}">
                         </div>
 
                         <div>
@@ -1671,7 +1769,7 @@
 
                         <div>
                             <label class="block text-xs font-extrabold mb-1.5">المرحلة الدراسية <span class="text-rose-400">*</span></label>
-                            <select onchange="state.form.stage = this.value;" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.stage ? 'err' : ''}">
+                            <select onchange="state.form.stage = this.value; render();" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.stage ? 'err' : ''}">
                                 <option value="">اختر المرحلة</option>
                                 ${STAGES.map(s => `<option value="${esc(s)}" ${f.stage === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
                             </select>
@@ -1679,7 +1777,7 @@
 
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-extrabold mb-1.5">الاختصاص أو المجال الذي ترغب بالعمل به <span class="text-rose-400">*</span></label>
-                            <select required aria-label="الاختصاص أو المجال الذي ترغب بالعمل به" onchange="state.form.specialty = this.value; scheduleCanvasPaint();" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.specialty ? 'err' : ''}">
+                            <select required aria-label="الاختصاص أو المجال الذي ترغب بالعمل به" onchange="state.form.specialty = this.value; render();" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.specialty ? 'err' : ''}">
                                 <option value="">اختر الاختصاص أو المجال</option>
                                 ${SPECIALTIES.map(sp => `<option value="${esc(sp)}" ${f.specialty === sp ? 'selected' : ''}>${esc(sp)}</option>`).join('')}
                             </select>
@@ -1696,6 +1794,8 @@
                             <textarea rows="3" oninput="state.form.whyJoin = this.value" class="w-full px-4 py-3 rounded-2xl field text-sm ${e.whyJoin ? 'err' : ''}">${esc(f.whyJoin)}</textarea>
                         </div>
                     </div>
+
+                    ${renderLivePreviewCard(f)}
 
                     <div class="flex justify-end pt-2">
                         <button type="button" onclick="goToStep(2)" class="btn-royal px-7 py-3 rounded-2xl text-sm font-black">
