@@ -554,10 +554,6 @@
 
         const artworkCache = new Map();
 
-        /**
-         * Builds rich, distinct visual artwork data-URIs for each news category
-         * using bluish-purple / deep indigo-violet tones with a dedicated Victory Day card.
-         */
         function createMediaArtworkUri(title, date, category, themeVariant = 'iris') {
             const cacheKey = `${title}|${date}|${category}|${themeVariant}`;
             if (artworkCache.has(cacheKey)) {
@@ -838,6 +834,58 @@
             }
         ];
 
+        const DIRECTIVES_2027_7 = [
+            {
+                n: 1,
+                title: 'الوعي الفكري',
+                titleEn: 'Intellectual Awareness',
+                advice: 'تحقق من المصادر قبل إعادة النشر، وامنح الفكرة العميقة وقتاً أطول من العنوان العابر؛ فالمواطن الواعي لا يُستدرج بالشائعات.',
+                adviceEn: 'Verify sources before sharing and give deep ideas more weight than fleeting headlines; informed citizens resist rumors.'
+            },
+            {
+                n: 2,
+                title: 'استقلالية القرار',
+                titleEn: 'Decision Independence',
+                advice: 'حافظ على وضوح بوصلتك الوطنية؛ فالاستقلال الحقيقي يبدأ من رفض التبعية والالتزام بالمعايير الأخلاقية في كل نقاش.',
+                adviceEn: 'Keep your national compass clear; true independence begins with refusing patronage and upholding ethical standards.'
+            },
+            {
+                n: 3,
+                title: 'بناء المؤسسات',
+                titleEn: 'Institution Building',
+                advice: 'حوّل الحماس الوطني إلى مهارة قابلة للقياس، وتوثيق منظم، وعمل جماعي يترك أثراً واضحاً في محيطك.',
+                adviceEn: 'Turn civic enthusiasm into measurable skills, disciplined documentation, and teamwork that leaves tangible impact.'
+            },
+            {
+                n: 4,
+                title: 'العدالة والكرامة',
+                titleEn: 'Justice & Dignity',
+                advice: 'ناقش الفكرة لا الشخص، واجعل الاختلاف أداة لتجويد الحلول لا سبباً للانقسام أو إضعاف النسيج المجتمعي.',
+                adviceEn: 'Debate ideas rather than individuals, using disagreement to refine solutions instead of fracturing social cohesion.'
+            },
+            {
+                n: 5,
+                title: 'حماية البيئة',
+                titleEn: 'Environmental Protection',
+                advice: 'اجعل ترشيد المياه وتقليل الهدر وحماية الفضاء العام سلوكاً يومياً؛ فالأرض والماء أمانة للأجيال القادمة.',
+                adviceEn: 'Make water conservation, waste reduction, and protecting public spaces daily habits for future generations.'
+            },
+            {
+                n: 6,
+                title: 'التكافل المجتمعي',
+                titleEn: 'Social Solidarity',
+                advice: 'ابدأ من شارعك، مدرستك، أو فريقك التطوعي بمشروع صغير مستمر؛ فالتراكم الصادق يصنع التحول الكبير.',
+                adviceEn: 'Start with a steady, small initiative in your street, campus, or volunteer team; honest accumulation drives change.'
+            },
+            {
+                n: 7,
+                title: 'إرث الأجيال',
+                titleEn: 'Generational Legacy',
+                advice: 'لا تربط التزامك الوطني بموسم أو حدث عابر؛ الثبات الهادئ هو الضمانة كي تبقى الحرية إرثاً لا حلماً للأجيال.',
+                adviceEn: 'Do not tie national commitment to passing moments; quiet steadfastness keeps freedom a legacy, not a dream.'
+            }
+        ];
+
         const FAQS_15 = [
             {
                 group: 'أولاً: التأسيس والقيادة والمستشار القانوني',
@@ -916,6 +964,7 @@
                 navPrivacy: 'الخصوصية والشفافية',
                 navFaq: 'الأسئلة الشائعة',
                 navDirectives: 'التوجيهات الفكرية',
+                navDirectives2027: 'توجيهات فكرية لعام 2027',
                 navContact: 'تواصل معنا',
                 navJoin: 'انضم معنا',
                 navIphone: 'تثبيت التطبيق للآيفون',
@@ -944,7 +993,13 @@
                 replaySigBtn: 'إعادة رسم التوقيع',
                 sigStepsBtn: 'خطوات التوقيع',
                 founderSigBtn: 'توقيع المؤسس',
-                founderName: 'أمجد كريم محمود'
+                founderName: 'أمجد كريم محمود',
+                directives2027Tag: 'إدارة إيرس الوطنية • 2027',
+                directives2027Title: 'توجيهات فكرية لعام 2027',
+                directives2027Sub: 'سبعة توجيهات عملية ونصائح من إدارة إيرس الوطنية لبناء وعي رافدي راسخ في العام الجديد.',
+                directives2027Signed: 'نصيحة من إدارة إيرس الوطنية',
+                directives2027ExpandAll: 'فتح الكل',
+                directives2027CollapseAll: 'طي الكل'
             },
             en: {
                 brandName: 'Iris National Movement',
@@ -962,6 +1017,7 @@
                 navPrivacy: 'Privacy & Transparency',
                 navFaq: 'FAQ',
                 navDirectives: 'Intellectual Directives',
+                navDirectives2027: '2027 Intellectual Directives',
                 navContact: 'Contact Us',
                 navJoin: 'Join Us',
                 navIphone: 'Install App for iPhone',
@@ -990,7 +1046,13 @@
                 replaySigBtn: 'Replay Signature',
                 sigStepsBtn: 'Signature Steps',
                 founderSigBtn: "Founder's Signature",
-                founderName: 'Amjad Kareem Mahmood'
+                founderName: 'Amjad Kareem Mahmood',
+                directives2027Tag: 'Iris National Administration • 2027',
+                directives2027Title: '2027 Intellectual Directives',
+                directives2027Sub: 'Seven practical directives and guidance notes from the Iris National Administration for the new year.',
+                directives2027Signed: 'Guidance from Iris National Administration',
+                directives2027ExpandAll: 'Expand All',
+                directives2027CollapseAll: 'Collapse All'
             }
         };
 
@@ -1326,7 +1388,7 @@
             homeDrawer: null,
             sigPanel: null,
             sigAnimSeed: 1,
-            openAccordions: { 'ios-1': true, 'and-1': true },
+            openAccordions: { 'ios-1': true, 'and-1': true, 'd27-1': true },
             structure: loadStructureData(),
             mediaList: loadSavedMedia(),
             joinDraft: safeReadJson(STORAGE_JOIN_KEY, {
@@ -1534,7 +1596,6 @@
                 return;
             }
 
-            // Confirming from modal when native prompt isn't exposed (e.g., preview or already guided)
             closeAndroidInstallModal();
             state.isAppInstalled = true;
             safeWriteJson(STORAGE_ANDROID_INSTALLED_KEY, true);
@@ -1641,6 +1702,7 @@
 
             const links = [
                 { id: 'home', label: t('navHome') },
+                { id: 'directives-2027', label: t('navDirectives2027'), badge: '2027' },
                 { id: 'about', label: t('navAbout') },
                 { id: 'program', label: t('navProgram') },
                 { id: 'structure', label: t('navStructure') },
@@ -1654,17 +1716,43 @@
                 const isActive = state.route === item.id;
                 return `
                 <button type="button" onclick="sidebarNavigate('${item.id}')" class="w-full text-start px-4 py-3 rounded-2xl text-sm font-extrabold flex items-center justify-between transition-all ${isActive ? 'btn-iris-royal shadow-sm' : item.highlight ? 'theme-surface-alt text-indigo-800 dark:text-violet-200 hover:border-violet-400' : 'hover:bg-violet-500/15'}">
-                    <span>${item.label}</span>
+                    <span class="flex items-center gap-2">
+                        <span>${item.label}</span>
+                        ${item.badge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-violet-500/25 text-indigo-900 dark:text-violet-100 border border-violet-400/40">${item.badge}</span>` : ''}
+                    </span>
                     <span class="text-xs opacity-75">${state.lang === 'ar' ? '←' : '→'}</span>
                 </button>
                 `;
             }).join('');
         }
 
+        function scrollToDirectives2027(smooth = true) {
+            const el = document.getElementById('directives-2027-section');
+            if (!el) return;
+            const headerOffset = 96;
+            const y = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+            window.scrollTo({ top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto' });
+            if (window.__irisSnow && typeof window.__irisSnow.refreshCaps === 'function') {
+                setTimeout(() => window.__irisSnow.refreshCaps(), 340);
+            }
+        }
+
         function navigateTo(route, options = {}) {
             const isStandaloneFileOrigin = window.location && (window.location.protocol === 'http:' || window.location.protocol === 'https:');
             if (route === 'join' && isStandaloneFileOrigin && !isSandboxedPreviewEnvironment() && !options.forcePreviewSandbox) {
                 window.location.href = JOIN_FORM_TARGET_FILE;
+                return;
+            }
+
+            if (route === 'directives-2027') {
+                const wasHome = state.route === 'home';
+                state.route = 'home';
+                state.openAccordions['d27-1'] = true;
+                renderSidebarLinks();
+                if (!wasHome) {
+                    renderPage();
+                }
+                setTimeout(() => scrollToDirectives2027(true), wasHome ? 20 : 80);
                 return;
             }
 
@@ -1687,6 +1775,9 @@
             renderSidebarLinks();
             renderPage();
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.__irisSnow && typeof window.__irisSnow.refreshCaps === 'function') {
+                setTimeout(() => window.__irisSnow.refreshCaps(), 260);
+            }
         }
 
         function renderPage() {
@@ -1742,13 +1833,88 @@
                 default:
                     root.innerHTML = renderHomePage();
             }
+            if (window.__irisSnow && typeof window.__irisSnow.refreshCaps === 'function') {
+                requestAnimationFrame(() => window.__irisSnow.refreshCaps());
+            }
         }
 
         /**
          * =====================================================================
-         * 6. Home Page & Broadcast Media Center Showcase
+         * 6. Home Page, 2027 Directives & Broadcast Media Center Showcase
          * =====================================================================
          */
+        function renderDirectives2027Section() {
+            const isEn = state.lang === 'en';
+            return `
+            <section id="directives-2027-section" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="theme-surface rounded-3xl p-6 sm:p-8 space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-thm">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full theme-surface-alt text-xs font-extrabold text-indigo-800 dark:text-violet-200 mb-2">
+                                <span class="w-2 h-2 rounded-full bg-violet-400"></span>
+                                <span>${t('directives2027Tag')}</span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-black">${t('directives2027Title')}</h2>
+                            <p class="text-xs sm:text-sm text-sec mt-1 max-w-2xl leading-relaxed">${t('directives2027Sub')}</p>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="setAllDirectives2027(true)" class="px-3.5 py-2 rounded-xl theme-surface-alt hover:border-violet-400 text-xs font-extrabold text-indigo-800 dark:text-violet-200">
+                                ${t('directives2027ExpandAll')}
+                            </button>
+                            <button type="button" onclick="setAllDirectives2027(false)" class="px-3.5 py-2 rounded-xl theme-surface hover:border-violet-400 text-xs font-extrabold text-sec">
+                                ${t('directives2027CollapseAll')}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                        ${DIRECTIVES_2027_7.map((item) => {
+                            const key = 'd27-' + item.n;
+                            const isOpen = Boolean(state.openAccordions[key]);
+                            const title = isEn ? item.titleEn : item.title;
+                            const advice = isEn ? item.adviceEn : item.advice;
+                            const spanCls = item.n === 7 ? 'md:col-span-2' : '';
+
+                            return `
+                            <article class="rounded-2xl theme-surface-alt overflow-hidden border border-thm ${spanCls}">
+                                <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start hover:bg-violet-500/10 transition-colors">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <span class="w-8 h-8 rounded-xl btn-iris-royal text-xs font-black flex items-center justify-center shrink-0">0${item.n}</span>
+                                        <div class="min-w-0">
+                                            <h3 class="text-sm sm:text-base font-black break-words leading-snug">${escapeAttr(title)}</h3>
+                                            <span class="text-[10px] font-bold text-mut block mt-0.5">${t('directives2027Signed')}</span>
+                                        </div>
+                                    </div>
+                                    <span data-accordion-arrow class="text-indigo-800 dark:text-violet-200 text-xs font-bold shrink-0">${isOpen ? '▲' : '▼'}</span>
+                                </button>
+                                <div id="collapse-${key}" class="sandana-collapse ${isOpen ? 'open' : ''}">
+                                    <div class="sandana-collapse-inner">
+                                        <div class="px-4 pb-4 pt-3 border-t border-thm space-y-2">
+                                            <p class="text-xs sm:text-sm text-sec leading-relaxed">${escapeAttr(advice)}</p>
+                                            <div class="flex items-center justify-between gap-2 text-[11px] font-extrabold text-indigo-700 dark:text-violet-300">
+                                                <span>${t('directives2027Signed')}</span>
+                                                <span>2027 • #${item.n}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            </section>
+            `;
+        }
+
+        function setAllDirectives2027(openState) {
+            DIRECTIVES_2027_7.forEach((item) => {
+                state.openAccordions['d27-' + item.n] = Boolean(openState);
+            });
+            scheduleRender();
+        }
+
         function renderHomePage() {
             const joinBtnText = t('navJoin');
             const slides = state.mediaList;
@@ -1890,6 +2056,9 @@
                     </div>
                 </div>
             </section>
+
+            <!-- 2027 Intellectual Directives (7 items) -->
+            ${renderDirectives2027Section()}
 
             <!-- Broadcast Media Center Stage on Home -->
             <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -2901,7 +3070,212 @@
             applyLanguageDirection();
             registerDynamicServiceWorker();
             renderPage();
+            if (window.__irisSnow && typeof window.__irisSnow.refreshCaps === 'function') {
+                window.__irisSnow.refreshCaps();
+            }
+        })();
+
+        /**
+         * =====================================================================
+         * 8. Fixed High-Contrast Canvas Snow Engine (#iris-snow-canvas)
+         * =====================================================================
+         */
+        (() => {
+            const oldCanvas = document.getElementById('iris-snow-canvas');
+            if (oldCanvas) oldCanvas.remove();
+
+            const cv = document.createElement('canvas');
+            cv.id = 'iris-snow-canvas';
+            cv.setAttribute('aria-hidden', 'true');
+            cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999;';
+            document.body.appendChild(cv);
+
+            const ctx = cv.getContext('2d');
+            if (!ctx) return;
+
+            const STEP = 4;
+            const MAX = 95;
+            const COUNT = 150;
+            const WIPE = 42;
+            const CAP_STEP = 3;
+            const CAP_MAX = 11;
+
+            let w = window.innerWidth || 390;
+            let h = window.innerHeight || 844;
+            let pile = [];
+            let iconCaps = [];
+            let lastCapSample = 0;
+
+            const flake = (y) => ({
+                x: Math.random() * w,
+                y,
+                r: 1.5 + Math.random() * 2.6,
+                v: 0.7 + Math.random() * 1.2,
+                p: Math.random() * Math.PI * 2
+            });
+
+            const flakes = Array.from({ length: COUNT }, (_, i) => flake((i / COUNT) * h));
+
+            function refreshCaps(force = false) {
+                const now = performance.now();
+                if (!force && now - lastCapSample < 350) return;
+                lastCapSample = now;
+
+                const selector = 'header button, #home-icon-faq, #home-icon-directives, .iris-hero-sun-stage, footer .inline-flex';
+                const nodes = Array.from(document.querySelectorAll(selector)).slice(0, 24);
+                const prevMap = new Map(iconCaps.map(c => [c.key, c.heights]));
+
+                const nextCaps = [];
+                for (const el of nodes) {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.width < 20 || rect.height < 16) continue;
+                    if (rect.bottom < 0 || rect.top > h) continue;
+
+                    const cols = Math.max(2, Math.min(80, Math.floor(rect.width / CAP_STEP)));
+                    const key = `${Math.round(rect.left / 16)}_${Math.round(rect.top / 16)}_${cols}`;
+                    const existing = prevMap.get(key);
+                    const heights = existing && existing.length === cols ? existing : new Float32Array(cols);
+
+                    nextCaps.push({ key, left: rect.left, top: rect.top, width: rect.width, cols, heights });
+                }
+                iconCaps = nextCaps;
+            }
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = window.innerWidth || 390;
+                h = window.innerHeight || 844;
+                cv.width = Math.max(1, Math.round(w * dpr));
+                cv.height = Math.max(1, Math.round(h * dpr));
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                const cols = Math.ceil(w / STEP) + 1;
+                pile = Array.from({ length: cols }, (_, i) => pile[i] || 0);
+                refreshCaps(true);
+            }
+
+            function wipe(x, y) {
+                for (let i = 0; i < pile.length; i++) {
+                    const dx = Math.abs(i * STEP - x);
+                    if (dx < WIPE && y > h - pile[i] - WIPE) {
+                        const keep = Math.max(0, h - y - Math.sqrt(WIPE * WIPE - dx * dx));
+                        pile[i] = Math.min(pile[i], keep);
+                    }
+                }
+                for (const cap of iconCaps) {
+                    if (y < cap.top - WIPE || y > cap.top + 36) continue;
+                    const cellW = cap.width / cap.cols;
+                    for (let j = 0; j < cap.cols; j++) {
+                        const cx = cap.left + j * cellW;
+                        if (Math.abs(cx - x) < WIPE * 0.8) {
+                            cap.heights[j] *= 0.2;
+                        }
+                    }
+                }
+            }
+
+            window.addEventListener('resize', resize, { passive: true });
+            window.addEventListener('scroll', () => refreshCaps(false), { passive: true });
+            window.addEventListener('mousemove', e => wipe(e.clientX, e.clientY), { passive: true });
+            window.addEventListener('touchmove', e => {
+                if (e.touches && e.touches[0]) wipe(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+
+            resize();
+
+            function draw(now) {
+                if (now - lastCapSample > 450) refreshCaps(true);
+
+                if (!document.hidden) {
+                    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+                    ctx.clearRect(0, 0, w, h);
+
+                    ctx.save();
+                    ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.92)' : 'rgba(255, 255, 255, 0.98)';
+                    ctx.shadowColor = isDark ? 'rgba(155, 130, 255, 0.55)' : 'rgba(91, 63, 217, 0.45)';
+                    ctx.shadowBlur = 4;
+
+                    for (const f of flakes) {
+                        f.y += f.v;
+                        f.p += 0.025;
+                        f.x += Math.sin(f.p) * 0.45;
+                        if (f.x < 0) f.x += w;
+                        if (f.x > w) f.x -= w;
+
+                        let settled = false;
+                        for (let c = 0; c < iconCaps.length; c++) {
+                            const cap = iconCaps[c];
+                            if (f.x >= cap.left && f.x <= cap.left + cap.width) {
+                                const j = Math.max(0, Math.min(cap.cols - 1, Math.floor(((f.x - cap.left) / cap.width) * cap.cols)));
+                                const surfaceY = cap.top - cap.heights[j];
+                                if (f.y >= surfaceY - 2 && f.y <= cap.top + 6) {
+                                    for (let k = -2; k <= 2; k++) {
+                                        const nj = j + k;
+                                        if (nj >= 0 && nj < cap.cols) {
+                                            cap.heights[nj] = Math.min(CAP_MAX, cap.heights[nj] + (1 - Math.abs(k) / 3) * 0.5);
+                                        }
+                                    }
+                                    Object.assign(f, flake(-6));
+                                    settled = true;
+                                    break;
+                                }
+                            }
+                        }
+
+                        if (!settled) {
+                            const i = Math.max(0, Math.min(pile.length - 1, Math.round(f.x / STEP)));
+                            if (f.y >= h - pile[i]) {
+                                for (let k = -3; k <= 3; k++) {
+                                    const j = i + k;
+                                    if (j >= 0 && j < pile.length) {
+                                        pile[j] = Math.min(MAX, pile[j] + f.r * (1 - Math.abs(k) / 4) * 0.55);
+                                    }
+                                }
+                                Object.assign(f, flake(-6));
+                            }
+                        }
+
+                        ctx.beginPath();
+                        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    for (const cap of iconCaps) {
+                        const cellW = cap.width / cap.cols;
+                        ctx.beginPath();
+                        ctx.moveTo(cap.left, cap.top);
+                        for (let j = 0; j < cap.cols; j++) {
+                            if (j > 0 && j < cap.cols - 1) {
+                                cap.heights[j] += ((cap.heights[j - 1] + cap.heights[j + 1]) * 0.5 - cap.heights[j]) * 0.08;
+                            }
+                            ctx.lineTo(cap.left + j * cellW, cap.top - cap.heights[j]);
+                        }
+                        ctx.lineTo(cap.left + cap.width, cap.top);
+                        ctx.closePath();
+                        ctx.fill();
+                    }
+
+                    for (let i = 1; i < pile.length - 1; i++) {
+                        pile[i] += ((pile[i - 1] + pile[i + 1]) * 0.5 - pile[i]) * 0.05;
+                    }
+
+                    ctx.beginPath();
+                    ctx.moveTo(0, h);
+                    for (let i = 0; i < pile.length; i++) {
+                        ctx.lineTo(i * STEP, h - pile[i]);
+                    }
+                    ctx.lineTo(w, h);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                requestAnimationFrame(draw);
+            }
+
+            window.__irisSnow = { refreshCaps: () => refreshCaps(true) };
+            requestAnimationFrame(draw);
         })();
     </script>
 </body>
-</html> 
+</html>
